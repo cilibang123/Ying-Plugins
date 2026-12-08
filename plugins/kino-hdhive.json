@@ -1,0 +1,46 @@
+{
+  "id": "kino-hdhive",
+  "name": "RE0 / HDHive 资源源",
+  "summary": "接入 RE0 / HDHive 四模式网盘资源检索、积分防重安全解锁与每日自动签到",
+  "description": "接入 RE0 / HDHive 四模式网盘资源检索、积分防重安全解锁与每日自动签到",
+  "category": "resource",
+  "author": "Ying Official",
+  "homepage": "https://github.com/cilibang123/Ying-Plugins",
+  "source": null,
+  "license": "Proprietary",
+  "origin": "official",
+  "latest": "0.1.0",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "prerelease": false,
+      "released_at": "2026-12-08T17:41:32Z",
+      "yanked": null,
+      "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "runtime": "wasm",
+      "capabilities": [
+        "resource_source",
+        "scheduled_task",
+        "view"
+      ],
+      "permissions_summary": {
+        "network": true,
+        "operations": [
+          "notify.send"
+        ],
+        "paths": [],
+        "callbacks": [
+          "oauth"
+        ]
+      },
+      "artifacts": [
+        {
+          "platform": "any",
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-hdhive-0.1.0-any.kplugin",
+          "sha256": "f45f63fe8541423f2549d6e6d4200eac3e4b1a191213e7a8354f16bbbe22970d",
+          "size": 168503
+        }
+      ]
+    }
+  ]
+}

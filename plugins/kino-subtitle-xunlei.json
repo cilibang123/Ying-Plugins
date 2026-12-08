@@ -1,0 +1,40 @@
+{
+  "id": "kino-subtitle-xunlei",
+  "name": "迅雷字幕源",
+  "summary": "通过迅雷字幕接口在线搜索并下载影视外挂字幕",
+  "description": "通过迅雷字幕接口在线搜索并下载影视外挂字幕",
+  "category": "subtitle",
+  "author": "Ying Official",
+  "homepage": "https://github.com/cilibang123/Ying-Plugins",
+  "source": null,
+  "license": "Proprietary",
+  "origin": "official",
+  "latest": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "prerelease": false,
+      "released_at": "2026-12-08T17:41:32Z",
+      "yanked": null,
+      "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "runtime": "wasm",
+      "capabilities": [
+        "subtitle_provider"
+      ],
+      "permissions_summary": {
+        "network": true,
+        "operations": [],
+        "paths": [],
+        "callbacks": []
+      },
+      "artifacts": [
+        {
+          "platform": "any",
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-xunlei-1.0.0-any.kplugin",
+          "sha256": "2ec4ac4b7fe24b14b64aed755fcdef840d85fe3ee4565d5df25a733a6ded8ee6",
+          "size": 66013
+        }
+      ]
+    }
+  ]
+}

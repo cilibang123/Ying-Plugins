@@ -1,0 +1,40 @@
+{
+  "id": "kino-theintrodb",
+  "name": "TheIntroDB 片头片尾",
+  "summary": "通过 TheIntroDB 查询影视片头、回顾、片尾与预告时间点",
+  "description": "通过 TheIntroDB 查询影视片头、回顾、片尾与预告时间点",
+  "category": "media",
+  "author": "Ying Official",
+  "homepage": "https://github.com/cilibang123/Ying-Plugins",
+  "source": null,
+  "license": "Proprietary",
+  "origin": "official",
+  "latest": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "prerelease": false,
+      "released_at": "2026-12-08T17:41:32Z",
+      "yanked": null,
+      "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "runtime": "wasm",
+      "capabilities": [
+        "segment_provider"
+      ],
+      "permissions_summary": {
+        "network": true,
+        "operations": [],
+        "paths": [],
+        "callbacks": []
+      },
+      "artifacts": [
+        {
+          "platform": "any",
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-theintrodb-1.0.0-any.kplugin",
+          "sha256": "14fb39832c4946cc224ddfa1514bfcc3c60ae371abd2c0764fc207fa2e229b39",
+          "size": 53380
+        }
+      ]
+    }
+  ]
+}

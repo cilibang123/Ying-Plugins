@@ -1,0 +1,44 @@
+{
+  "id": "kino-p115-checkin",
+  "name": "115 账号签到",
+  "summary": "通过主程序受控积分签到代理为 115 账号执行每日幂等签到、余额回查与异常通知",
+  "description": "通过主程序受控积分签到代理为 115 账号执行每日幂等签到、余额回查与异常通知",
+  "category": "automation",
+  "author": "Ying Official",
+  "homepage": "https://github.com/cilibang123/Ying-Plugins",
+  "source": null,
+  "license": "Proprietary",
+  "origin": "official",
+  "latest": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "prerelease": false,
+      "released_at": "2026-12-08T17:41:32Z",
+      "yanked": null,
+      "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "runtime": "wasm",
+      "capabilities": [
+        "scheduled_task"
+      ],
+      "permissions_summary": {
+        "network": false,
+        "operations": [
+          "notify.send",
+          "p115.account.proxy",
+          "p115.accounts.list"
+        ],
+        "paths": [],
+        "callbacks": []
+      },
+      "artifacts": [
+        {
+          "platform": "any",
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-checkin-1.0.0-any.kplugin",
+          "sha256": "75a10edb3a0edaa9302ac045db728343873acf58507269e38c27e25edbf7e802",
+          "size": 97043
+        }
+      ]
+    }
+  ]
+}
