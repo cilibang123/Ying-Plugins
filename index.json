@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T17:41:32Z",
+  "generated_at": "2026-12-08T19:16:21Z",
   "signed": true,
   "key_id": "63d605b71d11da68",
   "repository": "https://github.com/cilibang123/Ying-Plugins",
@@ -11,7 +11,7 @@
       "summary": "把 Ying 通知通过 Bark 推送到 Apple 设备",
       "description": "把 Ying 通知通过 Bark 推送到 Apple 设备",
       "category": "notify",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -21,9 +21,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
           "capabilities": [
             "notify_channel"
@@ -38,54 +38,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/bark-1.0.0-any.kplugin",
-              "sha256": "d1a5d20d4287dd708dcf8ce86916a281c07b44399ded3ff7653e9af4a2ab2766",
-              "size": 52152
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "kino-hdhive",
-      "name": "RE0 / HDHive 资源源",
-      "summary": "接入 RE0 / HDHive 四模式网盘资源检索、积分防重安全解锁与每日自动签到",
-      "description": "接入 RE0 / HDHive 四模式网盘资源检索、积分防重安全解锁与每日自动签到",
-      "category": "resource",
-      "author": "Ying Official",
-      "homepage": "https://github.com/cilibang123/Ying-Plugins",
-      "source": null,
-      "license": "Proprietary",
-      "origin": "official",
-      "latest": "0.1.0",
-      "versions": [
-        {
-          "version": "0.1.0",
-          "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
-          "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
-          "runtime": "wasm",
-          "capabilities": [
-            "resource_source",
-            "scheduled_task",
-            "view"
-          ],
-          "permissions_summary": {
-            "network": true,
-            "operations": [
-              "notify.send"
-            ],
-            "paths": [],
-            "callbacks": [
-              "oauth"
-            ]
-          },
-          "artifacts": [
-            {
-              "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-hdhive-0.1.0-any.kplugin",
-              "sha256": "f45f63fe8541423f2549d6e6d4200eac3e4b1a191213e7a8354f16bbbe22970d",
-              "size": 168503
+              "sha256": "e184db690465dc48f9a5cbfba00eb1f03fec28f622c1be7eb4dd71448cb9d53b",
+              "size": 52212
             }
           ]
         }
@@ -97,7 +51,7 @@
       "summary": "通过主程序受控积分签到代理为 115 账号执行每日幂等签到、余额回查与异常通知",
       "description": "通过主程序受控积分签到代理为 115 账号执行每日幂等签到、余额回查与异常通知",
       "category": "automation",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -107,9 +61,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
           "capabilities": [
             "scheduled_task"
@@ -128,8 +82,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-              "sha256": "75a10edb3a0edaa9302ac045db728343873acf58507269e38c27e25edbf7e802",
-              "size": 97043
+              "sha256": "cd8248c005d74e312ed9090ce7930e9f686252a830379c865e325089e6f20126",
+              "size": 96805
             }
           ]
         }
@@ -141,7 +95,7 @@
       "summary": "按保留天数定时或手动清理指定 115 账号的回收站条目（出厂不选账号、默认预演且关闭定时）",
       "description": "按保留天数定时或手动清理指定 115 账号的回收站条目（出厂不选账号、默认预演且关闭定时）",
       "category": "automation",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -151,9 +105,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
           "capabilities": [
             "scheduled_task"
@@ -173,8 +127,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-              "sha256": "511d412c7cec6727ac47386df62637fc631ea98f8ec28f982c9c19a5a900a955",
-              "size": 78371
+              "sha256": "8ebc0e97fd9034245405f292416cf85d43e178ac79808ad0af4ae301b32fbfb7",
+              "size": 78414
             }
           ]
         }
@@ -186,7 +140,7 @@
       "summary": "通过主程序受控代理对已勾选 PT 站点执行每日签到与保活，支持通用 NexusPHP 与 M-Team",
       "description": "通过主程序受控代理对已勾选 PT 站点执行每日签到与保活，支持通用 NexusPHP 与 M-Team",
       "category": "automation",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -196,9 +150,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
           "capabilities": [
             "scheduled_task"
@@ -217,8 +171,54 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-pt-checkin-1.0.0-any.kplugin",
-              "sha256": "dd061016d012d927d87317bb9834486d34eace54acf28c9781fe8e90c4cdc6f9",
-              "size": 104246
+              "sha256": "cc53ff8032da87b054148deaaa153ba60a587dc3857ab0f4df96a88ec8ea87b4",
+              "size": 104002
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kino-r",
+      "name": "R 渠道源",
+      "summary": "接入 R 四模式网盘资源检索、积分防重安全解锁与每日自动签到",
+      "description": "接入 R 四模式网盘资源检索、积分防重安全解锁与每日自动签到",
+      "category": "resource",
+      "author": "Ying",
+      "homepage": "https://github.com/cilibang123/Ying-Plugins",
+      "source": null,
+      "license": "Proprietary",
+      "origin": "official",
+      "latest": "0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "prerelease": false,
+          "released_at": "2026-12-08T19:16:21Z",
+          "yanked": null,
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "runtime": "wasm",
+          "capabilities": [
+            "resource_source",
+            "scheduled_task",
+            "view"
+          ],
+          "permissions_summary": {
+            "network": true,
+            "operations": [
+              "notify.send"
+            ],
+            "paths": [],
+            "callbacks": [
+              "oauth"
+            ]
+          },
+          "artifacts": [
+            {
+              "platform": "any",
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-r-0.1.0-any.kplugin",
+              "sha256": "bc301dfd3994aa4299d273e4d79cf561c5ff3e0b2ca5bed127e2c44ba20c5a84",
+              "size": 168528
             }
           ]
         }
@@ -230,7 +230,7 @@
       "summary": "通过射手网（assrt.net）在线搜索并下载影视外挂字幕",
       "description": "通过射手网（assrt.net）在线搜索并下载影视外挂字幕",
       "category": "subtitle",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -240,9 +240,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
           "capabilities": [
             "subtitle_provider"
@@ -257,20 +257,20 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-assrt-1.0.0-any.kplugin",
-              "sha256": "2d414a366ec20480385a3a330142aabf5759fa0e9f4f00f5e8767775282948f9",
-              "size": 72398
+              "sha256": "89a4a8df3398557c5a6a823046c19682cc8571f7f133d5b957b6523ea8cdebcc",
+              "size": 72336
             }
           ]
         }
       ]
     },
     {
-      "id": "kino-subtitle-feiniu",
-      "name": "飞牛字幕源",
-      "summary": "通过飞牛字幕接口在线搜索并下载影视外挂字幕",
-      "description": "通过飞牛字幕接口在线搜索并下载影视外挂字幕",
+      "id": "kino-subtitle-n",
+      "name": "Fn 字幕源",
+      "summary": "通过在线字幕接口搜索并下载影视外挂字幕",
+      "description": "通过在线字幕接口搜索并下载影视外挂字幕",
       "category": "subtitle",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -280,9 +280,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
           "capabilities": [
             "subtitle_provider"
@@ -296,9 +296,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-feiniu-1.0.0-any.kplugin",
-              "sha256": "3bcc21261a475995844dee6303593251ed936e9f8a51abd9fd097aae33fbe8a2",
-              "size": 72093
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-n-1.0.0-any.kplugin",
+              "sha256": "82453d61851da3690e0e9e2722f9c46c189b8ad4808f25d5a11b07ecbf38d21e",
+              "size": 71999
             }
           ]
         }
@@ -310,7 +310,7 @@
       "summary": "通过迅雷字幕接口在线搜索并下载影视外挂字幕",
       "description": "通过迅雷字幕接口在线搜索并下载影视外挂字幕",
       "category": "subtitle",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -320,9 +320,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
           "capabilities": [
             "subtitle_provider"
@@ -337,8 +337,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-xunlei-1.0.0-any.kplugin",
-              "sha256": "2ec4ac4b7fe24b14b64aed755fcdef840d85fe3ee4565d5df25a733a6ded8ee6",
-              "size": 66013
+              "sha256": "877317dd0db8534eae6cf9ce5782cd35731e144b468ce8259f45be416c6e4981",
+              "size": 65886
             }
           ]
         }
@@ -350,7 +350,7 @@
       "summary": "采集 Telegram 公开与私有频道中的 115 分享、磁力与 ed2k 资源，支持 HTTP/SOCKS5 代理自动桥接与 115 离线直投",
       "description": "采集 Telegram 公开与私有频道中的 115 分享、磁力与 ed2k 资源，支持 HTTP/SOCKS5 代理自动桥接与 115 离线直投",
       "category": "resource",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -360,9 +360,9 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源原生进程包发布（plugins-v1.0.0，linux-x86_64）",
+          "notes": "官方闭源原生 exec/kprc 包（Ubuntu 24.04 / GLIBC 2.39，plugins-v1.0.0）",
           "runtime": "exec",
           "protocol": "kprc",
           "capabilities": [
@@ -384,8 +384,8 @@
             {
               "platform": "linux-x86_64",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
-              "sha256": "94c4fe319fbbc4fc10b87cc04666dbc6a03178a0cf52b465b9cdd991bfa1728b",
-              "size": 4887660
+              "sha256": "7e4fdff7aaad6d481fdb388e58214ac2a925ac4301aed965f135171472d092b8",
+              "size": 4887659
             }
           ]
         }
@@ -397,7 +397,7 @@
       "summary": "通过 TheIntroDB 查询影视片头、回顾、片尾与预告时间点",
       "description": "通过 TheIntroDB 查询影视片头、回顾、片尾与预告时间点",
       "category": "media",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -407,9 +407,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
           "capabilities": [
             "segment_provider"
@@ -424,8 +424,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-theintrodb-1.0.0-any.kplugin",
-              "sha256": "14fb39832c4946cc224ddfa1514bfcc3c60ae371abd2c0764fc207fa2e229b39",
-              "size": 53380
+              "sha256": "28882611649156c91e78c3084dbb877687ea093cabce7182d8faa0e2f09d7060",
+              "size": 53447
             }
           ]
         }
@@ -437,7 +437,7 @@
       "summary": "将 Ying 通知通过 HTTP Webhook 推送到自定义端点",
       "description": "将 Ying 通知通过 HTTP Webhook 推送到自定义端点",
       "category": "notify",
-      "author": "Ying Official",
+      "author": "Ying",
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
@@ -447,9 +447,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T17:41:32Z",
+          "released_at": "2026-12-08T19:16:21Z",
           "yanked": null,
-          "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
           "capabilities": [
             "notify_channel"
@@ -464,8 +464,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/webhook-1.0.0-any.kplugin",
-              "sha256": "0c0af90e267411a5a78fcab3fdc6a26c91c69808f8f195d72570e891d4b47517",
-              "size": 61240
+              "sha256": "17ced1a19a6708332fff9ebc64131f2c81508e4991a9f5ecc6538f5fa9a855c4",
+              "size": 61290
             }
           ]
         }

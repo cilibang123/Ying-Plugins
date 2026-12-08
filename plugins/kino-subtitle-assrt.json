@@ -4,7 +4,7 @@
   "summary": "通过射手网（assrt.net）在线搜索并下载影视外挂字幕",
   "description": "通过射手网（assrt.net）在线搜索并下载影视外挂字幕",
   "category": "subtitle",
-  "author": "Ying Official",
+  "author": "Ying",
   "homepage": "https://github.com/cilibang123/Ying-Plugins",
   "source": null,
   "license": "Proprietary",
@@ -14,9 +14,9 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T17:41:32Z",
+      "released_at": "2026-12-08T19:16:21Z",
       "yanked": null,
-      "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
       "capabilities": [
         "subtitle_provider"
@@ -31,8 +31,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-assrt-1.0.0-any.kplugin",
-          "sha256": "2d414a366ec20480385a3a330142aabf5759fa0e9f4f00f5e8767775282948f9",
-          "size": 72398
+          "sha256": "89a4a8df3398557c5a6a823046c19682cc8571f7f133d5b957b6523ea8cdebcc",
+          "size": 72336
         }
       ]
     }

@@ -1,0 +1,40 @@
+{
+  "id": "kino-subtitle-n",
+  "name": "Fn 字幕源",
+  "summary": "通过在线字幕接口搜索并下载影视外挂字幕",
+  "description": "通过在线字幕接口搜索并下载影视外挂字幕",
+  "category": "subtitle",
+  "author": "Ying",
+  "homepage": "https://github.com/cilibang123/Ying-Plugins",
+  "source": null,
+  "license": "Proprietary",
+  "origin": "official",
+  "latest": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "prerelease": false,
+      "released_at": "2026-12-08T19:16:21Z",
+      "yanked": null,
+      "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "runtime": "wasm",
+      "capabilities": [
+        "subtitle_provider"
+      ],
+      "permissions_summary": {
+        "network": true,
+        "operations": [],
+        "paths": [],
+        "callbacks": []
+      },
+      "artifacts": [
+        {
+          "platform": "any",
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-n-1.0.0-any.kplugin",
+          "sha256": "82453d61851da3690e0e9e2722f9c46c189b8ad4808f25d5a11b07ecbf38d21e",
+          "size": 71999
+        }
+      ]
+    }
+  ]
+}

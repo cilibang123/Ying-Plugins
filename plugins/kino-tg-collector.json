@@ -4,7 +4,7 @@
   "summary": "采集 Telegram 公开与私有频道中的 115 分享、磁力与 ed2k 资源，支持 HTTP/SOCKS5 代理自动桥接与 115 离线直投",
   "description": "采集 Telegram 公开与私有频道中的 115 分享、磁力与 ed2k 资源，支持 HTTP/SOCKS5 代理自动桥接与 115 离线直投",
   "category": "resource",
-  "author": "Ying Official",
+  "author": "Ying",
   "homepage": "https://github.com/cilibang123/Ying-Plugins",
   "source": null,
   "license": "Proprietary",
@@ -14,9 +14,9 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-08T17:41:32Z",
+      "released_at": "2026-12-08T19:16:21Z",
       "yanked": null,
-      "notes": "官方首批闭源原生进程包发布（plugins-v1.0.0，linux-x86_64）",
+      "notes": "官方闭源原生 exec/kprc 包（Ubuntu 24.04 / GLIBC 2.39，plugins-v1.0.0）",
       "runtime": "exec",
       "protocol": "kprc",
       "capabilities": [
@@ -38,8 +38,8 @@
         {
           "platform": "linux-x86_64",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
-          "sha256": "94c4fe319fbbc4fc10b87cc04666dbc6a03178a0cf52b465b9cdd991bfa1728b",
-          "size": 4887660
+          "sha256": "7e4fdff7aaad6d481fdb388e58214ac2a925ac4301aed965f135171472d092b8",
+          "size": 4887659
         }
       ]
     }

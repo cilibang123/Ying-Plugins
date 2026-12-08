@@ -4,7 +4,7 @@
   "summary": "通过主程序受控代理对已勾选 PT 站点执行每日签到与保活，支持通用 NexusPHP 与 M-Team",
   "description": "通过主程序受控代理对已勾选 PT 站点执行每日签到与保活，支持通用 NexusPHP 与 M-Team",
   "category": "automation",
-  "author": "Ying Official",
+  "author": "Ying",
   "homepage": "https://github.com/cilibang123/Ying-Plugins",
   "source": null,
   "license": "Proprietary",
@@ -14,9 +14,9 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T17:41:32Z",
+      "released_at": "2026-12-08T19:16:21Z",
       "yanked": null,
-      "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
       "capabilities": [
         "scheduled_task"
@@ -35,8 +35,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-pt-checkin-1.0.0-any.kplugin",
-          "sha256": "dd061016d012d927d87317bb9834486d34eace54acf28c9781fe8e90c4cdc6f9",
-          "size": 104246
+          "sha256": "cc53ff8032da87b054148deaaa153ba60a587dc3857ab0f4df96a88ec8ea87b4",
+          "size": 104002
         }
       ]
     }

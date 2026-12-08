@@ -12,10 +12,10 @@
 | `kino-theintrodb` | TheIntroDB 片头片尾 | WASM 沙箱（`any`） | `segment_provider` | 联网查询剧集片头、回顾、片尾与预告时间戳，助力播放器自动跳过 |
 | `kino-subtitle-assrt` | 射手网字幕源 | WASM 沙箱（`any`） | `subtitle_provider` | 对接射手网（assrt.net）在线搜索、配额探测与字幕下载 |
 | `kino-subtitle-xunlei` | 迅雷字幕源 | WASM 沙箱（`any`） | `subtitle_provider` | 对接迅雷字幕接口在线搜索与外挂字幕下载，免令牌开箱即用 |
-| `kino-subtitle-feiniu` | 飞牛字幕源 | WASM 沙箱（`any`） | `subtitle_provider` | 对接飞牛字幕服务在线搜索与外挂字幕下载 |
+| `kino-subtitle-n` | Fn 字幕源 | WASM 沙箱（`any`） | `subtitle_provider` | 通过在线字幕接口搜索与下载外挂字幕 |
 | `bark` | Bark 通知 | WASM 沙箱（`any`） | `notify_channel` | 通过 Bark 推送通知至 iOS / macOS 设备，支持图片与跳转链接 |
 | `webhook` | 通用 Webhook 通知 | WASM 沙箱（`any`） | `notify_channel` | 支持自定义模板与可选 HMAC-SHA256 签名的通用 HTTP Webhook 通知渠道 |
-| `kino-hdhive` | HDHive 资源源 | WASM 沙箱（`any`） | `resource_source` / `view` | 对接 HDHive 影视资源搜索、积分/权限解锁与 115 分享转存 |
+| `kino-r` | R 渠道源 | WASM 沙箱（`any`） | `resource_source` / `view` | 接入 R 四模式网盘资源检索、积分防重安全解锁与每日自动签到 |
 | `kino-tg-collector` | Telegram 资源采集器 | 原生常驻（`exec` / `kprc`） | `resource_source` / `view` | 基于 MTProto 长连接实时采集频道分享与磁力资源，内置 HTTP CONNECT 代理桥接 |
 
 ## 第二批（贴合中文 NAS 玩家的实用刚需 · 规划推进中）

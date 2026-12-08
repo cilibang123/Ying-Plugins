@@ -4,7 +4,7 @@
   "summary": "按保留天数定时或手动清理指定 115 账号的回收站条目（出厂不选账号、默认预演且关闭定时）",
   "description": "按保留天数定时或手动清理指定 115 账号的回收站条目（出厂不选账号、默认预演且关闭定时）",
   "category": "automation",
-  "author": "Ying Official",
+  "author": "Ying",
   "homepage": "https://github.com/cilibang123/Ying-Plugins",
   "source": null,
   "license": "Proprietary",
@@ -14,9 +14,9 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T17:41:32Z",
+      "released_at": "2026-12-08T19:16:21Z",
       "yanked": null,
-      "notes": "官方首批闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
       "capabilities": [
         "scheduled_task"
@@ -36,8 +36,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-          "sha256": "511d412c7cec6727ac47386df62637fc631ea98f8ec28f982c9c19a5a900a955",
-          "size": 78371
+          "sha256": "8ebc0e97fd9034245405f292416cf85d43e178ac79808ad0af4ae301b32fbfb7",
+          "size": 78414
         }
       ]
     }
