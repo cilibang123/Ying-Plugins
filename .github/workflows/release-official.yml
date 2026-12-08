@@ -1,20 +1,16 @@
 name: Release official Kino plugins
 
-# 官方插件全自动发版与签名流水线：
-# 1. 触发方式：推送 `plugins-v*` 标签，或维护者在 Actions 页面手动触发 `workflow_dispatch`。
+# 官方插件半自动发版与签名流水线：
+# 1. 触发方式：仅维护者在 Actions 页面手动触发 `workflow_dispatch`（避免本地经 `gh release create plugins-v*` 直接发布闭源二进制 Release 时误触发空目录失败）。
 # 2. 前置约定：
-#    - 在 GitHub 仓库 Settings -> Environments 中创建受保护环境 `official-release`（限制仅 tag/main 可用）。
+#    - 在 GitHub 仓库 Settings -> Environments 中创建受保护环境 `official-release`（限制仅 main 可用）。
 #    - 在 `official-release` 环境中配置机密：
 #        - `KINO_OFFICIAL_SIGNING_KEY_PEM`：官方 Ed25519 PKCS#8 私钥 PEM（绝不回显，用完即焚）。
 #        - `KINO_PLUGINS_DEPLOY_KEY`（可选）：用于将更新后的 plugins/*.json、index.json 与 index.json.sig 推回 main 的部署密钥；
 #          若未配置，则回退使用 GITHUB_TOKEN（要求 main 未阻止 Actions bot 推送）。
-#    - 待发布的官方未签名/预构建 `.kplugin` 包放置在 `staging/` 目录（或通过 `artifacts_dir` 输入指定）。
-#      官方源码统一在 Kino 主仓库 `sdk/` 维护；本流水线负责最终 GLIBC 兼容检查、Ed25519 签发、GitHub Release 发布与索引更新。
+#    - 官方源码永久保留于私有主仓 `sdk/`；本工作流用于后续私有构建产物接入 Actions 自动化签发与索引更新。
 
 on:
-  push:
-    tags:
-      - "plugins-v*"
   workflow_dispatch:
     inputs:
       release_tag:

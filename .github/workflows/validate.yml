@@ -29,7 +29,51 @@ jobs:
           go-version: "1.22"
 
       - name: Verify index.json matches plugins/*.json
-        run: node scripts/build-catalog.mjs --check
+        run: node scripts/build-catalog.mjs --allow-official --check
+
+      - name: Guard official plugin entries on community pull requests
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "${BASE_REF}"
+          changed="$(git diff --name-only "origin/${BASE_REF}...HEAD" -- plugins/ || true)"
+          if [[ -n "${changed}" ]]; then
+            node --input-type=module -e '
+              import { execFileSync } from "node:child_process";
+              import { existsSync, readFileSync } from "node:fs";
+              import path from "node:path";
+              import { isReservedOfficialId } from "./scripts/build-catalog.mjs";
+
+              const baseRef = `origin/${process.env.BASE_REF}`;
+              const files = process.argv[1].split("\n").map((s) => s.trim()).filter(Boolean);
+              for (const file of files) {
+                if (!file.endsWith(".json")) continue;
+                const id = path.basename(file, ".json");
+                if (isReservedOfficialId(id)) {
+                  throw new Error(`社区 PR 禁止新增、修改或删除官方保留插件条目: ${file}`);
+                }
+                if (existsSync(file)) {
+                  const headDoc = JSON.parse(readFileSync(file, "utf8"));
+                  if (headDoc.origin === "official") {
+                    throw new Error(`社区 PR 禁止提交 origin="official" 条目: ${file}`);
+                  }
+                }
+                try {
+                  const baseRaw = execFileSync("git", ["show", `${baseRef}:${file}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+                  const baseDoc = JSON.parse(baseRaw);
+                  if (baseDoc.origin === "official") {
+                    throw new Error(`社区 PR 禁止修改或删除已有官方插件条目: ${file}`);
+                  }
+                } catch (err) {
+                  if (err instanceof Error && err.message.startsWith("社区 PR")) throw err;
+                }
+              }
+              console.log(`官方条目保护校验通过（变更 ${files.length} 个社区条目文件）。`);
+            ' "${changed}"
+          fi
 
       - name: Run unit tests (catalog, Ed25519 signature, packager)
         run: node --test scripts/build-catalog.test.mjs
