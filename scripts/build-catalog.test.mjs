@@ -212,8 +212,17 @@ describe("build-catalog.mjs", () => {
     });
   });
 
-  it("rejects community submissions spoofing reserved official IDs (kino-*, bark, etc.)", () => {
-    for (const badId of ["kino-fake", "kino-p115-checkin", "bark", "telegram", "wecom", "webhook"]) {
+  it("rejects community submissions spoofing reserved official IDs (kino, kino-*, kino_*, bark, etc.)", () => {
+    for (const badId of [
+      "kino",
+      "kino-fake",
+      "kino_fake",
+      "kino-p115-checkin",
+      "bark",
+      "telegram",
+      "wecom",
+      "webhook",
+    ]) {
       const entry = makeValidCommunityEntry({ id: badId, origin: "community" });
       assert.throws(
         () => validatePluginEntry(entry, `${badId}.json`, { allowOfficial: false }),
@@ -569,6 +578,23 @@ display-name = "测试任务"
         () => packKplugin({ pluginDir: badScriptDir, out: path.join(dir, "bad-script.kplugin") }),
         /shebang/,
       );
+
+      // P1-2: reject CRLF, ASCII control chars, >255B shebang line, relative paths, and `..` segments
+      for (const [content, expectedErr] of [
+        ["#!/bin/sh\r\necho hi\n", /CRLF/],
+        ["#!/bin/sh\x07\necho hi\n", /控制字符/],
+        [`#!/${"a".repeat(253)}\necho hi\n`, /255 字节/],
+        ["#!python3\nprint('{}')\n", /绝对路径/],
+        ["#!./run.sh\necho hi\n", /绝对路径/],
+        ["#!/\necho hi\n", /绝对路径/],
+        ["#!/usr/bin/../bin/sh\necho hi\n", /\.\./],
+      ]) {
+        writeFileSync(path.join(badScriptDir, "bin", "plugin"), content);
+        assert.throws(
+          () => packKplugin({ pluginDir: badScriptDir, out: path.join(dir, "bad-script.kplugin") }),
+          expectedErr,
+        );
+      }
 
       // kprc + arch = "any" fails; wasm + protocol fails
       writeFileSync(

@@ -89,7 +89,7 @@ const SEMVER_NO_BUILD_RE =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?$/;
 
 const PLUGIN_ID_RE = /^[a-z][a-z0-9_-]{2,56}$/;
-const MAX_SHEBANG_LINE_BYTES = 256;
+const MAX_SHEBANG_LINE_BYTES = 255;
 
 let crc32Table = null;
 function computeCrc32(buf) {
@@ -570,6 +570,12 @@ function validateShebangScript(binBytes, filePath) {
   }
   const lfIdx = binBytes.indexOf(0x0a);
   const firstLineRaw = lfIdx === -1 ? binBytes : binBytes.subarray(0, lfIdx);
+  if (firstLineRaw.includes(0x0d)) {
+    throw new Error(`脚本 shebang 首行禁止使用 CRLF（\\r\\n），请转换为 LF（\\n）: ${filePath}`);
+  }
+  if (firstLineRaw.some((b) => (b < 0x20 && b !== 0x09) || b === 0x7f)) {
+    throw new Error(`脚本 shebang 首行不允许包含控制字符: ${filePath}`);
+  }
   if (firstLineRaw.length > MAX_SHEBANG_LINE_BYTES) {
     throw new Error(
       `脚本 shebang 首行长度 ${firstLineRaw.length} 字节超过上限 ${MAX_SHEBANG_LINE_BYTES} 字节: ${filePath}`,
@@ -581,9 +587,15 @@ function validateShebangScript(binBytes, filePath) {
   } catch {
     throw new Error(`脚本 shebang 首行不是合法 UTF-8 文本: ${filePath}`);
   }
-  const interpreter = firstLine.slice(2).replace(/\r$/, "").trim();
+  const interpreter = firstLine.slice(2).trim().split(/\s+/)[0] ?? "";
   if (!interpreter) {
     throw new Error(`脚本 shebang 首行缺少解释器路径（例如 #!/bin/sh 或 #!/usr/bin/env python3）: ${filePath}`);
+  }
+  if (!interpreter.startsWith("/") || interpreter === "/") {
+    throw new Error(`脚本 shebang 解释器路径必须是绝对路径（以 / 开头）: ${interpreter} (${filePath})`);
+  }
+  if (interpreter.split("/").includes("..")) {
+    throw new Error(`脚本 shebang 解释器路径禁止包含 .. 路径段: ${interpreter} (${filePath})`);
   }
 }
 

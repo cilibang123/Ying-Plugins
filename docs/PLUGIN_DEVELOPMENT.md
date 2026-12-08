@@ -31,7 +31,7 @@
 
 | 字段 | 必填 | 类型 / 约束 | 说明 |
 | --- | --- | --- | --- |
-| `id` | 是 | `^[a-z][a-z0-9_-]{2,56}$` | 唯一插件 ID（3~57 位小写字母开头，仅含小写字母、数字、下划线、短横线，**禁止点号**）。禁用保留路由（`status`、`upload`、`safe-mode`、`incoming`、`system`、`retained-data`、`market`）。社区插件严禁使用官方保留 ID（`kino-*`、`bark`、`telegram`、`wecom`、`webhook`） |
+| `id` | 是 | `^[a-z][a-z0-9_-]{2,56}$` | 唯一插件 ID（3~57 位小写字母开头，仅含小写字母、数字、下划线、短横线，**禁止点号**）。禁用保留路由（`status`、`upload`、`safe-mode`、`incoming`、`system`、`retained-data`、`market`）。社区插件严禁使用官方保留 ID（`kino`、`kino-*`、`kino_*`、`bark`、`telegram`、`wecom`、`webhook`） |
 | `name` | 是 | 非空字符串 | 插件中心展示名称 |
 | `version` | 是 | SemVer（≤ 64 字节，禁 `+build`） | 例如 `1.0.0`、`0.2.0-beta.1` |
 | `description` | 是 | 非空字符串 | 插件功能说明 |
@@ -234,7 +234,7 @@ description = "接收第三方授权回调"
 
 - 非空，且以 `#!` shebang 开头；
 - 不含 `NUL`（`\0`）字节；
-- 首行是合法 UTF-8、长度 **≤ 256 字节** 且解释器路径非空（如 `#!/bin/sh`、`#!/usr/bin/env python3`）；
+- 首行是合法 UTF-8、使用 LF 换行（禁止 Windows `CRLF` 与控制字符）、长度 **≤ 255 字节**，且解释器路径为以 `/` 开头的绝对路径、不含 `..`（如 `#!/bin/sh`、`#!/usr/bin/env python3`）；
 - 解包后宿主自动赋予 `0700` 可执行权限。
 
 ---

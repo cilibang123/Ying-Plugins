@@ -29,7 +29,10 @@ export const MARKET_INDEX_SIGNATURE_DOMAIN = Buffer.from("kino-plugin-market-ind
 export const RESERVED_OFFICIAL_IDS = Object.freeze(new Set(["bark", "telegram", "wecom", "webhook"]));
 
 export function isReservedOfficialId(id) {
-  return typeof id === "string" && (id.startsWith("kino-") || RESERVED_OFFICIAL_IDS.has(id));
+  return (
+    typeof id === "string" &&
+    (id === "kino" || id.startsWith("kino-") || id.startsWith("kino_") || RESERVED_OFFICIAL_IDS.has(id))
+  );
 }
 
 // Aligned with Kino 105-1 `scripts/build-market-index.mjs` & `market/mod.rs`.
@@ -237,7 +240,7 @@ export function validatePluginEntry(entry, filename, { allowOfficial = false } =
   const reserved = isReservedOfficialId(entry.id);
   if (entry.origin === "community" && reserved) {
     throw new Error(
-      `${filename}: 社区条目严禁冒用官方保留 ID "${entry.id}"（kino-* / bark / telegram / wecom / webhook）`,
+      `${filename}: 社区条目严禁冒用官方保留 ID "${entry.id}"（kino / kino-* / kino_* / bark / telegram / wecom / webhook）`,
     );
   }
   if ((entry.origin === "official" || reserved) && !allowOfficial) {
