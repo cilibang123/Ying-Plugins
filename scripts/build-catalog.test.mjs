@@ -40,7 +40,7 @@ function makeValidCommunityEntry(overrides = {}) {
     name: "Alice 定时任务示例",
     summary: "测试用社区多版本插件",
     description: "用于单元测试验证多版本、预发布与撤回逻辑。",
-    category: "task",
+    category: "automation",
     author: "alice",
     homepage: "https://github.com/alice/kino-demo-task",
     source: "https://github.com/alice/kino-demo-task",
@@ -293,6 +293,44 @@ describe("build-catalog.mjs", () => {
       () => validatePluginEntry(dupVer, `${dupVer.id}.json`),
       /重复版本号/,
     );
+
+    // Non-105-1 category values (e.g. legacy "task" / "utility") rejected
+    for (const badCat of ["task", "utility", "integration"]) {
+      assert.throws(
+        () => validatePluginEntry(makeValidCommunityEntry({ category: badCat }), "alice-demo-task.json"),
+        /category 无效/,
+      );
+    }
+
+    // Kebab-case capability rejected with snake_case hint
+    const kebabCap = makeValidCommunityEntry();
+    kebabCap.versions[2].capabilities = ["segment-provider"];
+    assert.throws(
+      () => validatePluginEntry(kebabCap, `${kebabCap.id}.json`),
+      /snake_case.*segment_provider/,
+    );
+
+    // WASM accepts wasm32-wasip2 and rejects linux-x86_64; exec rejects wasm32-wasip2
+    const wasmTargetEntry = makeValidCommunityEntry();
+    wasmTargetEntry.versions[2].artifacts[0].platform = "wasm32-wasip2";
+    assert.equal(
+      validatePluginEntry(wasmTargetEntry, `${wasmTargetEntry.id}.json`).versions[1].artifacts[0].platform,
+      "wasm32-wasip2",
+    );
+
+    const badWasmPlatform = makeValidCommunityEntry();
+    badWasmPlatform.versions[2].artifacts[0].platform = "linux-x86_64";
+    assert.throws(
+      () => validatePluginEntry(badWasmPlatform, `${badWasmPlatform.id}.json`),
+      /wasm 运行时插件仅允许/,
+    );
+
+    const badExecPlatform = makeValidCommunityEntry();
+    badExecPlatform.versions[1].artifacts[0].platform = "wasm32-wasip2";
+    assert.throws(
+      () => validatePluginEntry(badExecPlatform, `${badExecPlatform.id}.json`),
+      /exec 运行时不允许使用 wasm32-wasip2/,
+    );
   });
 
   it("signs index.json with ephemeral Ed25519 key pair and verifies index.json.sig", () => {
@@ -349,6 +387,27 @@ describe("build-catalog.mjs", () => {
       // Tampering index.json fails Ed25519 verification
       const tampered = Buffer.from(indexBytes.toString("utf8").replace("首发版本", "篡改版本"), "utf8");
       assert.throws(() => verifySignatureEd25519(tampered, sigBytes, pubPem), /验证失败/);
+
+      // Extra unknown fields in index.json.sig rejected (matches Rust RawSignature deny_unknown_fields)
+      const parsedSig = JSON.parse(sigBytes.toString("utf8"));
+      const sigWithExtra = Buffer.from(
+        JSON.stringify({ ...parsedSig, algorithm: "ed25519" }),
+        "utf8",
+      );
+      assert.throws(() => verifySignatureEd25519(indexBytes, sigWithExtra, pubPem), /只能包含/);
+      writeFileSync(sigPath, sigWithExtra);
+      assert.throws(
+        () =>
+          buildCatalog({
+            pluginsDir,
+            out: outPath,
+            sigOut: sigPath,
+            allowOfficial: true,
+            check: true,
+          }),
+        /只能包含/,
+      );
+      writeFileSync(sigPath, sigBytes);
 
       // World-readable private key file rejected
       chmodSync(privPath, 0o644);

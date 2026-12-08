@@ -17,11 +17,17 @@
 
 | 平台键 | 适用插件类型 | 说明 |
 | --- | --- | --- |
-| `any` | `runtime = "wasm"` 或 `runtime = "exec"` + `protocol = "oneshot"` 脚本 | 单包跨架构通用（WASM 强制使用 `any`） |
+| `any` | `runtime = "wasm"` 或 `runtime = "exec"` + `protocol = "oneshot"` 脚本 | 单包跨架构通用（WASM 推荐填 `any`，也支持 `wasm32-wasip2`） |
+| `wasm32-wasip2` | `runtime = "wasm"` | 可选精确 WASM 目标标识（宿主优先匹配 `wasm32-wasip2`，回退 `any`） |
 | `linux-x86_64` | `runtime = "exec"` Linux 64 位 x86_64 二进制 | 主流 x86 NAS / Docker 环境，建议优先提供 |
 | `linux-aarch64` | `runtime = "exec"` Linux 64 位 ARM64 二进制 | 树莓派 / RK3588 / ARM NAS Docker 环境 |
 
 同一版本内不得重复声明相同的 `platform`。
+
+### 分类（`category`）与能力（`capabilities`）取值
+
+- **`category`（6 选 1）**：`notify`（通知）、`subtitle`（字幕）、`media`（媒体增强/片头片尾）、`resource`（资源源）、`automation`（定时任务与自动化）、`tools`（通用工具）。
+- **`capabilities`（严格 `snake_case`）**：`notify_channel`、`scheduled_task`、`segment_provider`、`subtitle_provider`、`resource_source`、`view`。
 
 ---
 

@@ -20,6 +20,8 @@ import crypto from "node:crypto";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const DEFAULT_REPOSITORY_URL = "https://github.com/cilibang123/kino-plugins";
 export const INDEX_SCHEMA_VERSION = 1;
+export const MAX_INDEX_BYTES = 4 * 1024 * 1024;
+export const MAX_SIG_BYTES = 4 * 1024;
 
 // Aligned with `crates/kino-plugin-contract/src/manifest.rs` (`is_reserved_id`).
 export const RESERVED_OFFICIAL_IDS = Object.freeze(new Set(["bark", "telegram", "wecom", "webhook"]));
@@ -28,16 +30,17 @@ export function isReservedOfficialId(id) {
   return typeof id === "string" && (id.startsWith("kino-") || RESERVED_OFFICIAL_IDS.has(id));
 }
 
+// Aligned with Kino 105-1 `scripts/build-market-index.mjs` & `market/mod.rs`.
 const ALLOWED_CATEGORIES = new Set([
   "notify",
-  "task",
-  "media",
   "subtitle",
+  "media",
   "resource",
-  "integration",
-  "utility",
+  "automation",
+  "tools",
 ]);
 
+// Strict snake_case aligned with `crates/kino-plugin-contract/src/extension.rs` & 105-1 `build-market-index.mjs`.
 const ALLOWED_CAPABILITIES = new Set([
   "notify_channel",
   "scheduled_task",
@@ -45,11 +48,6 @@ const ALLOWED_CAPABILITIES = new Set([
   "subtitle_provider",
   "resource_source",
   "view",
-  "notify-channel",
-  "scheduled-task",
-  "segment-provider",
-  "subtitle-provider",
-  "resource-source",
 ]);
 
 // Aligned with `crates/kino-plugin-contract/src/operations.rs` (`ALLOWED_HOST_OPERATIONS`).
@@ -64,7 +62,7 @@ const ALLOWED_HOST_OPERATIONS = new Set([
   "notify.send",
 ]);
 
-const ALLOWED_PLATFORMS = new Set(["any", "linux-x86_64", "linux-aarch64"]);
+const ALLOWED_PLATFORMS = new Set(["any", "wasm32-wasip2", "linux-x86_64", "linux-aarch64"]);
 const ALLOWED_ENTRY_KEYS = new Set([
   "id",
   "name",
@@ -331,7 +329,11 @@ export function validatePluginEntry(entry, filename, { allowOfficial = false } =
     const capSet = new Set();
     for (const cap of v.capabilities) {
       if (typeof cap !== "string" || !ALLOWED_CAPABILITIES.has(cap)) {
-        throw new Error(`${ctx}.capabilities 包含未知能力: ${JSON.stringify(cap)}`);
+        const snakeHint =
+          typeof cap === "string" && ALLOWED_CAPABILITIES.has(cap.replaceAll("-", "_"))
+            ? `（请改用 snake_case: "${cap.replaceAll("-", "_")}"）`
+            : "";
+        throw new Error(`${ctx}.capabilities 包含未知能力: ${JSON.stringify(cap)}${snakeHint}`);
       }
       if (capSet.has(cap)) {
         throw new Error(`${ctx}.capabilities 包含重复项: ${cap}`);
@@ -396,11 +398,14 @@ export function validatePluginEntry(entry, filename, { allowOfficial = false } =
       assertAllowedKeys(art, ALLOWED_ARTIFACT_KEYS, artCtx);
       if (typeof art.platform !== "string" || !ALLOWED_PLATFORMS.has(art.platform)) {
         throw new Error(
-          `${artCtx}.platform 无效（${JSON.stringify(art.platform)}），仅支持 any / linux-x86_64 / linux-aarch64`,
+          `${artCtx}.platform 无效（${JSON.stringify(art.platform)}），仅支持 any / wasm32-wasip2 / linux-x86_64 / linux-aarch64`,
         );
       }
-      if (v.runtime === "wasm" && art.platform !== "any") {
-        throw new Error(`${artCtx}.platform: wasm 运行时插件仅允许 platform = "any"`);
+      if (v.runtime === "wasm" && art.platform !== "any" && art.platform !== "wasm32-wasip2") {
+        throw new Error(`${artCtx}.platform: wasm 运行时插件仅允许 platform = "any" 或 "wasm32-wasip2"`);
+      }
+      if (v.runtime === "exec" && art.platform === "wasm32-wasip2") {
+        throw new Error(`${artCtx}.platform: exec 运行时不允许使用 wasm32-wasip2`);
       }
       if (v.runtime === "exec" && art.platform === "any" && v.protocol !== "oneshot") {
         throw new Error(`${artCtx}.platform: exec 运行时仅 protocol = "oneshot" 允许 platform = "any"`);
@@ -564,6 +569,9 @@ export function buildCatalog(options = {}) {
       plugins,
     };
     const expectedRaw = `${JSON.stringify(expectedDoc, null, 2)}\n`;
+    if (Buffer.byteLength(existingRaw, "utf8") > MAX_INDEX_BYTES) {
+      throw new Error(`--check 失败：index.json 大小超过宿主上限 ${MAX_INDEX_BYTES} 字节（4 MiB）`);
+    }
     if (existingRaw !== expectedRaw) {
       throw new Error(
         `--check 失败：${outPath} 与 plugins/*.json 生成结果不一致，请重新运行 node scripts/build-catalog.mjs 并提交更新`,
@@ -574,11 +582,25 @@ export function buildCatalog(options = {}) {
         throw new Error(`--check 失败：index.json 声明 signed=true 但缺少签名文件 ${sigOutPath}`);
       }
       const sigRaw = readFileSync(sigOutPath);
+      if (sigRaw.length > MAX_SIG_BYTES) {
+        throw new Error(`--check 失败：index.json.sig 大小超过宿主上限 ${MAX_SIG_BYTES} 字节（4 KiB）`);
+      }
       if (options.verifyKeyFile) {
         const pubPem = readFileSync(path.resolve(options.verifyKeyFile));
         verifySignatureEd25519(Buffer.from(existingRaw, "utf8"), sigRaw, pubPem);
       } else {
         const parsedSig = JSON.parse(sigRaw.toString("utf8"));
+        const sigKeys = Object.keys(parsedSig ?? {}).sort();
+        if (
+          !parsedSig ||
+          typeof parsedSig !== "object" ||
+          Array.isArray(parsedSig) ||
+          sigKeys.length !== 2 ||
+          sigKeys[0] !== "key_id" ||
+          sigKeys[1] !== "signature"
+        ) {
+          throw new Error('--check 失败：index.json.sig 只能包含 "key_id" 与 "signature" 两个字段');
+        }
         if (parsedSig.key_id !== expectedKeyId || typeof parsedSig.signature !== "string") {
           throw new Error("--check 失败：index.json.sig 格式或 key_id 与 index.json 不一致");
         }
@@ -630,12 +652,18 @@ export function buildCatalog(options = {}) {
     plugins,
   };
   const indexBytes = Buffer.from(`${JSON.stringify(indexDoc, null, 2)}\n`, "utf8");
+  if (indexBytes.length > MAX_INDEX_BYTES) {
+    throw new Error(`生成的 index.json 大小 ${indexBytes.length} 超过宿主上限 ${MAX_INDEX_BYTES} 字节（4 MiB）`);
+  }
   mkdirSync(path.dirname(outPath), { recursive: true });
   writeFileSync(outPath, indexBytes);
 
   let wroteSigPath = null;
   if (signingPem) {
     const signed = signBytesEd25519(indexBytes, signingPem);
+    if (signed.signatureJson.length > MAX_SIG_BYTES) {
+      throw new Error(`生成的 index.json.sig 大小超过上限 ${MAX_SIG_BYTES} 字节（4 KiB）`);
+    }
     mkdirSync(path.dirname(sigOutPath), { recursive: true });
     writeFileSync(sigOutPath, signed.signatureJson);
     wroteSigPath = sigOutPath;

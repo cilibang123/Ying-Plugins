@@ -51,14 +51,14 @@
     },
     "category": {
       "type": "string",
+      "description": "Aligned with Kino 105-1 market categories (backend defaults empty to tools).",
       "enum": [
         "notify",
-        "task",
-        "media",
         "subtitle",
+        "media",
         "resource",
-        "integration",
-        "utility"
+        "automation",
+        "tools"
       ]
     },
     "author": {
@@ -119,18 +119,14 @@
     },
     "capability": {
       "type": "string",
+      "description": "Strict snake_case capability names aligned with kino-plugin-contract (extension.rs) and 105-1 build-market-index.mjs.",
       "enum": [
         "notify_channel",
         "scheduled_task",
         "segment_provider",
         "subtitle_provider",
         "resource_source",
-        "view",
-        "notify-channel",
-        "scheduled-task",
-        "segment-provider",
-        "subtitle-provider",
-        "resource-source"
+        "view"
       ]
     },
     "hostOperation": {
@@ -163,6 +159,7 @@
         },
         "paths": {
           "type": "array",
+          "description": "Declared paths summary: read-only as \"<path>\", read-write as \"<path> (rw)\".",
           "uniqueItems": true,
           "maxItems": 64,
           "items": {
@@ -189,7 +186,7 @@
       "properties": {
         "platform": {
           "type": "string",
-          "enum": ["any", "linux-x86_64", "linux-aarch64"]
+          "enum": ["any", "wasm32-wasip2", "linux-x86_64", "linux-aarch64"]
         },
         "url": {
           "type": "string",
@@ -285,7 +282,24 @@
               "artifacts": {
                 "items": {
                   "properties": {
-                    "platform": { "const": "any" }
+                    "platform": { "enum": ["any", "wasm32-wasip2"] }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "runtime": { "const": "exec" } },
+            "required": ["runtime"]
+          },
+          "then": {
+            "properties": {
+              "artifacts": {
+                "items": {
+                  "properties": {
+                    "platform": { "enum": ["any", "linux-x86_64", "linux-aarch64"] }
                   }
                 }
               }

@@ -357,7 +357,17 @@ jobs:
               });
             }
 
+            function inferCategory(caps) {
+              if (caps.includes("notify_channel")) return "notify";
+              if (caps.includes("subtitle_provider")) return "subtitle";
+              if (caps.includes("segment_provider")) return "media";
+              if (caps.includes("resource_source")) return "resource";
+              if (caps.includes("scheduled_task")) return "automation";
+              return "tools";
+            }
+
             for (const { manifest, artifacts } of grouped.values()) {
+              const caps = manifest.provides.map((s) => s.replace(/^provides\./, "").replaceAll("-", "_"));
               const entryPath = path.join("plugins", `${manifest.id}.json`);
               const existing = existsSync(entryPath)
                 ? JSON.parse(readFileSync(entryPath, "utf8"))
@@ -366,7 +376,7 @@ jobs:
                     name: manifest.name,
                     summary: manifest.description.slice(0, 160),
                     description: manifest.description,
-                    category: "utility",
+                    category: inferCategory(caps),
                     author: "Kino Official",
                     homepage: `https://github.com/${repoSlug}`,
                     origin: "official",
@@ -374,7 +384,6 @@ jobs:
                     versions: [],
                   };
               const isPre = manifest.version.includes("-");
-              const caps = manifest.provides.map((s) => s.replace(/^provides\./, "").replaceAll("-", "_"));
               const prev = existing.versions.find((v) => v.version === manifest.version);
               const nextVer = {
                 version: manifest.version,
