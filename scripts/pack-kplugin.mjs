@@ -463,7 +463,7 @@ export function buildPkzip2(rawEntries) {
     cd.writeUInt16LE(0, 32);
     cd.writeUInt16LE(0, 34);
     cd.writeUInt16LE(0, 36);
-    const unixMode = entry.path === "bin/plugin" ? 0o100755 : 0o100644;
+    const unixMode = entry.path === "bin/plugin" ? 0o100700 : 0o100644;
     cd.writeUInt32LE((unixMode << 16) >>> 0, 38);
     cd.writeUInt32LE(offset >>> 0, 42);
 
@@ -585,9 +585,10 @@ function validateExecArtifact(binBytes, manifest, filePath) {
     return;
   }
 
-  if (hasShebang && manifest.protocol === "oneshot") {
-    validateShebangScript(binBytes, filePath);
-    return;
+  if (hasShebang) {
+    throw new Error(
+      `检测到 shebang 脚本，请将 [plugin].arch 设为 "any"（声明具体架构 ${manifest.arch} 时 bin/plugin 必须是 64 位 ELF 可执行文件）: ${filePath}`,
+    );
   }
 
   if (

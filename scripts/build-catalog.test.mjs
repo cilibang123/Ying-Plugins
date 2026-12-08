@@ -455,6 +455,13 @@ display-name = "测试任务"
         /e_machine=183.*不匹配/,
       );
 
+      // Shebang script with explicit arch = "linux-x86_64" fails with hint to use arch = "any"
+      writeFileSync(x64Bin, "#!/bin/sh\necho '{}'\n");
+      assert.throws(
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-shebang-arch.kplugin") }),
+        /arch.*any/,
+      );
+
       // arch = "any" without shebang fails
       const badScriptDir = path.join(dir, "bad-script");
       mkdirSync(path.join(badScriptDir, "bin"), { recursive: true });
@@ -483,6 +490,60 @@ display-name = "测试任务"
       assert.throws(
         () => packKplugin({ pluginDir: badScriptDir, out: path.join(dir, "bad-script.kplugin") }),
         /shebang/,
+      );
+
+      // kprc + arch = "any" fails; wasm + protocol fails
+      writeFileSync(
+        path.join(badScriptDir, "kino-plugin.toml"),
+        `[plugin]
+id = "test-bad-kprc"
+name = "kprc 禁 any 测试"
+version = "0.1.0"
+description = "测试 kprc 禁 any"
+publisher = "Test"
+contract = "^1.0"
+runtime = "exec"
+protocol = "kprc"
+arch = "any"
+
+[permissions]
+network = false
+
+[provides.scheduled-task]
+key = "run"
+display-name = "测试任务"
+`,
+      );
+      writeFileSync(path.join(badScriptDir, "bin", "plugin"), "#!/bin/sh\necho '{}'\n");
+      assert.throws(
+        () => packKplugin({ pluginDir: badScriptDir, out: path.join(dir, "bad-kprc.kplugin") }),
+        /protocol = "oneshot"/,
+      );
+
+      writeFileSync(
+        path.join(badScriptDir, "kino-plugin.toml"),
+        `[plugin]
+id = "test-bad-wasm"
+name = "wasm 禁 protocol 测试"
+version = "0.1.0"
+description = "测试 wasm 禁 protocol"
+publisher = "Test"
+contract = "^1.0"
+runtime = "wasm"
+protocol = "oneshot"
+
+[permissions]
+network = false
+
+[provides.scheduled-task]
+key = "run"
+display-name = "测试任务"
+`,
+      );
+      writeFileSync(path.join(badScriptDir, "plugin.wasm"), Buffer.from([0x00, 0x61, 0x73, 0x6d, 1, 0, 0, 0]));
+      assert.throws(
+        () => packKplugin({ pluginDir: badScriptDir, out: path.join(dir, "bad-wasm.kplugin") }),
+        /wasm 运行时插件不允许声明 \[plugin\]\.protocol/,
       );
 
       assert.throws(() => parsePackCliArgs(["--private-key", "xxx"]), /禁止通过命令行参数传递私钥/);
