@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T20:50:39Z",
+  "generated_at": "2026-12-08T20:57:04Z",
   "signed": true,
   "key_id": "63d605b71d11da68",
   "repository": "https://github.com/cilibang123/Ying-Plugins",
@@ -62,8 +62,8 @@
       "license": "Proprietary",
       "icon": {
         "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-p115-checkin.png",
-        "sha256": "9550f28b6c2e656dd6a93f6a76cff0b4e93d3859ede1c601f5cd4b7ca5dab2c8",
-        "size": 35623
+        "sha256": "0a922e29ca67422ad88595d0bfa8228f8323e1b90ff76fe4bb2e91a8b82afebf",
+        "size": 26821
       },
       "origin": "official",
       "latest": "1.0.0",
@@ -92,8 +92,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-              "sha256": "119f9ff12eee9815617cc57bd9a32050fc05e8be5c4fb6a1ab879c29f4266a9d",
-              "size": 131779
+              "sha256": "52c370c2accba6d8630bb5e62702088cc92b634f8777d8f778ced291ed3c99cb",
+              "size": 122879
             }
           ]
         }
@@ -111,8 +111,8 @@
       "license": "Proprietary",
       "icon": {
         "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-p115-recyclebin.png",
-        "sha256": "859b4d7ed5b4c3b120bf14ebac60837d3c258026d8e3c2f96b04d7dfc431c337",
-        "size": 36448
+        "sha256": "22a89d260264dc252e9541534d7fbbc7c9cd826c2cc53cefe9e6d010e84fd467",
+        "size": 27579
       },
       "origin": "official",
       "latest": "1.0.0",
@@ -142,8 +142,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-              "sha256": "1d5a8dfba9ab61da6b54f44a33f73e3717be47581cee7fecb3ccf0c04d61bc97",
-              "size": 114253
+              "sha256": "cdcde6cc1e0e02ed20a979e9b4cb6536ef2899dad7c949147db366a8cc4f6563",
+              "size": 105268
             }
           ]
         }

@@ -36,15 +36,15 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-          "sha256": "1d5a8dfba9ab61da6b54f44a33f73e3717be47581cee7fecb3ccf0c04d61bc97",
-          "size": 114253
+          "sha256": "cdcde6cc1e0e02ed20a979e9b4cb6536ef2899dad7c949147db366a8cc4f6563",
+          "size": 105268
         }
       ]
     }
   ],
   "icon": {
     "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-p115-recyclebin.png",
-    "sha256": "859b4d7ed5b4c3b120bf14ebac60837d3c258026d8e3c2f96b04d7dfc431c337",
-    "size": 36448
+    "sha256": "22a89d260264dc252e9541534d7fbbc7c9cd826c2cc53cefe9e6d010e84fd467",
+    "size": 27579
   }
 }
