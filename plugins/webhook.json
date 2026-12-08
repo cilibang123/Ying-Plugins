@@ -31,15 +31,15 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/webhook-1.0.0-any.kplugin",
-          "sha256": "833a0cee399f38d28d38fbd0040f128f0e96581bbf21c90435d1a5ffc6dfe669",
-          "size": 201257
+          "sha256": "16bee3df8d7e9bb007e13c940dcd6d6060367ed6e8d2628172b547a5ec742852",
+          "size": 95453
         }
       ]
     }
   ],
   "icon": {
     "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/webhook.png",
-    "sha256": "20e25cf1a6a09179b492c0fa4209115108bb785ab87c773050470714bd385c2c",
-    "size": 139831
+    "sha256": "68feceeff7b2c2eb1667d6e323d5cfa956dde1f8a3526d9a260fe2010e8f9780",
+    "size": 35021
   }
 }

@@ -38,15 +38,15 @@
         {
           "platform": "linux-x86_64",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
-          "sha256": "b7f4f05ada4fee1d0f58c3027f4530adbea9c33ca3e9eec00297c0b19fca9992",
-          "size": 5008472
+          "sha256": "b24a73a0240c489d8b3ae3a3ff231375cf5df7016a5166f7909226e88b05ddb0",
+          "size": 4904439
         }
       ]
     }
   ],
   "icon": {
     "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-tg-collector.png",
-    "sha256": "09c4ae70c4458a6d08005c3e8cef8d67e4f5f39d2880e94d1ae21efe6239fe22",
-    "size": 120678
+    "sha256": "dc0c1c5de0a197e9861c4f2f3abff4ff830f6378677132ce2069fea5d043713e",
+    "size": 17356
   }
 }
