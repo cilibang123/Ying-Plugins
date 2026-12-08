@@ -2,7 +2,7 @@
   "id": "author-my-plugin",
   "name": "示例社区插件名称",
   "summary": "一句话说明插件用途（显示在插件市场卡片上，建议 40 字以内）",
-  "description": "复制本模板到 plugins/<你的插件ID>.json 后，请删掉不需要的示例版本，替换为你的真实 Release 地址、SHA-256 与字节大小。社区条目禁止使用官方保留 ID（kino-*、bark、telegram、wecom、webhook），且 origin 必须为 community。",
+  "description": "复制本模板到 plugins/<你的插件ID>.json 后，请删掉不需要的示例版本，替换为你的真实 Release 地址、SHA-256 与字节大小。社区条目禁止使用官方保留 ID（kino、kino-*、kino_*、bark、telegram、wecom、webhook）及宿主机保留路由名（含 market），且 origin 必须为 community。",
   "category": "automation",
   "author": "你的名字或 GitHub 用户名",
   "homepage": "https://github.com/your-org/your-kino-plugin",

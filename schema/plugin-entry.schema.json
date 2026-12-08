@@ -307,6 +307,26 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "runtime": { "const": "exec" },
+              "artifacts": {
+                "contains": {
+                  "properties": { "platform": { "const": "any" } },
+                  "required": ["platform"]
+                }
+              }
+            },
+            "required": ["runtime", "artifacts"]
+          },
+          "then": {
+            "properties": {
+              "protocol": { "const": "oneshot" }
+            },
+            "required": ["protocol"]
+          }
         }
       ]
     }

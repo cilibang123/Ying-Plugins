@@ -2,7 +2,7 @@
 // Builds, validates, and optionally Ed25519-signs Kino plugin market `index.json` (Plan 105 schema = 1).
 // Zero external dependencies: works on Node 20+ using only built-in modules.
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
@@ -677,6 +677,9 @@ export function buildCatalog(options = {}) {
     mkdirSync(path.dirname(sigOutPath), { recursive: true });
     writeFileSync(sigOutPath, signed.signatureJson);
     wroteSigPath = sigOutPath;
+  } else {
+    // Prevent stale detached signatures from lingering after an unsigned rebuild.
+    rmSync(sigOutPath, { force: true });
   }
 
   return {

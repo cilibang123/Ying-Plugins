@@ -73,7 +73,7 @@ https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/index.json.sig
 
 - **WASM 沙箱插件（`runtime = "wasm"`）**：受 Kino WASI 沙箱隔离，仅能调用管理员明确批准的网络访问或白名单宿主操作，无法直接读取宿主机本地文件或环境变量。
 - **原生可执行插件（`runtime = "exec"`）**：无论是 `oneshot` 还是 `kprc`，均以与 Kino 相同的 OS 用户权限运行，**不受操作系统级沙箱隔离**。Kino 安装批准抽屉会以醒目提示要求管理员显式知情确认后才可启用。
-- **官方保留命名空间**：`kino-*` 前缀以及 `bark`、`telegram`、`wecom`、`webhook` 为官方保留插件 ID，Kino 宿主会强制校验官方 Ed25519 签名以防冒充；第三方社区插件请使用独立非保留 ID。
+- **官方保留命名空间**：`kino`、`kino-*`、`kino_*` 以及 `bark`、`telegram`、`wecom`、`webhook` 为官方保留插件 ID，Kino 宿主会强制校验官方 Ed25519 签名以防冒充；第三方社区插件请使用独立非保留 ID。
 - **社区责任边界**：第三方插件的源码、二进制产物、Release 可用性与后续维护由各自作者负责。本仓库维护者负责索引格式校验、基本安全审查与必要时的版本 `yanked` / 下架处理，不对第三方插件源码行为或外部服务作担保。
 - **零凭据承诺**：本仓库严禁提交任何密码、Token、Cookie、115 安全密钥或签名私钥。
 

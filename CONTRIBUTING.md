@@ -37,8 +37,8 @@
 
 以下任意一条不满足，CI 将直接拒绝合并：
 
-- **禁止冒用官方保留 ID**：社区插件（`origin = "community"`）严禁使用以 `kino-` 开头的 ID，以及保留 ID `bark`、`telegram`、`wecom`、`webhook`；且社区 PR 不允许新增或修改 `origin = "official"` 条目。
-- **插件 ID 一致且合规**：文件名必须严格为 `plugins/<id>.json`，与包内 `kino-plugin.toml` 的 `[plugin].id` 完全一致，且必须匹配 `^[a-z][a-z0-9_-]{2,56}$`（**禁止点号**，禁用 `status`、`upload`、`safe-mode`、`incoming`、`system`、`retained-data`）。
+- **禁止冒用官方保留 ID**：社区插件（`origin = "community"`）严禁使用 `kino`、`kino-*`、`kino_*` 以及保留 ID `bark`、`telegram`、`wecom`、`webhook`；且社区 PR 不允许新增或修改 `origin = "official"` 条目。
+- **插件 ID 一致且合规**：文件名必须严格为 `plugins/<id>.json`，与包内 `kino-plugin.toml` 的 `[plugin].id` 完全一致，且必须匹配 `^[a-z][a-z0-9_-]{2,56}$`（**禁止点号**，禁用宿主机保留路由 `status`、`upload`、`safe-mode`、`incoming`、`system`、`retained-data`、`market`）。
 - **不可变 HTTPS 下载地址**：`artifacts[].url` 必须是 `https://` 开头且以 `.kplugin` 结尾的版本化 Release 地址，严禁 `http://`、`file://`、URL 含 `@` 凭据信息或可被覆盖的 `/releases/latest/` 链接。
 - **校验值真实有效**：每个产物必须填写 64 位小写 `sha256` 与精确 `size` 整数（`1` ~ `52428800` 字节）。
 - **权限如实一致**：`capabilities` 与 `permissions_summary`（`network`、`operations`、`paths`、`callbacks`）必须与 `.kplugin` 内 `kino-plugin.toml` 完全一致。

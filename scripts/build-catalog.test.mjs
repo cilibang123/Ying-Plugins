@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
@@ -444,6 +444,18 @@ describe("build-catalog.mjs", () => {
         /只能包含/,
       );
       writeFileSync(sigPath, sigBytes);
+      assert.equal(existsSync(sigPath), true);
+
+      // Unsigned rebuild MUST remove stale index.json.sig (P2-4)
+      const unsignedRes = buildCatalog({
+        pluginsDir,
+        out: outPath,
+        sigOut: sigPath,
+        allowOfficial: true,
+        generatedAt: "2026-12-08T16:05:00Z",
+      });
+      assert.equal(unsignedRes.signed, false);
+      assert.equal(existsSync(sigPath), false);
 
       // World-readable private key file rejected
       chmodSync(privPath, 0o644);
