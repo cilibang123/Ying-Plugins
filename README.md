@@ -15,6 +15,7 @@
 | Go 单文件交叉编译零依赖资源源插件 | [Go 示例（`example-go-search`）](examples/go-resource-search/) |
 | Rust WASM 沙箱写 50 KB 全平台插件 | [Rust WASM 示例（`example-rust-wasm`）](examples/rust-wasm-minimal/) |
 | 提交第三方插件首次上架或发布新版本 | [商店上架指南](CONTRIBUTING.md) |
+| 3 步自建个人第三方 GitHub 插件源（免私钥、免提 PR） | [自建第三方 GitHub 插件源](CONTRIBUTING.md#6-3-步自建个人第三方-github-插件源免私钥免提-pr) |
 | 复制社区插件索引条目模板 | [索引条目模板](templates/plugin.json) |
 | 查阅市场索引 JSON Schema（`schema = 1`） | [条目 JSON Schema](schema/plugin-entry.schema.json) |
 | 了解官方插件首批与后续规划 | [官方插件路线图](ROADMAP.md) |
