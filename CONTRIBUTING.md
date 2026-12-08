@@ -1,6 +1,8 @@
-# Kino 插件商店上架指南
+# Ying 插件商店上架指南
 
-本文说明第三方社区作者如何向 `cilibang123/kino-plugins` 公开插件市场提交首次上架、发布新版本以及撤回问题版本。插件清单规范、运行协议与打包方法请先阅读[插件开发指南](docs/PLUGIN_DEVELOPMENT.md)。
+本文说明第三方社区作者如何向 `cilibang123/Ying-Plugins` 公开插件市场提交首次上架、发布新版本以及撤回问题版本（底层运行协议与清单字段沿用 `kino-plugin.toml`）。插件清单规范、运行协议与打包方法请先阅读[插件开发指南](docs/PLUGIN_DEVELOPMENT.md)。
+
+> **收录范围说明**：本仓库面向 Ying 通用影音与家庭/亲友 NAS 场景，不收录 R18 成人内容插件（未来由独立仓库 `Momo-Plugins` 承载）。
 
 ---
 

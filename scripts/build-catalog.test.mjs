@@ -27,7 +27,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 const TEST_TMP_BASE = process.env.CANVAS_TASK_ARTIFACTS || os.tmpdir();
 
 function withTempDir(fn) {
-  const dir = mkdtempSync(path.join(TEST_TMP_BASE, "kino-plugins-test-"));
+  const dir = mkdtempSync(path.join(TEST_TMP_BASE, "ying-plugins-test-"));
   try {
     return fn(dir);
   } finally {
@@ -179,7 +179,7 @@ describe("build-catalog.mjs", () => {
       const firstRaw = readFileSync(outPath, "utf8");
       const doc = JSON.parse(firstRaw);
       assert.equal(doc.schema, 1);
-      assert.equal(doc.repository, "https://github.com/cilibang123/kino-plugins");
+      assert.equal(doc.repository, "https://github.com/cilibang123/Ying-Plugins");
       assert.deepEqual(
         doc.plugins.map((p) => p.id),
         ["alpha-plugin", "zeta-plugin"],
@@ -237,10 +237,18 @@ describe("build-catalog.mjs", () => {
       /--allow-official/,
     );
 
-    // Allowed when explicitly running with --allow-official
-    const allowed = validatePluginEntry(spoofedOfficial, "kino-spoof.json", { allowOfficial: true });
+    // Allowed when explicitly running with --allow-official (including closed-source Proprietary license & source: null)
+    const closedOfficial = makeValidCommunityEntry({
+      id: "kino-spoof",
+      origin: "official",
+      source: null,
+      license: "Proprietary",
+    });
+    const allowed = validatePluginEntry(closedOfficial, "kino-spoof.json", { allowOfficial: true });
     assert.equal(allowed.id, "kino-spoof");
     assert.equal(allowed.origin, "official");
+    assert.equal(allowed.license, "Proprietary");
+    assert.equal(allowed.source, null);
   });
 
   it("rejects dotted plugin IDs, non-HTTPS URLs, mutable latest URLs, bad SHA-256, and oversized packages", () => {

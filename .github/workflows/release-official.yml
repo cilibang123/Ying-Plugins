@@ -273,7 +273,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.verify-and-sign.outputs.release_tag }}
-          name: Kino Official Plugins ${{ needs.verify-and-sign.outputs.release_tag }}
+          name: Ying Official Plugins ${{ needs.verify-and-sign.outputs.release_tag }}
           generate_release_notes: true
           make_latest: true
           files: |
@@ -377,8 +377,10 @@ jobs:
                     summary: manifest.description.slice(0, 160),
                     description: manifest.description,
                     category: inferCategory(caps),
-                    author: "Kino Official",
+                    author: "Ying Official",
                     homepage: `https://github.com/${repoSlug}`,
+                    source: null,
+                    license: "Proprietary",
                     origin: "official",
                     latest: manifest.version,
                     versions: [],

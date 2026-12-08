@@ -1,6 +1,14 @@
 MIT License
 
-Copyright (c) 2026 Kino contributors
+Scope Notice:
+This MIT License applies ONLY to the repository tooling, catalog scripts, JSON Schema,
+documentation, and minimal starter examples in this repository.
+Official compiled `.kplugin` binary packages distributed via GitHub Releases and the
+official market index (`origin = "official"`) are closed-source proprietary software
+governed by `LICENSE-OFFICIAL-PLUGINS.md` (All Rights Reserved).
+Community plugins (`origin = "community"`) are governed by their respective authors' licenses.
+
+Copyright (c) 2026 Ying / Kino contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
