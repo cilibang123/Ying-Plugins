@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   buildCatalog,
+  MARKET_INDEX_SIGNATURE_DOMAIN,
   parseCliArgs as parseCatalogCliArgs,
   validatePluginEntry,
 } from "./build-catalog.mjs";
@@ -234,10 +235,14 @@ describe("build-catalog.mjs", () => {
   });
 
   it("rejects dotted plugin IDs, non-HTTPS URLs, mutable latest URLs, bad SHA-256, and oversized packages", () => {
-    // Dotted ID rejected (PG constraint)
+    // Dotted ID rejected (PG constraint) & host route ID "market" rejected (105-1 P1-5)
     assert.throws(
       () => validatePluginEntry(makeValidCommunityEntry({ id: "alice.dotted" }), "alice.dotted.json"),
       /禁止点号/,
+    );
+    assert.throws(
+      () => validatePluginEntry(makeValidCommunityEntry({ id: "market" }), "market.json"),
+      /宿主保留路由名称/,
     );
 
     // Filename != id rejected
@@ -368,9 +373,17 @@ describe("build-catalog.mjs", () => {
 
       const indexBytes = readFileSync(outPath);
       const sigBytes = readFileSync(sigPath);
-      const verified = verifySignatureEd25519(indexBytes, sigBytes, pubPem);
+      const verified = verifySignatureEd25519(
+        indexBytes,
+        sigBytes,
+        pubPem,
+        MARKET_INDEX_SIGNATURE_DOMAIN,
+      );
       assert.equal(verified.valid, true);
       assert.equal(verified.keyId, expectedKeyId);
+
+      // Raw signature without domain prefix MUST fail domain-separated verification (105-1 P1-1)
+      assert.throws(() => verifySignatureEd25519(indexBytes, sigBytes, pubPem), /验证失败/);
 
       // --check with --verify-key-file succeeds
       const checked = buildCatalog({
@@ -386,7 +399,10 @@ describe("build-catalog.mjs", () => {
 
       // Tampering index.json fails Ed25519 verification
       const tampered = Buffer.from(indexBytes.toString("utf8").replace("首发版本", "篡改版本"), "utf8");
-      assert.throws(() => verifySignatureEd25519(tampered, sigBytes, pubPem), /验证失败/);
+      assert.throws(
+        () => verifySignatureEd25519(tampered, sigBytes, pubPem, MARKET_INDEX_SIGNATURE_DOMAIN),
+        /验证失败/,
+      );
 
       // Extra unknown fields in index.json.sig rejected (matches Rust RawSignature deny_unknown_fields)
       const parsedSig = JSON.parse(sigBytes.toString("utf8"));
@@ -394,7 +410,10 @@ describe("build-catalog.mjs", () => {
         JSON.stringify({ ...parsedSig, algorithm: "ed25519" }),
         "utf8",
       );
-      assert.throws(() => verifySignatureEd25519(indexBytes, sigWithExtra, pubPem), /只能包含/);
+      assert.throws(
+        () => verifySignatureEd25519(indexBytes, sigWithExtra, pubPem, MARKET_INDEX_SIGNATURE_DOMAIN),
+        /只能包含/,
+      );
       writeFileSync(sigPath, sigWithExtra);
       assert.throws(
         () =>

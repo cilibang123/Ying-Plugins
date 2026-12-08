@@ -31,7 +31,7 @@
 
 | 字段 | 必填 | 类型 / 约束 | 说明 |
 | --- | --- | --- | --- |
-| `id` | 是 | `^[a-z][a-z0-9_-]{2,56}$` | 唯一插件 ID（3~57 位小写字母开头，仅含小写字母、数字、下划线、短横线，**禁止点号**）。禁用保留路由（`status`、`upload`、`safe-mode`、`incoming`、`system`、`retained-data`）。社区插件严禁使用官方保留 ID（`kino-*`、`bark`、`telegram`、`wecom`、`webhook`） |
+| `id` | 是 | `^[a-z][a-z0-9_-]{2,56}$` | 唯一插件 ID（3~57 位小写字母开头，仅含小写字母、数字、下划线、短横线，**禁止点号**）。禁用保留路由（`status`、`upload`、`safe-mode`、`incoming`、`system`、`retained-data`、`market`）。社区插件严禁使用官方保留 ID（`kino-*`、`bark`、`telegram`、`wecom`、`webhook`） |
 | `name` | 是 | 非空字符串 | 插件中心展示名称 |
 | `version` | 是 | SemVer（≤ 64 字节，禁 `+build`） | 例如 `1.0.0`、`0.2.0-beta.1` |
 | `description` | 是 | 非空字符串 | 插件功能说明 |

@@ -22,6 +22,8 @@ export const DEFAULT_REPOSITORY_URL = "https://github.com/cilibang123/kino-plugi
 export const INDEX_SCHEMA_VERSION = 1;
 export const MAX_INDEX_BYTES = 4 * 1024 * 1024;
 export const MAX_SIG_BYTES = 4 * 1024;
+// Domain separation prefix aligned with Kino 105-1 `MARKET_INDEX_SIGNATURE_DOMAIN`.
+export const MARKET_INDEX_SIGNATURE_DOMAIN = Buffer.from("kino-plugin-market-index-v1\0", "utf8");
 
 // Aligned with `crates/kino-plugin-contract/src/manifest.rs` (`is_reserved_id`).
 export const RESERVED_OFFICIAL_IDS = Object.freeze(new Set(["bark", "telegram", "wecom", "webhook"]));
@@ -587,7 +589,12 @@ export function buildCatalog(options = {}) {
       }
       if (options.verifyKeyFile) {
         const pubPem = readFileSync(path.resolve(options.verifyKeyFile));
-        verifySignatureEd25519(Buffer.from(existingRaw, "utf8"), sigRaw, pubPem);
+        verifySignatureEd25519(
+          Buffer.from(existingRaw, "utf8"),
+          sigRaw,
+          pubPem,
+          MARKET_INDEX_SIGNATURE_DOMAIN,
+        );
       } else {
         const parsedSig = JSON.parse(sigRaw.toString("utf8"));
         const sigKeys = Object.keys(parsedSig ?? {}).sort();
@@ -660,7 +667,7 @@ export function buildCatalog(options = {}) {
 
   let wroteSigPath = null;
   if (signingPem) {
-    const signed = signBytesEd25519(indexBytes, signingPem);
+    const signed = signBytesEd25519(indexBytes, signingPem, MARKET_INDEX_SIGNATURE_DOMAIN);
     if (signed.signatureJson.length > MAX_SIG_BYTES) {
       throw new Error(`生成的 index.json.sig 大小超过上限 ${MAX_SIG_BYTES} 字节（4 KiB）`);
     }

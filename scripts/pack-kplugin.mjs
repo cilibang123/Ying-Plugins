@@ -66,6 +66,7 @@ const FORBIDDEN_ROUTE_IDS = new Set([
   "incoming",
   "system",
   "retained-data",
+  "market",
 ]);
 
 const EXEC_ARCH_TO_ELF_MACHINE = Object.freeze({
@@ -282,11 +283,14 @@ export function readCheckedSigningKeyPem(keyFilePath) {
   return readFileSync(resolved);
 }
 
-export function signBytesEd25519(payloadBytes, pemBuffer) {
+export function signBytesEd25519(payloadBytes, pemBuffer, domainPrefix = null) {
   const privateKey = crypto.createPrivateKey(pemBuffer);
   const rawPubKey = extractEd25519PublicKeyRaw(privateKey);
   const keyId = computeKeyId(rawPubKey);
-  const sigBytes = crypto.sign(null, payloadBytes, privateKey);
+  const message = domainPrefix
+    ? Buffer.concat([Buffer.from(domainPrefix), Buffer.from(payloadBytes)])
+    : Buffer.from(payloadBytes);
+  const sigBytes = crypto.sign(null, message, privateKey);
   if (sigBytes.length !== 64) {
     throw new Error(`Ed25519 签名长度异常: ${sigBytes.length}`);
   }
@@ -297,7 +301,12 @@ export function signBytesEd25519(payloadBytes, pemBuffer) {
   return { keyId, rawPubKey, signatureBytes: sigBytes, signatureJson };
 }
 
-export function verifySignatureEd25519(payloadBytes, signatureJsonBytes, publicKeyPemOrObject) {
+export function verifySignatureEd25519(
+  payloadBytes,
+  signatureJsonBytes,
+  publicKeyPemOrObject,
+  domainPrefix = null,
+) {
   let parsed;
   try {
     parsed = JSON.parse(Buffer.from(signatureJsonBytes).toString("utf8"));
@@ -331,7 +340,10 @@ export function verifySignatureEd25519(payloadBytes, signatureJsonBytes, publicK
   if (parsed.key_id !== expectedKeyId) {
     throw new Error(`签名 key_id 不匹配：签名声明 ${parsed.key_id}，公钥实际 ${expectedKeyId}`);
   }
-  const ok = crypto.verify(null, payloadBytes, pubKey, sigBytes);
+  const message = domainPrefix
+    ? Buffer.concat([Buffer.from(domainPrefix), Buffer.from(payloadBytes)])
+    : Buffer.from(payloadBytes);
+  const ok = crypto.verify(null, message, pubKey, sigBytes);
   if (!ok) {
     throw new Error("Ed25519 签名验证失败");
   }

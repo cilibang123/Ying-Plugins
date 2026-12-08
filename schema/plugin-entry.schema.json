@@ -29,7 +29,8 @@
           "safe-mode",
           "incoming",
           "system",
-          "retained-data"
+          "retained-data",
+          "market"
         ]
       }
     },
