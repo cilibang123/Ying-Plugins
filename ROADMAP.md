@@ -1,0 +1,37 @@
+# Kino 官方插件路线图
+
+本文件记录 Kino 官方插件的规划与发布节奏。所有官方插件源码统一在 Kino 主仓库 `sdk/` 下维护以保证与宿主契约零漂移，通过本仓库的 GitHub Actions 流水线完成签名打包、GitHub Release 分发以及 `index.json` / `index.json.sig` 自动发布。
+
+## 第一批（随插件中心二期与插件市场首批上架 · 11 款）
+
+| 插件 ID | 名称 | 运行形态 | 核心能力 | 说明 |
+| --- | --- | --- | --- | --- |
+| `kino-p115-checkin` | 115 账号签到 | WASM 沙箱（`any`） | `scheduled_task` | 通过主程序受控代理执行 115 账号每日幂等签到、积分回查与异常通知 |
+| `kino-p115-recyclebin` | 115 回收站清空 | WASM 沙箱（`any`） | `scheduled_task` | 按保留天数定时或手动清理 115 回收站，出厂默认预演模式防误删 |
+| `kino-pt-checkin` | PT 站点签到 | WASM 沙箱（`any`） | `scheduled_task` | 通过主程序受控站点代理执行 PT 站点每日签到与保活（支持 NexusPHP / M-Team） |
+| `kino-theintrodb` | TheIntroDB 片头片尾 | WASM 沙箱（`any`） | `segment_provider` | 联网查询剧集片头、回顾、片尾与预告时间戳，助力播放器自动跳过 |
+| `kino-subtitle-assrt` | 射手网字幕源 | WASM 沙箱（`any`） | `subtitle_provider` | 对接射手网（assrt.net）在线搜索、配额探测与字幕下载 |
+| `kino-subtitle-xunlei` | 迅雷字幕源 | WASM 沙箱（`any`） | `subtitle_provider` | 对接迅雷字幕接口在线搜索与外挂字幕下载，免令牌开箱即用 |
+| `kino-subtitle-feiniu` | 飞牛字幕源 | WASM 沙箱（`any`） | `subtitle_provider` | 对接飞牛字幕服务在线搜索与外挂字幕下载 |
+| `bark` | Bark 通知 | WASM 沙箱（`any`） | `notify_channel` | 通过 Bark 推送通知至 iOS / macOS 设备，支持图片与跳转链接 |
+| `webhook` | 通用 Webhook 通知 | WASM 沙箱（`any`） | `notify_channel` | 支持自定义模板与可选 HMAC-SHA256 签名的通用 HTTP Webhook 通知渠道 |
+| `kino-hdhive` | HDHive 资源源 | WASM 沙箱（`any`） | `resource_source` / `view` | 对接 HDHive 影视资源搜索、积分/权限解锁与 115 分享转存 |
+| `kino-tg-collector` | Telegram 资源采集器 | 原生常驻（`exec` / `kprc`） | `resource_source` / `view` | 基于 MTProto 长连接实时采集频道分享与磁力资源，内置 HTTP CONNECT 代理桥接 |
+
+## 第二批（贴合中文 NAS 玩家的实用刚需 · 规划推进中）
+
+第二批聚焦中文影音 NAS 高频场景，优先以轻量 WASM 或一次性动作模式落地，并欢迎社区共同参与：
+
+| 规划方向 | 预期运行形态 | 核心能力 | 场景说明 |
+| --- | --- | --- | --- |
+| **盘搜（Pansou）网盘搜索** | WASM / `exec`（`oneshot`） | `resource_source` / `view` | 聚合多网盘公开搜索接口，直连 Kino 选片与转存流程 |
+| **豆瓣「想看」与即将上映同步** | WASM / `exec`（`oneshot`） | `scheduled_task` | 定时拉取豆瓣个人想看片单与院线即将上映列表，自动去重推送或衔接订阅 |
+| **猫眼 / TMDB 热门榜单订阅** | WASM / `exec`（`oneshot`） | `scheduled_task` | 按评分、地区与类型过滤猫眼票房榜及 TMDB 趋势榜，定时生成追新建议或入库订阅 |
+| **PT 站内信提醒** | WASM 沙箱（`any`） | `scheduled_task` | 定时巡检已启用 PT 站点未读站内信（考核、警告、官方通知），异常直达 Kino 通知渠道 |
+| **订阅追更简报** | WASM 沙箱（`any`） | `scheduled_task` | 每日 / 每周汇总近期剧集更新、新入库影片与待下载队列，生成清爽的观影追更日报 |
+| **什么值得买签到** | WASM / `exec`（`oneshot`） | `scheduled_task` | 每日自动完成值得买日常签到与任务保活，异常时主动发送提醒 |
+| **Seerr（Overseerr / Jellyseerr）接入** | WASM / `exec`（`oneshot`） | `scheduled_task` / `callbacks` | 双向同步 Seerr 用户的求片请求与媒体库入库状态，便于家庭/亲友协同点片 |
+
+## 社区共建
+
+如果你已经实现了上述某个方向或其他实用插件，无需等待官方版本，欢迎直接按照[插件开发指南](docs/PLUGIN_DEVELOPMENT.md)开发并通过[商店上架指南](CONTRIBUTING.md)提交 Pull Request 上架到公开市场！

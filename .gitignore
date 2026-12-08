@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.kplugin
+*.pem
+*.key
+dist/
+target/
+node_modules/
+examples/go-resource-search/bin/

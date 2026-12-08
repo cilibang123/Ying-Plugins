@@ -1,0 +1,68 @@
+{
+  "id": "author-my-plugin",
+  "name": "示例社区插件名称",
+  "summary": "一句话说明插件用途（显示在插件市场卡片上，建议 40 字以内）",
+  "description": "复制本模板到 plugins/<你的插件ID>.json 后，请删掉不需要的示例版本，替换为你的真实 Release 地址、SHA-256 与字节大小。社区条目禁止使用官方保留 ID（kino-*、bark、telegram、wecom、webhook），且 origin 必须为 community。",
+  "category": "task",
+  "author": "你的名字或 GitHub 用户名",
+  "homepage": "https://github.com/your-org/your-kino-plugin",
+  "source": "https://github.com/your-org/your-kino-plugin",
+  "license": "MIT",
+  "origin": "community",
+  "latest": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "prerelease": false,
+      "released_at": "2026-12-08T12:00:00Z",
+      "yanked": null,
+      "notes": "【WASM 示例】单包全平台通用（runtime = wasm，artifacts 仅需 platform = any）。正式提交前请替换为真实变更说明。",
+      "runtime": "wasm",
+      "capabilities": ["scheduled_task"],
+      "permissions_summary": {
+        "network": true,
+        "operations": [],
+        "paths": [],
+        "callbacks": []
+      },
+      "artifacts": [
+        {
+          "platform": "any",
+          "url": "https://github.com/your-org/your-kino-plugin/releases/download/v1.0.0/author-my-plugin-1.0.0-any.kplugin",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "size": 54321
+        }
+      ]
+    },
+    {
+      "version": "0.9.0-beta.1",
+      "prerelease": true,
+      "released_at": "2026-12-01T12:00:00Z",
+      "yanked": null,
+      "notes": "【原生 Exec 示例】展示多架构静态二进制（linux-x86_64 / linux-aarch64）或轻量脚本（protocol = oneshot 时也可用 platform = any）。若仅发 WASM 请删除此版本条目。",
+      "runtime": "exec",
+      "protocol": "oneshot",
+      "capabilities": ["scheduled_task"],
+      "permissions_summary": {
+        "network": true,
+        "operations": [],
+        "paths": [],
+        "callbacks": []
+      },
+      "artifacts": [
+        {
+          "platform": "linux-x86_64",
+          "url": "https://github.com/your-org/your-kino-plugin/releases/download/v0.9.0-beta.1/author-my-plugin-0.9.0-beta.1-linux-x86_64.kplugin",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "size": 1824512
+        },
+        {
+          "platform": "linux-aarch64",
+          "url": "https://github.com/your-org/your-kino-plugin/releases/download/v0.9.0-beta.1/author-my-plugin-0.9.0-beta.1-linux-aarch64.kplugin",
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "size": 1756192
+        }
+      ]
+    }
+  ]
+}

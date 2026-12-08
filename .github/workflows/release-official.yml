@@ -1,0 +1,432 @@
+name: Release official Kino plugins
+
+# 官方插件全自动发版与签名流水线：
+# 1. 触发方式：推送 `plugins-v*` 标签，或维护者在 Actions 页面手动触发 `workflow_dispatch`。
+# 2. 前置约定：
+#    - 在 GitHub 仓库 Settings -> Environments 中创建受保护环境 `official-release`（限制仅 tag/main 可用）。
+#    - 在 `official-release` 环境中配置机密：
+#        - `KINO_OFFICIAL_SIGNING_KEY_PEM`：官方 Ed25519 PKCS#8 私钥 PEM（绝不回显，用完即焚）。
+#        - `KINO_PLUGINS_DEPLOY_KEY`（可选）：用于将更新后的 plugins/*.json、index.json 与 index.json.sig 推回 main 的部署密钥；
+#          若未配置，则回退使用 GITHUB_TOKEN（要求 main 未阻止 Actions bot 推送）。
+#    - 待发布的官方未签名/预构建 `.kplugin` 包放置在 `staging/` 目录（或通过 `artifacts_dir` 输入指定）。
+#      官方源码统一在 Kino 主仓库 `sdk/` 维护；本流水线负责最终 GLIBC 兼容检查、Ed25519 签发、GitHub Release 发布与索引更新。
+
+on:
+  push:
+    tags:
+      - "plugins-v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "发布标签（例如 plugins-v1.0.0）"
+        required: true
+        type: string
+      artifacts_dir:
+        description: "待签名与发布的官方 .kplugin 所在目录（相对仓库根路径）"
+        required: false
+        default: "staging"
+        type: string
+      dry_run:
+        description: "仅执行校验与本地签名演练，不发布 GitHub Release 且不推回 main"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Preflight tests and doc links
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run catalog & packager unit tests
+        run: node --test scripts/build-catalog.test.mjs
+
+      - name: Verify documentation links
+        run: node scripts/check-doc-links.mjs
+
+  verify-and-sign:
+    name: Verify GLIBC & sign official .kplugin packages
+    needs: preflight
+    runs-on: ubuntu-latest
+    environment: official-release
+
+    outputs:
+      release_tag: ${{ steps.meta.outputs.release_tag }}
+      dry_run: ${{ steps.meta.outputs.dry_run }}
+
+    steps:
+      - name: Checkout release commit
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Resolve release parameters
+        id: meta
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+            tag="${INPUT_RELEASE_TAG}"
+            dry_run="${INPUT_DRY_RUN:-false}"
+          else
+            tag="${REF_NAME}"
+            dry_run="false"
+          fi
+          if [[ ! "${tag}" =~ ^plugins-v[0-9A-Za-z._-]+$ ]]; then
+            echo "无效的官方发布标签: ${tag}（必须匹配 plugins-v*）" >&2
+            exit 1
+          fi
+          echo "release_tag=${tag}" >> "${GITHUB_OUTPUT}"
+          echo "dry_run=${dry_run}" >> "${GITHUB_OUTPUT}"
+
+      - name: Verify .kplugin archives & enforce Linux GLIBC <= 2.36 for exec binaries
+        shell: bash
+        env:
+          ARTIFACTS_DIR: ${{ github.event_name == 'workflow_dispatch' && inputs.artifacts_dir || 'staging' }}
+        run: |
+          set -euo pipefail
+          if [[ ! -d "${ARTIFACTS_DIR}" ]]; then
+            echo "找不到待发布官方包目录: ${ARTIFACTS_DIR}" >&2
+            exit 1
+          fi
+
+          shopt -s nullglob
+          pkgs=("${ARTIFACTS_DIR}"/*.kplugin)
+          if [[ ${#pkgs[@]} -eq 0 ]]; then
+            echo "目录 ${ARTIFACTS_DIR} 中未找到任何 .kplugin 文件" >&2
+            exit 1
+          fi
+
+          mkdir -p "${RUNNER_TEMP}/unpacked"
+          for pkg in "${pkgs[@]}"; do
+            name="$(basename "${pkg}")"
+            echo "正在校验官方插件包: ${name}"
+            node --input-type=module -e '
+              import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+              import { inspectKpluginArchive, parseManifestSummary } from "./scripts/pack-kplugin.mjs";
+              const entries = inspectKpluginArchive(readFileSync(process.argv[1]));
+              const manifestRaw = entries.get("kino-plugin.toml");
+              if (!manifestRaw) throw new Error("缺少 kino-plugin.toml");
+              const m = parseManifestSummary(manifestRaw);
+              if (m.runtime === "exec") {
+                const bin = entries.get("bin/plugin");
+                if (!bin) throw new Error("exec 包缺少 bin/plugin");
+                mkdirSync(process.argv[2], { recursive: true });
+                writeFileSync(`${process.argv[2]}/plugin`, bin);
+                writeFileSync(`${process.argv[2]}/arch`, m.arch ?? "");
+              }
+              console.log(`  manifest ok: id=${m.id} version=${m.version} runtime=${m.runtime} platform=${m.platform}`);
+            ' "${pkg}" "${RUNNER_TEMP}/unpacked/${name}"
+
+            bin_file="${RUNNER_TEMP}/unpacked/${name}/plugin"
+            if [[ -f "${bin_file}" ]]; then
+              # 若为原生 ELF（非 shebang 脚本），执行 ELF 架构与 GLIBC_2.36 兼容门禁（Debian 12 基线）
+              if head -c 4 "${bin_file}" | grep -q $'\x7fELF'; then
+                arch="$(cat "${RUNNER_TEMP}/unpacked/${name}/arch")"
+                elf_machine="$(readelf -h "${bin_file}" | awk -F: '/Machine:/ {gsub(/^[ \t]+/, "", $2); print $2}')"
+                echo "  ELF target=${arch}, machine=${elf_machine}"
+                case "${arch}" in
+                  linux-x86_64)
+                    [[ "${elf_machine}" == *"X86-64"* ]] || { echo "ELF 架构与 linux-x86_64 不符" >&2; exit 1; }
+                    ;;
+                  linux-aarch64)
+                    [[ "${elf_machine}" == *"AArch64"* ]] || { echo "ELF 架构与 linux-aarch64 不符" >&2; exit 1; }
+                    ;;
+                  *)
+                    echo "未知 ELF 目标架构: ${arch}" >&2
+                    exit 1
+                    ;;
+                esac
+
+                max_glibc="$(readelf --version-info "${bin_file}" 2>/dev/null \
+                  | grep -oE 'GLIBC_[0-9]+(\.[0-9]+)*' \
+                  | sort -Vu \
+                  | tail -n 1 || true)"
+                if [[ -n "${max_glibc}" ]] && \
+                  [[ "$(printf '%s\n' "${max_glibc}" GLIBC_2.36 | sort -V | tail -n 1)" != "GLIBC_2.36" ]]; then
+                  echo "错误：${name} 依赖 ${max_glibc}，高于 Debian 12 基线 GLIBC_2.36" >&2
+                  exit 1
+                fi
+                echo "  GLIBC check ok (max=${max_glibc:-static})"
+              fi
+            fi
+          done
+
+      - name: Sign official .kplugin packages with Ed25519
+        shell: bash
+        env:
+          ARTIFACTS_DIR: ${{ github.event_name == 'workflow_dispatch' && inputs.artifacts_dir || 'staging' }}
+          SIGNING_KEY_PEM: ${{ secrets.KINO_OFFICIAL_SIGNING_KEY_PEM }}
+        run: |
+          set +x
+          set -euo pipefail
+          if [[ -z "${SIGNING_KEY_PEM:-}" ]]; then
+            echo "错误：未在 official-release 环境中配置 Secret KINO_OFFICIAL_SIGNING_KEY_PEM" >&2
+            exit 1
+          fi
+
+          key_file="${RUNNER_TEMP}/kino-official-ed25519.pem"
+          trap 'rm -f "${key_file}"' EXIT
+          umask 077
+          printf '%s\n' "${SIGNING_KEY_PEM}" > "${key_file}"
+          chmod 600 "${key_file}"
+
+          mkdir -p "${RUNNER_TEMP}/signed-dist"
+          for pkg in "${ARTIFACTS_DIR}"/*.kplugin; do
+            name="$(basename "${pkg}")"
+            out_pkg="${RUNNER_TEMP}/signed-dist/${name}"
+            node --input-type=module -e '
+              import { readFileSync, writeFileSync } from "node:fs";
+              import {
+                buildPkzip2,
+                computeSha256Sums,
+                inspectKpluginArchive,
+                readCheckedSigningKeyPem,
+                signBytesEd25519,
+              } from "./scripts/pack-kplugin.mjs";
+
+              const srcEntriesMap = inspectKpluginArchive(readFileSync(process.argv[1]));
+              const contentEntries = [];
+              for (const [p, data] of srcEntriesMap.entries()) {
+                if (p === "SHA256SUMS" || p === "SIGNATURE") continue;
+                contentEntries.push({ path: p, data });
+              }
+              const sha256Sums = computeSha256Sums(contentEntries);
+              const pem = readCheckedSigningKeyPem(process.argv[3]);
+              const signed = signBytesEd25519(sha256Sums, pem);
+              const archive = buildPkzip2([
+                ...contentEntries,
+                { path: "SHA256SUMS", data: sha256Sums },
+                { path: "SIGNATURE", data: signed.signatureJson },
+              ]);
+              writeFileSync(process.argv[2], archive);
+              console.log(`已签发 ${process.argv[2]} (key_id=${signed.keyId}, size=${archive.length})`);
+            ' "${pkg}" "${out_pkg}" "${key_file}"
+          done
+
+          (cd "${RUNNER_TEMP}/signed-dist" && sha256sum *.kplugin > SHA256SUMS)
+
+      - name: Cleanup temporary signing key
+        if: always()
+        shell: bash
+        run: rm -f "${RUNNER_TEMP}/kino-official-ed25519.pem"
+
+      - name: Upload signed official artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed-official-kplugins
+          path: |
+            ${{ runner.temp }}/signed-dist/*.kplugin
+            ${{ runner.temp }}/signed-dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  publish:
+    name: Publish GitHub Release and signed index.json
+    needs:
+      - preflight
+      - verify-and-sign
+    runs-on: ubuntu-latest
+    environment: official-release
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download signed official artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: signed-official-kplugins
+          path: dist
+
+      - name: Publish public GitHub Release
+        if: needs.verify-and-sign.outputs.dry_run != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.verify-and-sign.outputs.release_tag }}
+          name: Kino Official Plugins ${{ needs.verify-and-sign.outputs.release_tag }}
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            dist/*.kplugin
+            dist/SHA256SUMS
+
+      - name: Detect optional deploy key
+        id: deploy_key_check
+        if: needs.verify-and-sign.outputs.dry_run != 'true'
+        shell: bash
+        env:
+          DEPLOY_KEY: ${{ secrets.KINO_PLUGINS_DEPLOY_KEY }}
+        run: |
+          set +x
+          if [[ -n "${DEPLOY_KEY:-}" ]]; then
+            echo "has_deploy_key=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "has_deploy_key=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Load optional deploy key for pushing back to main
+        if: needs.verify-and-sign.outputs.dry_run != 'true' && steps.deploy_key_check.outputs.has_deploy_key == 'true'
+        uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.KINO_PLUGINS_DEPLOY_KEY }}
+
+      - name: Trust GitHub SSH host when using deploy key
+        if: needs.verify-and-sign.outputs.dry_run != 'true' && steps.deploy_key_check.outputs.has_deploy_key == 'true'
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+      - name: Update plugins/*.json and sign index.json + index.json.sig
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ needs.verify-and-sign.outputs.release_tag }}
+          DRY_RUN: ${{ needs.verify-and-sign.outputs.dry_run }}
+          SIGNING_KEY_PEM: ${{ secrets.KINO_OFFICIAL_SIGNING_KEY_PEM }}
+          HAS_DEPLOY_KEY: ${{ steps.deploy_key_check.outputs.has_deploy_key }}
+          REPO_SLUG: ${{ github.repository }}
+        run: |
+          set +x
+          set -euo pipefail
+
+          if [[ "${DRY_RUN}" != "true" ]]; then
+            if [[ "${HAS_DEPLOY_KEY}" == "true" ]]; then
+              git remote set-url origin "git@github.com:${REPO_SLUG}.git"
+            fi
+            git fetch origin main
+            git switch main
+          fi
+
+          # 将 dist/*.kplugin 的最新 Release URL、SHA-256 与字节大小同步写入 plugins/<id>.json
+          node --input-type=module -e '
+            import crypto from "node:crypto";
+            import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+            import path from "node:path";
+            import { inspectKpluginArchive, parseManifestSummary } from "./scripts/pack-kplugin.mjs";
+
+            const releaseTag = process.env.RELEASE_TAG;
+            const repoSlug = process.env.REPO_SLUG;
+            const releaseBase = `https://github.com/${repoSlug}/releases/download/${releaseTag}`;
+            const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+            const distFiles = readdirSync("dist").filter((f) => f.endsWith(".kplugin")).sort();
+
+            const grouped = new Map();
+            for (const file of distFiles) {
+              const bytes = readFileSync(path.join("dist", file));
+              const entries = inspectKpluginArchive(bytes);
+              const manifest = parseManifestSummary(entries.get("kino-plugin.toml"));
+              const sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
+              const key = `${manifest.id}@${manifest.version}`;
+              if (!grouped.has(key)) {
+                grouped.set(key, { manifest, artifacts: [] });
+              }
+              grouped.get(key).artifacts.push({
+                platform: manifest.platform,
+                url: `${releaseBase}/${file}`,
+                sha256,
+                size: bytes.length,
+              });
+            }
+
+            for (const { manifest, artifacts } of grouped.values()) {
+              const entryPath = path.join("plugins", `${manifest.id}.json`);
+              const existing = existsSync(entryPath)
+                ? JSON.parse(readFileSync(entryPath, "utf8"))
+                : {
+                    id: manifest.id,
+                    name: manifest.name,
+                    summary: manifest.description.slice(0, 160),
+                    description: manifest.description,
+                    category: "utility",
+                    author: "Kino Official",
+                    homepage: `https://github.com/${repoSlug}`,
+                    origin: "official",
+                    latest: manifest.version,
+                    versions: [],
+                  };
+              const isPre = manifest.version.includes("-");
+              const caps = manifest.provides.map((s) => s.replace(/^provides\./, "").replaceAll("-", "_"));
+              const prev = existing.versions.find((v) => v.version === manifest.version);
+              const nextVer = {
+                version: manifest.version,
+                prerelease: isPre,
+                released_at: prev?.released_at ?? nowIso,
+                yanked: null,
+                notes: prev?.notes ?? `Official release ${releaseTag}`,
+                runtime: manifest.runtime,
+                ...(manifest.protocol ? { protocol: manifest.protocol } : {}),
+                capabilities: prev?.capabilities ?? caps,
+                permissions_summary: prev?.permissions_summary ?? {
+                  network: false,
+                  operations: [],
+                  paths: [],
+                  callbacks: [],
+                },
+                artifacts,
+              };
+              existing.versions = [
+                ...existing.versions.filter((v) => v.version !== manifest.version),
+                nextVer,
+              ];
+              if (!isPre) {
+                existing.latest = manifest.version;
+              }
+              writeFileSync(entryPath, `${JSON.stringify(existing, null, 2)}\n`);
+            }
+          '
+
+          key_file="${RUNNER_TEMP}/kino-official-ed25519.pem"
+          trap 'rm -f "${key_file}"' EXIT
+          umask 077
+          printf '%s\n' "${SIGNING_KEY_PEM}" > "${key_file}"
+          chmod 600 "${key_file}"
+
+          node scripts/build-catalog.mjs --allow-official --signing-key-file "${key_file}"
+          node scripts/build-catalog.mjs --allow-official --check
+
+          if [[ "${DRY_RUN}" == "true" ]]; then
+            echo "dry_run=true：已完成官方索引构建与签名演练，跳过 git push。"
+            exit 0
+          fi
+
+          git config user.name "kino-release[bot]"
+          git config user.email "kino-release[bot]@users.noreply.github.com"
+          git add plugins index.json index.json.sig
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): publish official plugins ${RELEASE_TAG}"
+            git push origin main
+          fi
+
+      - name: Cleanup temporary signing key
+        if: always()
+        shell: bash
+        run: rm -f "${RUNNER_TEMP}/kino-official-ed25519.pem"

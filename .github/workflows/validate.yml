@@ -1,0 +1,92 @@
+name: Validate catalog, docs, and examples
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate catalog, tests, docs, and examples
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Go 1.22+
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Verify index.json matches plugins/*.json
+        run: node scripts/build-catalog.mjs --check
+
+      - name: Run unit tests (catalog, Ed25519 signature, packager)
+        run: node --test scripts/build-catalog.test.mjs
+
+      - name: Check Markdown documentation links and anchors
+        run: node scripts/check-doc-links.mjs
+
+      - name: Smoke-test and pack Shell & Python examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x examples/shell-hello-task/bin/plugin examples/python-webhook-notify/bin/plugin
+
+          shell_out=$(printf '{"task_key":"hello","trigger":"manual"}' \
+            | KINO_PLUGIN_ID=example-shell-hello \
+              KINO_PLUGIN_VERSION=0.1.0 \
+              KINO_PLUGIN_ACTION=task.run \
+              KINO_PLUGIN_TRIGGER=manual \
+              examples/shell-hello-task/bin/plugin)
+          node -e 'const o = JSON.parse(process.argv[1]); if (!o.summary) process.exit(1);' "$shell_out"
+
+          py_out=$(printf '{"instance_id":"ci-1","category":"media","severity":"info","title":"CI Test","body":"ok"}' \
+            | KINO_PLUGIN_ID=example-python-notify \
+              KINO_PLUGIN_VERSION=0.1.0 \
+              KINO_PLUGIN_ACTION=notify.send \
+              KINO_PLUGIN_TRIGGER=manual \
+              KINO_PLUGIN_CONFIG_JSON='{"webhook_url":"https://example.com/hook","dry_run":true}' \
+              examples/python-webhook-notify/bin/plugin)
+          node -e 'const o = JSON.parse(process.argv[1]); if (!o.receipt) process.exit(1);' "$py_out"
+
+          node scripts/pack-kplugin.mjs \
+            --plugin-dir examples/shell-hello-task \
+            --out "${RUNNER_TEMP}/example-shell-hello-0.1.0-any.kplugin"
+          node scripts/pack-kplugin.mjs \
+            --plugin-dir examples/python-webhook-notify \
+            --out "${RUNNER_TEMP}/example-python-notify-0.1.0-any.kplugin"
+
+      - name: Cross-compile, smoke-test, and pack Go example (amd64 & arm64)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd examples/go-resource-search
+          go_out=$(printf '{"media":{"media_type":"movie","namespace":"tmdb","value":"603"},"title":"The Matrix","year":1999}' \
+            | KINO_PLUGIN_ID=example-go-search KINO_PLUGIN_ACTION=resource.search go run .)
+          node -e 'const o = JSON.parse(process.argv[1]); if (!Array.isArray(o.results) || !o.results.length) process.exit(1);' "$go_out"
+
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o "${RUNNER_TEMP}/go-plugin-amd64" .
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o "${RUNNER_TEMP}/go-plugin-arm64" .
+
+          node ../../scripts/pack-kplugin.mjs \
+            --plugin-dir . \
+            --bin-path "${RUNNER_TEMP}/go-plugin-amd64" \
+            --out "${RUNNER_TEMP}/example-go-search-0.1.0-linux-x86_64.kplugin"
+
+          sed 's/arch = "linux-x86_64"/arch = "linux-aarch64"/' kino-plugin.toml > "${RUNNER_TEMP}/go-arm64.toml"
+          node ../../scripts/pack-kplugin.mjs \
+            --plugin-dir . \
+            --manifest-path "${RUNNER_TEMP}/go-arm64.toml" \
+            --bin-path "${RUNNER_TEMP}/go-plugin-arm64" \
+            --out "${RUNNER_TEMP}/example-go-search-0.1.0-linux-aarch64.kplugin"

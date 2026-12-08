@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cilibang123/kino-plugins/main/schema/plugin-entry.schema.json",
+  "title": "Kino Plugin Market Entry (schema = 1)",
+  "description": "Schema for individual plugin catalog entries under plugins/<id>.json compiled into index.json (Kino Plan 105 schema = 1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "summary",
+    "description",
+    "category",
+    "author",
+    "homepage",
+    "origin",
+    "latest",
+    "versions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique plugin ID matching plugins/<id>.json, [plugin].id inside kino-plugin.toml, and Kino PostgreSQL constraint (^[a-z][a-z0-9_-]{2,56}$).",
+      "pattern": "^[a-z][a-z0-9_-]{2,56}$",
+      "not": {
+        "enum": [
+          "status",
+          "upload",
+          "safe-mode",
+          "incoming",
+          "system",
+          "retained-data"
+        ]
+      }
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "summary": {
+      "type": "string",
+      "description": "One-line Chinese/English summary shown on plugin cards.",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "notify",
+        "task",
+        "media",
+        "subtitle",
+        "resource",
+        "integration",
+        "utility"
+      ]
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "homepage": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s@]+$"
+        }
+      ]
+    },
+    "source": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s@]+$"
+        }
+      ]
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["official", "community"]
+    },
+    "latest": {
+      "$ref": "#/$defs/semver"
+    },
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/versionEntry"
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?$"
+    },
+    "rfc3339Utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,9})?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "capability": {
+      "type": "string",
+      "enum": [
+        "notify_channel",
+        "scheduled_task",
+        "segment_provider",
+        "subtitle_provider",
+        "resource_source",
+        "view",
+        "notify-channel",
+        "scheduled-task",
+        "segment-provider",
+        "subtitle-provider",
+        "resource-source"
+      ]
+    },
+    "hostOperation": {
+      "type": "string",
+      "enum": [
+        "sources.pt.list",
+        "sources.pt.proxy",
+        "p115.accounts.list",
+        "p115.account.proxy",
+        "p115.recyclebin.list",
+        "p115.recyclebin.clear",
+        "p115.offline.submit",
+        "notify.send"
+      ]
+    },
+    "permissionsSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["network", "operations", "paths", "callbacks"],
+      "properties": {
+        "network": {
+          "type": "boolean"
+        },
+        "operations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/hostOperation"
+          }
+        },
+        "paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "callbacks": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          }
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "url", "sha256", "size"],
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["any", "linux-x86_64", "linux-aarch64"]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s@]+\\.kplugin$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 52428800
+        }
+      }
+    },
+    "versionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "prerelease",
+        "released_at",
+        "yanked",
+        "notes",
+        "runtime",
+        "capabilities",
+        "permissions_summary",
+        "artifacts"
+      ],
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "prerelease": {
+          "type": "boolean"
+        },
+        "released_at": {
+          "$ref": "#/$defs/rfc3339Utc"
+        },
+        "yanked": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 300 }
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "runtime": {
+          "type": "string",
+          "enum": ["wasm", "exec"]
+        },
+        "protocol": {
+          "type": "string",
+          "enum": ["kprc", "oneshot"]
+        },
+        "min_contract": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/capability"
+          }
+        },
+        "permissions_summary": {
+          "$ref": "#/$defs/permissionsSummary"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "runtime": { "const": "wasm" } },
+            "required": ["runtime"]
+          },
+          "then": {
+            "not": { "required": ["protocol"] },
+            "properties": {
+              "artifacts": {
+                "items": {
+                  "properties": {
+                    "platform": { "const": "any" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

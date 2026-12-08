@@ -1,0 +1,44 @@
+[plugin]
+id = "example-go-search"
+name = "Go 资源源搜索示例"
+version = "0.1.0"
+description = "纯 Go 标准库交叉编译的静态 Linux 二进制一次性动作资源源示例（零依赖、免 GLIBC 问题）"
+publisher = "Kino Community"
+contract = "^1.0"
+runtime = "exec"
+protocol = "oneshot"
+arch = "linux-x86_64"
+
+[permissions]
+network = true
+paths = []
+operations = []
+
+[limits]
+memory-mb = 128
+timeout-ms = 60000
+data-dir-mb = 32
+
+[provides.resource-source]
+key = "example_go_search"
+display-name = "Go 资源源示例"
+supports-unlock = false
+
+[[config.fields]]
+key = "api_endpoint"
+label = "上游搜索接口地址（可选）"
+kind = "url"
+required = false
+secret = false
+default = ""
+placeholder = "留空返回内置演示结果；填写后请求你的 JSON 搜索服务"
+help-text = "仅用于演示通过 HTTP 查询外部资源接口"
+
+[[config.fields]]
+key = "api_key"
+label = "接口访问令牌（可选）"
+kind = "secret"
+required = false
+secret = true
+placeholder = "留空不携带鉴权头"
+help-text = "密文存储，严禁打印至日志或错误信息"
