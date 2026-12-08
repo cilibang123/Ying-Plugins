@@ -34,6 +34,8 @@ const OPTIONAL_STATIC_FILES = Object.freeze([
   "README.md",
   "CHANGELOG.md",
   "icon.png",
+  "icon.webp",
+  "icon.svg",
   "schema/plugin-config.json",
   "schema/instance-config.json",
 ]);

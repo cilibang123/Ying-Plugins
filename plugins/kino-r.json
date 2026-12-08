@@ -37,10 +37,15 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-r-0.1.0-any.kplugin",
-          "sha256": "bc301dfd3994aa4299d273e4d79cf561c5ff3e0b2ca5bed127e2c44ba20c5a84",
-          "size": 168528
+          "sha256": "021eb501723e263f25628e40b8bcf56dc2fb6d520368773b26df860aabfc8b9f",
+          "size": 302017
         }
       ]
     }
-  ]
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-r.png",
+    "sha256": "3aa669c3a98ca1ec6a2e2b9e85135be6474fc60ddd2ceef8e84604536ba6a8e2",
+    "size": 133353
+  }
 }

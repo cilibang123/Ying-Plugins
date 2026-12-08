@@ -675,6 +675,66 @@ display-name = "测试任务"
   });
 });
 
+describe("plugin icon asset validation", () => {
+  it("accepts valid icon metadata and rejects oversized, non-HTTPS, or unsupported extensions", () => {
+    const valid = makeValidCommunityEntry({
+      icon: {
+        url: "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/alice-demo-task.png",
+        sha256: "a".repeat(64),
+        size: 16384,
+      },
+    });
+    const out = validatePluginEntry(valid, "alice-demo-task.json");
+    assert.deepEqual(out.icon, valid.icon);
+
+    const noIcon = validatePluginEntry(makeValidCommunityEntry({ icon: null }), "alice-demo-task.json");
+    assert.equal("icon" in noIcon, false);
+
+    assert.throws(
+      () =>
+        validatePluginEntry(
+          makeValidCommunityEntry({
+            icon: {
+              url: "https://example.com/icon.gif",
+              sha256: "a".repeat(64),
+              size: 1024,
+            },
+          }),
+          "alice-demo-task.json",
+        ),
+      /\.png \/ \.webp \/ \.svg/,
+    );
+    assert.throws(
+      () =>
+        validatePluginEntry(
+          makeValidCommunityEntry({
+            icon: {
+              url: "https://example.com/icon.png",
+              sha256: "a".repeat(64),
+              size: 256 * 1024 + 1,
+            },
+          }),
+          "alice-demo-task.json",
+        ),
+      /256 KiB/,
+    );
+    assert.throws(
+      () =>
+        validatePluginEntry(
+          makeValidCommunityEntry({
+            icon: {
+              url: "http://example.com/icon.png",
+              sha256: "a".repeat(64),
+              size: 1024,
+            },
+          }),
+          "alice-demo-task.json",
+        ),
+      /https:\/\//,
+    );
+  });
+});
+
 describe("check-doc-links.mjs", () => {
   it("reports zero broken links in the repository and catches broken anchors/paths", () => {
     const repoResult = checkDocLinks(REPO_ROOT);

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T19:16:21Z",
+  "generated_at": "2026-12-08T20:32:42Z",
   "signed": true,
   "key_id": "63d605b71d11da68",
   "repository": "https://github.com/cilibang123/Ying-Plugins",
@@ -15,6 +15,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/bark.png",
+        "sha256": "e71a1a119238f64338c520ff899cc6f4ccdb7d665d4c01576abb46061a3991ef",
+        "size": 124070
+      },
       "origin": "official",
       "latest": "1.0.0",
       "versions": [
@@ -38,8 +43,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/bark-1.0.0-any.kplugin",
-              "sha256": "e184db690465dc48f9a5cbfba00eb1f03fec28f622c1be7eb4dd71448cb9d53b",
-              "size": 52212
+              "sha256": "2741afc22bb8313b4d96a37841286256742df986a024b78e045d7e000dfe9085",
+              "size": 176416
             }
           ]
         }
@@ -55,6 +60,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-p115-checkin.png",
+        "sha256": "02787a9f4bdc9851da4c99865423b9a50071a9f713cd046606a11554445a8243",
+        "size": 122478
+      },
       "origin": "official",
       "latest": "1.0.0",
       "versions": [
@@ -82,8 +92,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-              "sha256": "cd8248c005d74e312ed9090ce7930e9f686252a830379c865e325089e6f20126",
-              "size": 96805
+              "sha256": "69927cbe25343fc5bdcb894e8075cba1c703a197751e4b314895fe0565328849",
+              "size": 219419
             }
           ]
         }
@@ -99,6 +109,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-p115-recyclebin.png",
+        "sha256": "ee1a98357c9155f26c5c46e441c4718e7896645761672b8a208ada94566487cc",
+        "size": 118961
+      },
       "origin": "official",
       "latest": "1.0.0",
       "versions": [
@@ -127,8 +142,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-              "sha256": "8ebc0e97fd9034245405f292416cf85d43e178ac79808ad0af4ae301b32fbfb7",
-              "size": 78414
+              "sha256": "9d3f3e37a7bace845f4ff7cc487ff5803567fd1a53bfc7390e782bac20430b82",
+              "size": 197512
             }
           ]
         }
@@ -144,6 +159,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-pt-checkin.png",
+        "sha256": "34237adad132fa6052e222dabd178498854e5250f580d3f7c518d7b764ac6acd",
+        "size": 110591
+      },
       "origin": "official",
       "latest": "1.0.0",
       "versions": [
@@ -171,8 +191,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-pt-checkin-1.0.0-any.kplugin",
-              "sha256": "cc53ff8032da87b054148deaaa153ba60a587dc3857ab0f4df96a88ec8ea87b4",
-              "size": 104002
+              "sha256": "307115473bce3bd984ae7840848c5b54ab54d8ef67f38d5d628025dba4741064",
+              "size": 214730
             }
           ]
         }
@@ -188,6 +208,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-r.png",
+        "sha256": "3aa669c3a98ca1ec6a2e2b9e85135be6474fc60ddd2ceef8e84604536ba6a8e2",
+        "size": 133353
+      },
       "origin": "official",
       "latest": "0.1.0",
       "versions": [
@@ -217,8 +242,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-r-0.1.0-any.kplugin",
-              "sha256": "bc301dfd3994aa4299d273e4d79cf561c5ff3e0b2ca5bed127e2c44ba20c5a84",
-              "size": 168528
+              "sha256": "021eb501723e263f25628e40b8bcf56dc2fb6d520368773b26df860aabfc8b9f",
+              "size": 302017
             }
           ]
         }
@@ -234,6 +259,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-subtitle-assrt.png",
+        "sha256": "fc6b7d3bbbb830d32482792bac124624d689993b011bd90b13622b9c1271f2a0",
+        "size": 103516
+      },
       "origin": "official",
       "latest": "1.0.0",
       "versions": [
@@ -257,8 +287,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-assrt-1.0.0-any.kplugin",
-              "sha256": "89a4a8df3398557c5a6a823046c19682cc8571f7f133d5b957b6523ea8cdebcc",
-              "size": 72336
+              "sha256": "375977b3643f73ae09d207edbba5b8aa6384b72c605f10e51552398c0f7869b2",
+              "size": 175987
             }
           ]
         }
@@ -274,6 +304,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-subtitle-n.png",
+        "sha256": "c9111b7a1e8a6109ce8dd3ab8d96325b5ea390835767085e2bc3377e048446d5",
+        "size": 124462
+      },
       "origin": "official",
       "latest": "1.0.0",
       "versions": [
@@ -297,8 +332,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-n-1.0.0-any.kplugin",
-              "sha256": "82453d61851da3690e0e9e2722f9c46c189b8ad4808f25d5a11b07ecbf38d21e",
-              "size": 71999
+              "sha256": "a40ee0df0de8ecb5e170c03db8d6fff8aa7c5af3db872aec59c4026538dd8273",
+              "size": 196597
             }
           ]
         }
@@ -314,6 +349,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-subtitle-xunlei.png",
+        "sha256": "9a1cfeac92431b6f8ea13caa19cfbe890ea92b2ba8622f81fb323cfd0eccd286",
+        "size": 134077
+      },
       "origin": "official",
       "latest": "1.0.0",
       "versions": [
@@ -337,8 +377,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-xunlei-1.0.0-any.kplugin",
-              "sha256": "877317dd0db8534eae6cf9ce5782cd35731e144b468ce8259f45be416c6e4981",
-              "size": 65886
+              "sha256": "9a4cfe953cf7eef8b0db971be724016bb9288abe77a7ca755790dd361334b85e",
+              "size": 200099
             }
           ]
         }
@@ -354,6 +394,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-tg-collector.png",
+        "sha256": "09c4ae70c4458a6d08005c3e8cef8d67e4f5f39d2880e94d1ae21efe6239fe22",
+        "size": 120678
+      },
       "origin": "official",
       "latest": "0.1.0",
       "versions": [
@@ -384,8 +429,8 @@
             {
               "platform": "linux-x86_64",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
-              "sha256": "7e4fdff7aaad6d481fdb388e58214ac2a925ac4301aed965f135171472d092b8",
-              "size": 4887659
+              "sha256": "b7f4f05ada4fee1d0f58c3027f4530adbea9c33ca3e9eec00297c0b19fca9992",
+              "size": 5008472
             }
           ]
         }
@@ -401,6 +446,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-theintrodb.png",
+        "sha256": "2944cd0b1d6150fa3c9f4c18034a960f1114da672fb7ea2f54495c01fa56d899",
+        "size": 134515
+      },
       "origin": "official",
       "latest": "1.0.0",
       "versions": [
@@ -424,8 +474,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-theintrodb-1.0.0-any.kplugin",
-              "sha256": "28882611649156c91e78c3084dbb877687ea093cabce7182d8faa0e2f09d7060",
-              "size": 53447
+              "sha256": "3e2d629193cdc4e900223954893b5425d202a830bad939067910bce0619ba4f4",
+              "size": 188100
             }
           ]
         }
@@ -441,6 +491,11 @@
       "homepage": "https://github.com/cilibang123/Ying-Plugins",
       "source": null,
       "license": "Proprietary",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/webhook.png",
+        "sha256": "20e25cf1a6a09179b492c0fa4209115108bb785ab87c773050470714bd385c2c",
+        "size": 139831
+      },
       "origin": "official",
       "latest": "1.0.0",
       "versions": [
@@ -464,8 +519,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/webhook-1.0.0-any.kplugin",
-              "sha256": "17ced1a19a6708332fff9ebc64131f2c81508e4991a9f5ecc6538f5fa9a855c4",
-              "size": 61290
+              "sha256": "833a0cee399f38d28d38fbd0040f128f0e96581bbf21c90435d1a5ffc6dfe669",
+              "size": 201257
             }
           ]
         }

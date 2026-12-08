@@ -35,10 +35,15 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-          "sha256": "cd8248c005d74e312ed9090ce7930e9f686252a830379c865e325089e6f20126",
-          "size": 96805
+          "sha256": "69927cbe25343fc5bdcb894e8075cba1c703a197751e4b314895fe0565328849",
+          "size": 219419
         }
       ]
     }
-  ]
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-p115-checkin.png",
+    "sha256": "02787a9f4bdc9851da4c99865423b9a50071a9f713cd046606a11554445a8243",
+    "size": 122478
+  }
 }

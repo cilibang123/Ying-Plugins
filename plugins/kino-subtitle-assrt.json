@@ -31,10 +31,15 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-assrt-1.0.0-any.kplugin",
-          "sha256": "89a4a8df3398557c5a6a823046c19682cc8571f7f133d5b957b6523ea8cdebcc",
-          "size": 72336
+          "sha256": "375977b3643f73ae09d207edbba5b8aa6384b72c605f10e51552398c0f7869b2",
+          "size": 175987
         }
       ]
     }
-  ]
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-subtitle-assrt.png",
+    "sha256": "fc6b7d3bbbb830d32482792bac124624d689993b011bd90b13622b9c1271f2a0",
+    "size": 103516
+  }
 }

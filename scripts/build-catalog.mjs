@@ -22,6 +22,7 @@ export const DEFAULT_REPOSITORY_URL = "https://github.com/cilibang123/Ying-Plugi
 export const INDEX_SCHEMA_VERSION = 1;
 export const MAX_INDEX_BYTES = 4 * 1024 * 1024;
 export const MAX_SIG_BYTES = 4 * 1024;
+export const MAX_ICON_BYTES = 256 * 1024;
 // Domain separation prefix aligned with Kino 105-1 `MARKET_INDEX_SIGNATURE_DOMAIN`.
 export const MARKET_INDEX_SIGNATURE_DOMAIN = Buffer.from("kino-plugin-market-index-v1\0", "utf8");
 
@@ -78,10 +79,13 @@ const ALLOWED_ENTRY_KEYS = new Set([
   "homepage",
   "source",
   "license",
+  "icon",
   "origin",
   "latest",
   "versions",
 ]);
+const ALLOWED_ICON_KEYS = new Set(["url", "sha256", "size"]);
+const ALLOWED_ICON_EXTENSIONS = Object.freeze([".png", ".webp", ".svg"]);
 const ALLOWED_VERSION_KEYS = new Set([
   "version",
   "prerelease",
@@ -267,6 +271,35 @@ export function validatePluginEntry(entry, filename, { allowOfficial = false } =
   }
   if (entry.license !== undefined) {
     assertNonEmptyString(entry.license, `${filename}: license`, 80);
+  }
+
+  let normalizedIcon = null;
+  if (entry.icon !== undefined && entry.icon !== null) {
+    const iconCtx = `${filename}: icon`;
+    if (typeof entry.icon !== "object" || Array.isArray(entry.icon)) {
+      throw new Error(`${iconCtx} 必须是对象或 null`);
+    }
+    assertAllowedKeys(entry.icon, ALLOWED_ICON_KEYS, iconCtx);
+    assertHttpsUrl(entry.icon.url, `${iconCtx}.url`);
+    const iconPath = new URL(entry.icon.url).pathname.toLowerCase();
+    const iconSegments = decodeURIComponent(iconPath).split("/");
+    if (iconSegments.some((seg) => seg === "." || seg === "..")) {
+      throw new Error(`${iconCtx}.url 不允许包含相对路径段 "." 或 ".."`);
+    }
+    if (!ALLOWED_ICON_EXTENSIONS.some((ext) => iconPath.endsWith(ext))) {
+      throw new Error(`${iconCtx}.url 必须指向 .png / .webp / .svg 图标文件`);
+    }
+    if (typeof entry.icon.sha256 !== "string" || !SHA256_RE.test(entry.icon.sha256)) {
+      throw new Error(`${iconCtx}.sha256 必须是 64 位小写十六进制 SHA-256`);
+    }
+    if (!Number.isInteger(entry.icon.size) || entry.icon.size < 1 || entry.icon.size > MAX_ICON_BYTES) {
+      throw new Error(`${iconCtx}.size 必须是 1 ~ ${MAX_ICON_BYTES} 之间的整数（≤ 256 KiB）`);
+    }
+    normalizedIcon = {
+      url: entry.icon.url,
+      sha256: entry.icon.sha256,
+      size: entry.icon.size,
+    };
   }
 
   if (!parseSemver(entry.latest)) {
@@ -479,6 +512,7 @@ export function validatePluginEntry(entry, filename, { allowOfficial = false } =
     homepage: entry.homepage,
     ...(entry.source !== undefined ? { source: entry.source } : {}),
     ...(entry.license !== undefined ? { license: entry.license } : {}),
+    ...(normalizedIcon !== null ? { icon: normalizedIcon } : {}),
     origin: entry.origin,
     latest: entry.latest,
     versions: normalizedVersions,

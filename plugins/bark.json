@@ -31,10 +31,15 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/bark-1.0.0-any.kplugin",
-          "sha256": "e184db690465dc48f9a5cbfba00eb1f03fec28f622c1be7eb4dd71448cb9d53b",
-          "size": 52212
+          "sha256": "2741afc22bb8313b4d96a37841286256742df986a024b78e045d7e000dfe9085",
+          "size": 176416
         }
       ]
     }
-  ]
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/bark.png",
+    "sha256": "e71a1a119238f64338c520ff899cc6f4ccdb7d665d4c01576abb46061a3991ef",
+    "size": 124070
+  }
 }
