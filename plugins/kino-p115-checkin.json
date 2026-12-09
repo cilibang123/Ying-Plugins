@@ -14,7 +14,7 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-09T06:50:15Z",
       "yanked": null,
       "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
@@ -35,8 +35,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-          "sha256": "52c370c2accba6d8630bb5e62702088cc92b634f8777d8f778ced291ed3c99cb",
-          "size": 122879
+          "sha256": "73d32a1f0e04fc485845bcbb60390ea5f1b693e9743008ec7bc8b9837d4d2872",
+          "size": 129273
         }
       ]
     }

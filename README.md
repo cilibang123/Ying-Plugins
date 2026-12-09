@@ -10,6 +10,7 @@
 | 我想做什么 | 从这里开始 |
 | --- | --- |
 | 第一次开发 Kino 插件（零门槛全指南） | [插件开发指南](docs/PLUGIN_DEVELOPMENT.md) |
+| 用 AI 辅助写/调试/打包插件（Agent Skill） | [AI 插件开发技能（`kino-plugin-dev`）](skills/kino-plugin-dev/SKILL.md) |
 | 15 行 POSIX Shell 写定时任务插件 | [Shell 示例（`example-shell-hello`）](examples/shell-hello-task/) |
 | Python 3 标准库写通知渠道插件 | [Python 示例（`example-python-notify`）](examples/python-webhook-notify/) |
 | Go 单文件交叉编译零依赖资源源插件 | [Go 示例（`example-go-search`）](examples/go-resource-search/) |

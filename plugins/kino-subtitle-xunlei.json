@@ -14,7 +14,7 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-09T06:50:15Z",
       "yanked": null,
       "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
@@ -31,8 +31,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-xunlei-1.0.0-any.kplugin",
-          "sha256": "306a1ae09fb769e1a5f327cc080ef1fb8fb66c782c5a7264115f5c6a0b4759ef",
-          "size": 190163
+          "sha256": "9f88418b8c41b4ce4ff7985598deab101096f00d24d2ed3942ee58fef669e284",
+          "size": 190355
         }
       ]
     }

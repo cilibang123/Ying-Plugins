@@ -14,7 +14,7 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-09T06:50:15Z",
       "yanked": null,
       "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
@@ -31,8 +31,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-theintrodb-1.0.0-any.kplugin",
-          "sha256": "a1ec4971d13d70a48621086467e50772cb8897927535af8aaff38c88c882def1",
-          "size": 138728
+          "sha256": "bc749df07ba210d629b68694046cadf5f8dd5187251347ccffff39775265dcd8",
+          "size": 138729
         }
       ]
     }

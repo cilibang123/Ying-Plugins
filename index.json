@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T20:57:04Z",
+  "generated_at": "2026-12-09T06:50:15Z",
   "signed": true,
   "key_id": "63d605b71d11da68",
   "repository": "https://github.com/cilibang123/Ying-Plugins",
@@ -71,7 +71,7 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-09T06:50:15Z",
           "yanked": null,
           "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
@@ -92,8 +92,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-              "sha256": "52c370c2accba6d8630bb5e62702088cc92b634f8777d8f778ced291ed3c99cb",
-              "size": 122879
+              "sha256": "73d32a1f0e04fc485845bcbb60390ea5f1b693e9743008ec7bc8b9837d4d2872",
+              "size": 129273
             }
           ]
         }
@@ -120,7 +120,7 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-09T06:50:15Z",
           "yanked": null,
           "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
@@ -142,8 +142,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-              "sha256": "cdcde6cc1e0e02ed20a979e9b4cb6536ef2899dad7c949147db366a8cc4f6563",
-              "size": 105268
+              "sha256": "8487fac3714d3b47234e25fd1453df70a6b4aa4fa51c49bca28ad5f90cdb15c9",
+              "size": 112720
             }
           ]
         }
@@ -170,7 +170,7 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-09T06:50:15Z",
           "yanked": null,
           "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
@@ -191,8 +191,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-pt-checkin-1.0.0-any.kplugin",
-              "sha256": "2450e3f7187d0d08130efebbe47e4ea8f7590e90d4db9c9f83422e4a6fee4d30",
-              "size": 139439
+              "sha256": "ec0ce000d01b5a2001ec3bbf9e7e251cf20c84ad220dc740ce4acce53301aaae",
+              "size": 145627
             }
           ]
         }
@@ -219,7 +219,7 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-09T06:50:15Z",
           "yanked": null,
           "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
@@ -242,8 +242,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-r-0.1.0-any.kplugin",
-              "sha256": "cf4a5c5d3d2219dca70f675e001060c6e59585d54b2a64ab394897302f478f2b",
-              "size": 384308
+              "sha256": "e20e2a6beb51701bbce842e80053abf942de60cb9efe9a80a4b681d8cff590d5",
+              "size": 386593
             }
           ]
         }
@@ -270,7 +270,7 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-09T06:50:15Z",
           "yanked": null,
           "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
@@ -287,8 +287,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-assrt-1.0.0-any.kplugin",
-              "sha256": "c7b439b299abc82cf2db0f3bc6b8ecc20e71b0bd23d4fc7c861e993f31b9bc91",
-              "size": 262189
+              "sha256": "e98b089dd145de9e98f331dabd8488ccc5a0768450e760370cbcd4a9cd7b654b",
+              "size": 262309
             }
           ]
         }
@@ -315,7 +315,7 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-09T06:50:15Z",
           "yanked": null,
           "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
@@ -332,8 +332,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-n-1.0.0-any.kplugin",
-              "sha256": "f0b002b9a8647b8d3130f661830ba9356e08f20b4be5ffe1e73d0f2ff8108d9c",
-              "size": 128749
+              "sha256": "c66e11d94edbec3639cd1d91bbca0a6fc691fbc626bc8b1df6ed787065e6402a",
+              "size": 128883
             }
           ]
         }
@@ -360,7 +360,7 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-09T06:50:15Z",
           "yanked": null,
           "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
@@ -377,8 +377,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-xunlei-1.0.0-any.kplugin",
-              "sha256": "306a1ae09fb769e1a5f327cc080ef1fb8fb66c782c5a7264115f5c6a0b4759ef",
-              "size": 190163
+              "sha256": "9f88418b8c41b4ce4ff7985598deab101096f00d24d2ed3942ee58fef669e284",
+              "size": 190355
             }
           ]
         }
@@ -405,7 +405,7 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-09T06:50:15Z",
           "yanked": null,
           "notes": "官方闭源原生 exec/kprc 包（Ubuntu 24.04 / GLIBC 2.39，plugins-v1.0.0）",
           "runtime": "exec",
@@ -429,8 +429,8 @@
             {
               "platform": "linux-x86_64",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
-              "sha256": "b24a73a0240c489d8b3ae3a3ff231375cf5df7016a5166f7909226e88b05ddb0",
-              "size": 4904439
+              "sha256": "fd6292b40efe22c702491ac38bd7ca4f120173055323e839563efbc130793e18",
+              "size": 4305781
             }
           ]
         }
@@ -457,7 +457,7 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-09T06:50:15Z",
           "yanked": null,
           "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
           "runtime": "wasm",
@@ -474,8 +474,8 @@
             {
               "platform": "any",
               "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-theintrodb-1.0.0-any.kplugin",
-              "sha256": "a1ec4971d13d70a48621086467e50772cb8897927535af8aaff38c88c882def1",
-              "size": 138728
+              "sha256": "bc749df07ba210d629b68694046cadf5f8dd5187251347ccffff39775265dcd8",
+              "size": 138729
             }
           ]
         }

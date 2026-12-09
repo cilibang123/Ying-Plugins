@@ -14,7 +14,7 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-09T06:50:15Z",
       "yanked": null,
       "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
@@ -31,8 +31,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-assrt-1.0.0-any.kplugin",
-          "sha256": "c7b439b299abc82cf2db0f3bc6b8ecc20e71b0bd23d4fc7c861e993f31b9bc91",
-          "size": 262189
+          "sha256": "e98b089dd145de9e98f331dabd8488ccc5a0768450e760370cbcd4a9cd7b654b",
+          "size": 262309
         }
       ]
     }

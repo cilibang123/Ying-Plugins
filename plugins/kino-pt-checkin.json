@@ -14,7 +14,7 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-09T06:50:15Z",
       "yanked": null,
       "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
@@ -35,8 +35,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-pt-checkin-1.0.0-any.kplugin",
-          "sha256": "2450e3f7187d0d08130efebbe47e4ea8f7590e90d4db9c9f83422e4a6fee4d30",
-          "size": 139439
+          "sha256": "ec0ce000d01b5a2001ec3bbf9e7e251cf20c84ad220dc740ce4acce53301aaae",
+          "size": 145627
         }
       ]
     }

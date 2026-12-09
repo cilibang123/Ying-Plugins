@@ -14,7 +14,7 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-09T06:50:15Z",
       "yanked": null,
       "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
@@ -36,8 +36,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-          "sha256": "cdcde6cc1e0e02ed20a979e9b4cb6536ef2899dad7c949147db366a8cc4f6563",
-          "size": 105268
+          "sha256": "8487fac3714d3b47234e25fd1453df70a6b4aa4fa51c49bca28ad5f90cdb15c9",
+          "size": 112720
         }
       ]
     }

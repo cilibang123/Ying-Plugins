@@ -14,7 +14,7 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-09T06:50:15Z",
       "yanked": null,
       "notes": "官方闭源原生 exec/kprc 包（Ubuntu 24.04 / GLIBC 2.39，plugins-v1.0.0）",
       "runtime": "exec",
@@ -38,8 +38,8 @@
         {
           "platform": "linux-x86_64",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
-          "sha256": "b24a73a0240c489d8b3ae3a3ff231375cf5df7016a5166f7909226e88b05ddb0",
-          "size": 4904439
+          "sha256": "fd6292b40efe22c702491ac38bd7ca4f120173055323e839563efbc130793e18",
+          "size": 4305781
         }
       ]
     }

@@ -14,7 +14,7 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-09T06:50:15Z",
       "yanked": null,
       "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
       "runtime": "wasm",
@@ -37,8 +37,8 @@
         {
           "platform": "any",
           "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-r-0.1.0-any.kplugin",
-          "sha256": "cf4a5c5d3d2219dca70f675e001060c6e59585d54b2a64ab394897302f478f2b",
-          "size": 384308
+          "sha256": "e20e2a6beb51701bbce842e80053abf942de60cb9efe9a80a4b681d8cff590d5",
+          "size": 386593
         }
       ]
     }
