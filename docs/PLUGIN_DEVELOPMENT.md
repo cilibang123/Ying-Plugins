@@ -1,33 +1,30 @@
-# Kino 插件开发指南
+# Kino 插件开发指南（2.0 纯 Rust 双轨）
 
-本文面向插件开发者，完整说明 Kino 插件的运行形态选型、`kino-plugin.toml` 清单字段、`oneshot` 多语言动作协议、`kprc` 原生常驻协议、`.kplugin` 独立打包方法以及发布前验收清单。
+本文面向插件开发者，完整说明 Kino 2.0 **纯 Rust 双轨**运行形态选型、`kino-plugin.toml` 清单规范、WASM 沙箱单世界开发模型、KPRC v2 原生常驻协议（Stdin 首帧握手注密）、`.kplugin` 独立打包方法以及发布前验收清单。
 
-- **适用宿主合同**：`contract = "^1.0"`（Kino 插件中心一期 / 二期及插件市场 `schema = 1`）
+- **适用宿主合同**：`contract = "^2.0"`（省略时宿主默认按 `"^2.0"` 解析；旧版 `^1.0` 与 `oneshot` 协议已退役）
 - **包格式**：标准 PKZIP 2.0 归档（`.kplugin`，≤ 50 MiB），内置 `kino-plugin.toml` 与 `SHA256SUMS`
-- **默认 NAS 目标**：Linux `x86_64` 与 Linux `aarch64`（WASM 与 `oneshot` 脚本可单包声明 `any`）
-- **热插拔体验**：全部运行形态均支持**免重启热安装 / 热升级**以及**保留数据 / 彻底清除双卸载模式**
+- **目标平台**：WASM 沙箱单包全平台通用（市场索引 `platform = "any"` 或 `"wasm32-wasip2"`）；常驻原生 `exec/kprc` 仅支持 Linux 64 位 ELF（`linux-x86_64` 与 `linux-aarch64`）
+- **热插拔体验**：双轨均支持**免重启热安装 / 热升级**、开发期 `[plugins] dev_dir` 免打包热重载，以及**保留数据 / 彻底清除双卸载模式**
 
 ---
 
-## 1. 快速选型：我该用哪种语言和形态？
+## 1. 快速选型：纯 Rust 双轨架构
 
-| 你想写的插件 | 推荐方案 | 优点 | 注意事项 |
-| --- | --- | --- | --- |
-| 10~30 行简单定时任务或外部 webhook 胶水 | **POSIX Shell**（`exec` + `oneshot` + `arch = "any"`） | 零编译、15 行可跑，见 [Shell 示例](../examples/shell-hello-task/) | 精简容器仅保证 `/bin/sh`，不适合复杂 JSON 解析 |
-| 已有 Python 脚本逻辑、个人自用或带 Python 环境 | **Python 3 标准库**（`exec` + `oneshot` + `arch = "any"`） | 语法友好、零第三方包，见 [Python 示例](../examples/python-webhook-notify/) | 官方精简 Docker 镜像未必预装 Python3，公开发布前需告知或改用 Go/WASM |
-| 面向所有 NAS 玩家的第三方原生插件（搜网盘、接榜单、调第三方 API） | **Go 静态单文件**（`exec` + `oneshot` + `CGO_ENABLED=0`） | 零动态库/GLIBC 依赖，一行命令编出 `linux-x86_64` + `linux-aarch64`，见 [Go 示例](../examples/go-resource-search/) | 属于本机进程，无 OS 沙箱，安装时需管理员知情确认 |
-| 追求极致安全隔离、体积 50~100 KB、单包通吃全平台 | **Rust WASM 沙箱**（`runtime = "wasm"`） | 真正 WASI 沙箱隔离、可调用宿主代理操作、单包 `platform = "any"`，见 [Rust WASM 示例](../examples/rust-wasm-minimal/) | 需要安装 `wasm32-wasip2` 工具链与 `kino-pdk` |
-| 需要常驻长连接（如 Telegram MTProto、双向事件流） | **Rust / Go 常驻原生**（`runtime = "exec"` + `protocol = "kprc"`） | 全双工多路复用 IPC，可主动反向调用宿主 KV/日志/通知/115 离线接口 | 需实现 `KPRC` 帧协议，仅支持具体架构 `linux-x86_64` / `linux-aarch64` |
+| 轨道 | 清单声明 | 工具链与产物 | 核心优势 | 适用场景与边界 |
+| --- | --- | --- | --- | --- |
+| **主轨 1：WASM 沙箱**（默认推荐） | `runtime = "wasm"`（可省略）<br>`contract = "^2.0"`（可省略） | Rust + `kino-pdk`（目标 `wasm32-wasip2`，唯一单世界 `kino:plugin@2.0.0`），产物 `plugin.wasm` | 真正 Wasmtime WASI 沙箱隔离、50~100 KB 极小体积、单包 `platform = "any"` 通吃 x86_64 / ARM64，受 `[limits] memory-mb` 硬限制 | 绝大多数场景：通知渠道、定时任务（上限 300 秒）、字幕源、片头片尾源、资源搜索源、声明式管理视图、外部回调端点与领域事件订阅；见 [Rust WASM 示例](../examples/rust-wasm-minimal/) |
+| **原生轨 2：常驻原生二进制（`exec/kprc`）** | `runtime = "exec"`<br>`protocol = "kprc"`（可省略）<br>`arch = "linux-x86_64"` 或 `"linux-aarch64"` | Rust + `kino-exec-pdk`，产物 64 位小端 ELF `bin/plugin` | 独立进程组常驻子进程 + 单向 **KPRC v2** stdio 帧协议；凭据仅通过首帧 `stdin` `Handshake` 注入（绝不写入环境变量）；定时任务超时上限放宽至 **86400 秒（24 小时）** | 仅当必须维持长连接（如 Telegram MTProto / WebSocket / 长轮询）、调用系统能力或运行超 5 分钟长耗时任务时选用；属于本机进程，**无 OS 沙箱**，安装时需管理员显式知情确认 |
 
-> **安全模型说明**：`runtime = "wasm"` 运行在 Kino 托管的 WASI 沙箱内；`runtime = "exec"`（含 `oneshot` 与 `kprc`）以与 Kino 相同的 OS 用户运行，**不具备操作系统级沙箱隔离**，请严格遵守最小权限原则并在文档中透明披露外部行为。
+> **退役说明**：原 `protocol = "oneshot"` 与 `arch = "any"`（Shell / Python 脚本插件）已在合同 2.0 中彻底移除。所有插件统一使用纯 Rust `wasm` 或 `exec/kprc`，并通过统一的宿主 API 网关交互。
 
 ---
 
 ## 2. `kino-plugin.toml` 完整清单规范
 
-每个 `.kplugin` 归档根目录必须包含 `kino-plugin.toml`（UTF-8 编码，≤ 256 KiB）。Kino 宿主采用严格字段解析（`deny_unknown_fields`），**禁止写入未定义字段**，所有复合键名均使用 `kebab-case`。
+每个 `.kplugin` 归档根目录必须包含 `kino-plugin.toml`（UTF-8 编码，≤ 256 KiB），所有复合键名均使用 `kebab-case`。
 
-### 2.1 `[plugin]` 基础元数据（必填）
+### 2.1 `[plugin]` 基础元数据
 
 | 字段 | 必填 | 类型 / 约束 | 说明 |
 | --- | --- | --- | --- |
@@ -36,10 +33,10 @@
 | `version` | 是 | SemVer（≤ 64 字节，禁 `+build`） | 例如 `1.0.0`、`0.2.0-beta.1` |
 | `description` | 是 | 非空字符串 | 插件功能说明 |
 | `publisher` | 是 | 非空字符串 | 作者或组织名称 |
-| `contract` | 是 | SemVer 范围要求 | 当前宿主合同版本为 `1.0.0`，建议填写 `"^1.0"` |
+| `contract` | 否 | SemVer 范围要求 | 推荐显式填写 `"^2.0"`（省略时宿主与打包脚本默认 `"^2.0"`；显式填写不兼容版本如 `"^1.0"` 会被宿主以 `unsupported_contract` 拒绝） |
 | `runtime` | 否 | `"wasm"`（默认）或 `"exec"` | 执行运行时类型 |
-| `protocol` | 条件 | `"kprc"`（`exec` 默认）或 `"oneshot"` | 仅 `runtime = "exec"` 可声明；`wasm` 禁止声明 |
-| `arch` | 条件 | `"linux-x86_64"` / `"linux-aarch64"` / `"any"` | `wasm` 禁止声明；`exec` 必填。其中 `"any"` 仅允许配合 `protocol = "oneshot"` 的 shebang 脚本使用，`kprc` 必须声明具体 CPU 架构 |
+| `protocol` | 条件 | `"kprc"`（`exec` 默认） | 仅 `runtime = "exec"` 可声明且**仅允许 `"kprc"`**；`wasm` 禁止声明 |
+| `arch` | 条件 | `"linux-x86_64"` 或 `"linux-aarch64"` | `wasm` 禁止声明；`exec` 必填且必须与 `bin/plugin` ELF64 `e_machine` 严格一致（禁止 `"any"`） |
 
 ### 2.2 `[permissions]` 权限声明
 
@@ -52,7 +49,7 @@ paths = [
   "library",
   { path = "/media/downloads", mode = "read" }
 ]
-operations = ["sources.pt.list", "notify.send"]
+operations = ["library:read", "notify:send"]
 
 [[permissions.callbacks]]
 endpoint = "oauth-callback"
@@ -63,32 +60,43 @@ description = "接收第三方授权回调"
 
 - `network`（布尔，默认 `false`）：是否允许联网访问外部 HTTP/HTTPS 服务。
 - `paths`（数组，最多 64 项）：可填 `"library"`（全部媒体库只读）、`"library:<id>"`（单个媒体库，不得与 `"library"` 同用）或以 `/` 开头的规范绝对路径（禁 `.`、`..`、`/data`、`/library`），对象写法支持 `mode = "read"`（默认）或 `mode = "rw"`。
-- `operations`（字符串数组，仅 `scheduled-task`、`resource-source`、`view` 或 `runtime = "exec"` 可声明）：只允许以下 8 项白名单宿主操作：
+- `operations`（字符串数组）：优先申请**最小必需**的粗粒度 Scope 白名单（未匹配、命中危险操作或系统设置接口一律默认拒绝 `403`）：
 
-| 宿主操作名 | 风险等级 | 说明 |
+| 粗粒度 Scope | 风险等级 | 说明 |
 | --- | --- | --- |
-| `sources.pt.list` | 普通 | 读取已配置的 PT 站点摘要列表（不含 Cookie 与密钥） |
-| `sources.pt.proxy` | **高敏** | 通过主程序代发 PT 站点请求（自动携带站内凭据，限定登记域名） |
-| `p115.accounts.list` | 普通 | 读取已配置的 115 账号摘要列表（不含 Cookie） |
-| `p115.account.proxy` | **高敏** | 通过主程序代发 115 积分与签到接口请求（与主程序共用统一防风控队列，无额外 200 次硬上限） |
-| `p115.recyclebin.list` | 普通 | 分页列出指定 115 账号的回收站条目 |
-| `p115.recyclebin.clear` | **高敏** | 永久清空指定 115 账号回收站（不可恢复） |
-| `p115.offline.submit` | **高敏** | 向指定 115 账号已绑定媒体库或默认离线目录提交离线下载任务 |
-| `notify.send` | 普通 | 通过 Kino 通知系统发送通知消息 |
+| `library:read` | 只读 | 读取媒体库、影视条目、合集、元数据与字幕状态 |
+| `library:write` | **高敏写操作** | 触发扫库、修改条目元数据/字幕/片头标记或移出条目 |
+| `subscriptions:read` | 只读 | 读取订阅列表、追剧进度、待审候选与 RSS 状态 |
+| `subscriptions:write` | **高敏写操作** | 创建/修改/暂停/删除订阅或审批订阅任务 |
+| `organize:read` | 只读 | 读取整理入库队列、识别候选与上传队列状态 |
+| `organize:write` | **高敏写操作** | 触发整理入库、审批识别结果或控制上传任务 |
+| `diagnostics:read` | 只读 | 读取健康检查、后台任务、定时计划与媒体诊断 |
+| `diagnostics:write` | **高敏写操作** | 触发计划任务、刷新诊断、STRM 探测或恢复回收站条目 |
+| `p115:read` | 只读 | 读取 115 账号摘要、网盘目录、离线任务与回收站列表（不含 Cookie） |
+| `p115:proxy` | **高敏代请求** | 通过宿主代发 115 积分与签到接口请求（宿主注入 Cookie，插件不可见） |
+| `p115:recyclebin` | **高敏写操作** | 永久清空指定 115 账号回收站（不可恢复） |
+| `p115:offline` | **高敏写操作** | 提交 115 离线任务、重试离线、索引同步或 STRM 任务 |
+| `sources:read` | 只读 | 读取站点摘要、下载器状态与基础统计（不含 Cookie/密钥） |
+| `sources:pt` | **高敏代请求** | 通过宿主代发已登记站点请求（宿主注入登录凭据） |
+| `notify:send` | 常规写操作 | 通过 Kino 通知系统发送通知 |
 
-- `callbacks`（最多 16 项）：声明由宿主托管的外部回调端点 `/api/v1/hooks/{plugin_id}/{endpoint}/{key}`（请求体上限 1 MiB，每分钟限流 120 次）。`methods` 支持 `GET`/`POST`/`PUT`/`PATCH`/`DELETE`，`mode` 可选 `"webhook"` 或 `"oauth"`。
+> 既有 8 项细粒度操作名（`sources.pt.list`、`sources.pt.proxy`、`p115.accounts.list`、`p115.account.proxy`、`p115.recyclebin.list`、`p115.recyclebin.clear`、`p115.offline.submit`、`notify.send`）继续受支持，严格遵循最小权限仅匹配其精确路由。
+
+- `callbacks`（最多 16 项）：声明由宿主托管的外部回调端点 `/api/v1/hooks/{plugin_id}/{endpoint}/{key}`（支持 `/*subpath`、外部 `Authorization` 透传、安全原始字节回包；请求体上限 1 MiB，每分钟限流 120 次）。`methods` 支持 `GET`/`POST`/`PUT`/`PATCH`/`DELETE`，`mode` 可选 `"webhook"` 或 `"oauth"`。
 
 ### 2.3 `[limits]` 资源限额
 
 | 字段 | 默认值 | 允许范围 | 说明 |
 | --- | --- | --- | --- |
-| `memory-mb` | `256` | `16` ~ `512` | 单插件内存上限（MiB） |
-| `timeout-ms` | 普通 `60000`；定时/资源源 `300000` | 普通 `1000` ~ `60000`；定时/资源源 `1000` ~ `300000` | 单次调用超时（毫秒），超时后强制终止 |
+| `memory-mb` | `256` | `16` ~ `512` | **仅对 `runtime = "wasm"` 生效**的单插件内存硬上限（MiB） |
+| `timeout-ms` | 普通 `60000`；定时/资源源 `300000` | 普通 `1000` ~ `60000`；WASM 定时/资源源 `1000` ~ `300000`；`exec` 定时任务最高 `86400000`（24 小时） | 单次调用超时（毫秒），超时后强制终止 |
 | `data-dir-mb` | `2048` | `1` ~ `65536` | 插件持久化数据目录配额（MiB） |
 
-### 2.4 `[provides.*]` 扩展能力声明（至少声明一项）
+> 升级插件版本时仅调整 `[limits]` 字段**不再触发权限重审**；只有变更 `network` / `paths` / `operations` / `callbacks` / `[subscribes].sensitive` 时才会改变权限摘要。
 
-一个插件可以声明单一能力，也可以组合多项能力：
+### 2.4 `[provides.*]` 扩展能力与 `[subscribes]` 领域事件订阅
+
+一个插件可以声明单一能力，也可以组合多项能力（纯事件监听插件可仅声明 `[subscribes]`）：
 
 1. **定时任务 `[provides.scheduled-task]`**
    ```toml
@@ -101,9 +109,7 @@ description = "接收第三方授权回调"
 2. **通知渠道 `[provides.notify-channel]`**
    ```toml
    [provides.notify-channel]
-   key = "plugin_my-notify"         # 非官方保留 ID 必须严格等于 "plugin_<plugin.id>"
    display-name = "我的通知渠道"
-   requires-secret = true           # 必须等于“是否存在 required=true 且 secret=true 的字段”
    supports-image = false
    supports-link = true
 
@@ -112,9 +118,8 @@ description = "接收第三方授权回调"
    label = "推送令牌"
    kind = "secret"
    required = true
-   secret = true
    ```
-   > 通知渠道最多允许声明 1 个 `secret = true` 字段，字段总数 1~32 个。
+   > 合同 2.0 反繁琐规则：`notify-channel` 与 `subtitle-provider` 的 `key` 和 `requires-secret` 可省略（宿主自动按 `plugin_<plugin.id>` 与必填密文字段推导）；`kind = "secret"` 自动推导 `secret = true`（显式写 `secret = false` 会被拒绝）。通知渠道最多声明 1 个密文字段，字段总数 1~32 个。
 3. **资源源 `[provides.resource-source]`**
    ```toml
    [provides.resource-source]
@@ -131,11 +136,9 @@ description = "接收第三方授权回调"
 5. **在线字幕源 `[provides.subtitle-provider]`**
    ```toml
    [provides.subtitle-provider]
-   key = "plugin_my-sub"            # 非官方保留 ID 必须严格等于 "plugin_<plugin.id>"
    display-name = "自定义字幕源"
    default-enabled = false
    default-priority = 50
-   requires-secret = false
    supports-quota-probe = false
 
    [provides.subtitle-provider.rate-limit]
@@ -148,7 +151,14 @@ description = "接收第三方授权回调"
    [provides.view]
    display-name = "插件控制台"
    ```
-   支持宿主安全渲染的 4 原语声明式界面（`banner`、`kv_list`、`table`、`action_button`），插件不能注入任意 HTML/JS/CSS。
+   支持宿主安全渲染的 4 原语声明式界面（`banner`、`kv_list`、`table`、`action_button`），插件不能注入任意 HTML/JS/CSS。视图动作中涉及口令、验证码、密钥的参数请使用 `secret` 类型，宿主仅对这类字段脱敏。
+7. **领域事件订阅 `[subscribes]`**
+   ```toml
+   [subscribes]
+   events = ["library.item.arrived", "download.completed"]
+   sensitive = ["playback.completed"]   # 敏感事件须单独声明并经管理员批准
+   ```
+   首批公开普通事件：`library.item.arrived`、`library.item.deleted`、`download.completed`、`subscription.changed`、`subscription.fulfilled`；敏感事件：`playback.completed`。
 
 ### 2.5 `[[config.fields]]` 顶层配置表单
 
@@ -159,7 +169,7 @@ description = "接收第三方授权回调"
 | `text` | 字符串 | 普通单行文本 |
 | `url` | 字符串 | 外部 HTTP/HTTPS 地址 |
 | `local_service_url` | 字符串 | 局域网/本机服务地址 |
-| `secret` | 字符串 | 密文字段（**必须同时设置 `secret = true`**，落库加密并在日志脱敏） |
+| `secret` | 字符串 | 密文字段（自动推导 `secret = true`，落库加密并在日志脱敏） |
 | `integer` | 整数 | 数值参数 |
 | `boolean` | 布尔值 | 开关项 |
 | `select` | 字符串 | 单选下拉（必须提供非空 `options = [{ value = "...", label = "..." }]`） |
@@ -167,86 +177,34 @@ description = "接收第三方授权回调"
 
 ---
 
-## 3. `oneshot` 轻量多语言动作协议
+## 3. WASM 沙箱单世界开发模型（`kino:plugin@2.0.0`）
 
-当 `[plugin]` 声明 `runtime = "exec"` 且 `protocol = "oneshot"` 时，Kino 在每次触发插件动作时启动一次 `bin/plugin` 子进程：
+合同 2.0 将所有 WASM 能力统一收敛到单一 WIT 世界 **`extension-plugin-v1`**（`lifecycle` + `extension-dispatch`）：
 
-1. **工作目录**：设为已解包的插件包目录（只读使用，切勿向包目录写入运行期文件）。
-2. **环境隔离**：宿主清空自身敏感环境变量，仅保留最小基线 `PATH`、`LANG`、`LC_ALL`、`TZ`，将 `HOME` 与 `TMPDIR` 指向插件专属持久化目录，并注入以下 `KINO_PLUGIN_*` 环境变量：
-
-| 环境变量 | 说明 |
-| --- | --- |
-| `KINO_PLUGIN_ID` | 当前插件 ID |
-| `KINO_PLUGIN_VERSION` | 当前已安装插件版本号 |
-| `KINO_PLUGIN_DATA_DIR` | 插件专属持久化数据目录绝对路径（所有运行期状态只应写入此目录） |
-| `KINO_PLUGIN_CONFIG_JSON` | 合并并解密后的插件配置 JSON 对象字符串（**严禁打印到 stdout/stderr**） |
-| `KINO_PLUGIN_ACTION` | 当前触发的动作名，见下表 |
-| `KINO_PLUGIN_TRIGGER` | 触发来源：`manual`（管理员手动）、`schedule`（计划调度）或 `hook`（外部回调） |
-
-`KINO_PLUGIN_ACTION` 完整动作列表：
-
-| 能力 | `KINO_PLUGIN_ACTION` |
-| --- | --- |
-| 定时任务 | `task.run` |
-| 通知渠道 | `notify.send` |
-| 资源源 | `resource.search`、`resource.deliver` |
-| 声明式视图 | `view.render`、`view.action` |
-| 字幕源 | `subtitle.search`、`subtitle.download`、`subtitle.probe_quota` |
-| 片头片尾 | `segment.lookup` |
-| 外部回调 | `callback.handle` |
-
-### 3.1 标准输入（`stdin`）JSON
-
-宿主将单条 UTF-8 JSON 写入子进程 `stdin` 并关闭写端：
-
-- **`task.run`**：
-  ```json
-  { "task_key": "hello", "trigger": "manual" }
-  ```
-- **`notify.send`**：
-  ```json
-  {
-    "instance_id": "inst-1",
-    "category": "media",
-    "severity": "info",
-    "title": "新剧入库",
-    "body": "《示例剧集》S01E01 已完成刮削",
-    "link_url": "https://kino.local/item/1",
-    "metadata": { "tmdb_id": "100" }
-  }
-  ```
-- **`resource.search` / 其他扩展能力**：直接传入对应的 Kino DTO JSON（结构可参考 [Go 资源源示例](../examples/go-resource-search/main.go)）。
-
-### 3.2 标准输出（`stdout`）与错误处理
-
-- **成功退出**：退出码必须为 `0`，向 `stdout` 输出**单个合法 JSON 值**（总大小 **≤ 2 MiB**）。
-  - `task.run` 同时兼容两种返回风格：
-    - Kino 原生风格：`{"summary": "本次处理 10 项", "details": { "processed": 10 }}`
-    - 轻量简报风格：`{"notice": "本次处理 10 项", "report": { "processed": 10 }}`
-  - `notify.send` 支持：`{"receipt": "HTTP 200 OK"}` 或 `{"notice": "推送成功"}`。
-  - 其他扩展能力直接返回对应的响应 DTO JSON（例如 `resource.search` 返回 `{"results": [...]}`）。
-- **失败退出**：返回非 `0` 退出码，并将简短、无敏感凭据的中文/英文错误原因写入 `stderr`（上限 **≤ 256 KiB**，宿主自动脱敏后展示在执行记录中）。
-- **超时强杀**：执行时间超过 `[limits].timeout-ms` 时，宿主会直接强制终止子进程并记录超时失败。
-
-### 3.3 `arch = "any"` 脚本校验规则
-
-当使用 `protocol = "oneshot"` 且 `arch = "any"` 分发脚本插件时，Kino 在安装验包阶段会严格核对 `bin/plugin`：
-
-- 非空，且以 `#!` shebang 开头；
-- 不含 `NUL`（`\0`）字节；
-- 首行是合法 UTF-8、使用 LF 换行（禁止 Windows `CRLF` 与控制字符）、长度 **≤ 255 字节**，且解释器路径为以 `/` 开头的绝对路径、不含 `..`（如 `#!/bin/sh`、`#!/usr/bin/env python3`）；
-- 解包后宿主自动赋予 `0700` 可执行权限。
+- **单能力便捷门面**：定时任务与通知渠道可直接实现 `kino_pdk::TaskPlugin` / `kino_pdk::NotifyPlugin` 并调用 `export_task_plugin!` / `export_notify_plugin!`（完整最小示例见 [examples/rust-wasm-minimal](../examples/rust-wasm-minimal/)）。
+- **多能力统一分发**：需要同时提供 `resource_source`、`view`、`callbacks`、`events` 等多项能力时，直接实现 `kino_pdk::bindings::extension_dispatch::Guest` 并按 `(req.capability, req.method)` 分发。
+- **统一宿主 API 网关**：通过 `kino_pdk::host_api_call` 或强类型客户端（`kino_pdk::pt`、`kino_pdk::p115`、`kino_pdk::notify`、`kino_pdk::data`、`kino_pdk::secret_kv`）调用宿主能力：
+  - 插件持久化 KV / 加密密文 KV（免额外 Scope）：`/api/v1/plugin-api/kv/*`、`/api/v1/plugin-api/secret-kv/*`
+  - 结构化日志：`POST /api/v1/plugin-api/log`（或 `kino_pdk::log`）
+  - 通知与脱敏代请求：`/api/v1/plugin-api/notify/send`、`/api/v1/plugin-api/p115/*`、`/api/v1/plugin-api/pt/*`
+  - 标准 Kino API：`/api/v1/<路径>`（按 `[permissions].operations` 粗粒度 Scope 授权）
 
 ---
 
-## 4. `kprc` 全双工常驻原生协议概览
+## 4. `kprc` v2 常驻原生协议概览
 
-适合需要保持长连接（如 Telegram MTProto 客户端）或高频反向调用宿主能力的重型插件（`runtime = "exec"`，`protocol = "kprc"`，`arch = "linux-x86_64"` 或 `"linux-aarch64"`）：
+适合必须维持长连接（如 Telegram MTProto 客户端）或执行超 5 分钟长任务的原生 Rust 插件（`runtime = "exec"`，`protocol = "kprc"`，`arch = "linux-x86_64"` 或 `"linux-aarch64"`）：
 
-- **帧格式**：`4 字节 ASCII 魔数 "KPRC"` + `4 字节大端无符号长度（1..=16 MiB）` + `UTF-8 JSON`（`KprcEnvelope`）。
-- **启动握手**：宿主发送 `Handshake`（含 `protocol_version = 1`、`plugin_id`、`plugin_version`、`data_dir`），插件返回 `HandshakeReply`。
-- **反向宿主回调**：插件在单次调用或长连接运行期间，可通过同一条双向 stdio 管道并发发起（最多 8 路）`HostLog`、`HostKv*`、`HostSecretKv*`、`HostHttpFetch`、`HostNotifySend` 及已获批的 `HostOps*` 调用。
-- Rust 开发者可直接复用 Kino 主仓 `sdk/native/kino-exec-pdk` 封装。
+- **帧格式**：`4 字节 ASCII 魔数 "KPRC"` + `4 字节大端无符号长度（1..=16 MiB）` + `UTF-8 JSON`（`KprcEnvelope`），采用单向 Host → Plugin stdio 控制通道。
+- **零环境变量凭据与 Stdin 握手注密（KPRC v2）**：
+  - 宿主以白名单清理子进程环境变量（仅保留 `PATH`/`LANG`/`LC_ALL`/`TZ`，并将 `HOME`/`TMPDIR` 锁定至插件专属数据目录），**严禁将任何网关地址、Bearer 令牌或代理凭据写入环境变量**（避免 `/proc/<pid>/environ` 泄露）。
+  - 拉起子进程后，宿主立即经 `stdin` 发送 **KPRC v2** `Handshake` 首帧（`protocol_version = 2`，旧版 `1` 立即 fail-closed 拒绝），内含 `plugin_id`、`plugin_version`、`data_dir`、`gateway_url`、`gateway_token`、可选 `proxy_url` 以及已批准的 `path_grants`。
+  - 插件收到 `Handshake` 后初始化本机回环 HTTP `HostClient` 并回发 `HandshakeReply`；后续所有日志、KV、密文 KV、通知、系统代理查询与宿主 API 请求统一通过 `gateway_url` + `Bearer gateway_token` 发起。
+- **安全与生命周期**：
+  - `bin/plugin` 必须是与 `plugin.arch` 及宿主机架构一致的 64 位小端 ELF 可执行文件；启动与崩溃重启前宿主会以 `openat2` 流式核验 SHA-256 并检查挂载点非 `noexec`。
+  - 业务日志一律输出到 `stderr` 或调用 `host.log(...)`，**严禁向 `stdout` 写入非 KPRC 帧数据**。
+  - 收到 `Shutdown` RPC 或 `stdin` EOF 时应立即干净退出。
+  - Rust 开发者可直接复用 Kino 主仓 `sdk/native/kino-exec-pdk`（零 `unsafe`、同步握手初始化 `HostClient`）。
 
 ---
 
@@ -258,9 +216,9 @@ description = "接收第三方授权回调"
 
 ```text
 my-plugin-1.0.0-any.kplugin (PKZIP 2.0)
-├── kino-plugin.toml           # 必填：插件清单
+├── kino-plugin.toml           # 必填：插件清单（contract = "^2.0"）
 ├── plugin.wasm                # runtime = "wasm" 必填（与 bin/plugin 二选一）
-├── bin/plugin                 # runtime = "exec" 必填（与 plugin.wasm 二选一）
+├── bin/plugin                 # runtime = "exec" 必填（64 位小端 ELF，与 plugin.wasm 二选一）
 ├── SHA256SUMS                 # 必填：按 UTF-8 路径升序排列的 "<64-hex>  <path>\n"
 ├── SIGNATURE                  # 可选：对 SHA256SUMS 原始字节的 Ed25519 签名 JSON
 ├── README.md                  # 可选
@@ -270,42 +228,44 @@ my-plugin-1.0.0-any.kplugin (PKZIP 2.0)
 └── assets/...                 # 可选静态资源（仅允许 png/jpg/jpeg/webp/svg/json/css/txt/woff2）
 ```
 
-> 严禁在 `.kplugin` 中打包 `data/`、运行期配置、`.git/`、任何密码/Token/Cookie/私钥或白名单以外的文件。
+> 严禁在 `.kplugin` 中打包 `data/`、运行期 `config.json`、`.env`、`.git/`、任何密码/Token/Cookie/私钥或白名单以外的文件。
 
 ### 5.2 使用本仓库独立打包脚本一键出包
 
-外部第三方作者无需克隆庞大的 Kino 主仓库，只需安装 Node.js 20+ 即可运行本仓自带的零依赖打包脚本：
+外部第三方作者无需克隆 Kino 主仓库，只需安装 Node.js 20+ 即可运行本仓自带的零依赖打包脚本（开发期也可使用主仓 `kino-plugin new/check/dev/pack`）：
 
 ```bash
-# 打包脚本类 oneshot 插件（自动读取 <plugin-dir>/bin/plugin）
-node scripts/pack-kplugin.mjs \
-  --plugin-dir examples/shell-hello-task \
-  --out ./example-shell-hello-0.1.0-any.kplugin
-
-# 打包编译好的 Go/Rust 静态二进制插件
-node scripts/pack-kplugin.mjs \
-  --plugin-dir examples/go-resource-search \
-  --bin-path examples/go-resource-search/bin/plugin \
-  --out ./example-go-search-0.1.0-linux-x86_64.kplugin
-
-# 打包 WASM 插件
+# 1. 打包 Rust WASM 沙箱插件（单包全平台通用）
+cargo build --target wasm32-wasip2 --release
 node scripts/pack-kplugin.mjs \
   --plugin-dir examples/rust-wasm-minimal \
-  --wasm-path /path/to/example_rust_wasm.wasm \
+  --wasm-path target/wasm32-wasip2/release/example_rust_wasm.wasm \
   --out ./example-rust-wasm-0.1.0-any.kplugin
+
+# 2. 打包常驻原生 exec/kprc 插件（按目标架构分别编译并校验 ELF64 e_machine）
+node scripts/pack-kplugin.mjs \
+  --plugin-dir /path/to/my-kprc-plugin \
+  --bin-path /path/to/my-kprc-plugin-x86_64 \
+  --out ./my-kprc-plugin-0.1.0-linux-x86_64.kplugin
+
+node scripts/pack-kplugin.mjs \
+  --plugin-dir /path/to/my-kprc-plugin \
+  --manifest-path /path/to/kino-plugin-aarch64.toml \
+  --bin-path /path/to/my-kprc-plugin-aarch64 \
+  --out ./my-kprc-plugin-0.1.0-linux-aarch64.kplugin
 ```
 
-命令成功执行后会直接打印 `size`（字节数）与 `sha256`（64 位小写 hex），添加 `--json` 可输出机器可读结果以便接入你的 CI 流水线。
+命令成功执行后会直接打印 `size`（字节数）与 `sha256`（64 位小写 hex），添加 `--json` 可输出机器可读结果以便接入 CI 流水线。
 
 ---
 
-## 6. 本地测试、热安装与双卸载核验
+## 6. 本地测试、热重载与双卸载核验
 
-在提交商店上架前，请在本地 Kino 实例中完整核验以下闭环：
+在提交商店上架前，请在本地 Kino 实例中完整核验以下闭环（开发期可在 `kino.toml` 配置 `[plugins] dev_dir = "./dev-plugins"` 配合 `kino-plugin dev --once` 免打包热重载）：
 
-1. **免重启热安装**：打开 Kino「设置 → 插件中心」，上传打包好的 `.kplugin`，确认批准抽屉中显示的插件名称、运行时提示（WASM 沙箱 / 本机进程无沙箱）、能力列表与权限摘要与清单完全一致，批准启用后**无需重启 Kino** 即可触发运行。
-2. **配置与密文脱敏**：保存包含 `secret = true` 的配置项后刷新页面，确认前端仅回显占位态而不回吐明文；故意触发一次错误，确认执行日志与报错信息中不包含任何密钥或完整配置 JSON。
-3. **正常与异常路径**：验证正常输出、空结果、网络超时、上游返回 `4xx/5xx` 非零退出时均能优雅降级并给出人类可读错误。
+1. **免重启热安装**：打开 Kino「设置 → 插件中心」，上传打包好的 `.kplugin`，确认批准抽屉中显示的插件名称、运行时提示（WASM 沙箱 / 本机原生进程无沙箱）、能力列表与权限摘要与清单完全一致，批准启用后**无需重启 Kino** 即可触发运行。
+2. **配置与密文脱敏**：保存包含 `kind = "secret"` 的配置项后刷新页面，确认前端仅回显占位态而不回吐明文；故意触发一次错误，确认执行日志与报错信息中不包含任何密钥或完整配置 JSON。
+3. **正常与异常路径**：验证正常返回、空结果、网络超时、上游返回 `4xx/5xx` 时均能优雅降级并返回清晰的结构化错误。
 4. **双模式卸载验证**：
    - **保留数据卸载**：卸载后重新安装同插件，确认持久化配置/状态按预期保留；
    - **彻底清除卸载**：彻底卸载后确认插件配置、密钥与数据目录被完全清理，无残留后台进程。
@@ -315,12 +275,12 @@ node scripts/pack-kplugin.mjs \
 ## 7. 发布前检查清单
 
 - [ ] `[plugin].id` 匹配 `^[a-z][a-z0-9_-]{2,56}$`，未使用点号、保留路由或官方保留 ID
-- [ ] `[plugin].version` 为合法 SemVer（无 `+build` 元数据），`contract = "^1.0"`
-- [ ] `wasm` 未声明 `arch`/`protocol`；`exec` 的 `arch` 与 `bin/plugin`（ELF64 或 shebang）严格一致
-- [ ] 通知渠道 / 字幕源的非官方 `provides.*.key` 严格等于 `plugin_<plugin.id>`，且 `requires-secret` 与密文字段一致
-- [ ] 所有外部网络请求均设置合理超时，写操作具备幂等与去重保护
-- [ ] 运行期持久化文件全部写入 `KINO_PLUGIN_DATA_DIR`，不修改插件包目录
-- [ ] `stdout` 输出为 ≤ 2 MiB 的单条合法 JSON，日志与 `stderr` 绝不打印任何凭据
-- [ ] 若分发 Linux ELF 二进制，已在 Debian 12（`GLIBC_2.36`）或静态编译（`CGO_ENABLED=0` / musl）下验证兼容
-- [ ] 使用 `node scripts/pack-kplugin.mjs` 打包并通过完整性自检，无私货、无凭据、无符号链接
+- [ ] `[plugin].version` 为合法 SemVer（无 `+build` 元数据），`contract = "^2.0"`
+- [ ] `wasm` 未声明 `arch`/`protocol`；`exec` 仅使用 `protocol = "kprc"`（可省略），且 `arch`（`linux-x86_64` / `linux-aarch64`）与 64 位小端 ELF `bin/plugin` 严格一致
+- [ ] 最小权限：仅申请实际使用的 `network`、`paths`、`operations`（优先粗粒度 Scope）与 `callbacks`
+- [ ] 所有外部网络请求均设置合理超时，写操作具备幂等与去重保护，遵循零 `unsafe` 规范
+- [ ] 运行期持久化状态仅通过宿主 KV / 密文 KV 或 `Handshake` 下发的专属 `data_dir` 读写，绝不修改插件包目录
+- [ ] `exec/kprc` 插件业务日志一律输出到 `stderr` 或 `host.log(...)`，绝不向 `stdout` 打印非帧数据或任何凭据，并在收到 `Shutdown` / `stdin` EOF 时干净退出
+- [ ] 若分发 Linux ELF 二进制，已在 Debian 12（`GLIBC_2.36`）或 musl 静态链接环境下验证兼容
+- [ ] 使用 `node scripts/pack-kplugin.mjs` 或 `kino-plugin pack` 打包并通过完整性自检，无私货、无凭据、无符号链接
 - [ ] 准备按照[商店上架指南](../CONTRIBUTING.md)提交公开 Release 与 Pull Request

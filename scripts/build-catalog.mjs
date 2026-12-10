@@ -370,8 +370,8 @@ export function validatePluginEntry(entry, filename, { allowOfficial = false } =
       if (v.runtime === "wasm") {
         throw new Error(`${ctx}.protocol 仅适用于 runtime = "exec"`);
       }
-      if (v.protocol !== "kprc" && v.protocol !== "oneshot") {
-        throw new Error(`${ctx}.protocol 只能是 "kprc" 或 "oneshot"`);
+      if (v.protocol !== "kprc") {
+        throw new Error(`${ctx}.protocol 仅支持 "kprc"（oneshot 已在 2.0 合同中移除）`);
       }
     }
     if (v.min_contract !== undefined) {
@@ -459,11 +459,10 @@ export function validatePluginEntry(entry, filename, { allowOfficial = false } =
       if (v.runtime === "wasm" && art.platform !== "any" && art.platform !== "wasm32-wasip2") {
         throw new Error(`${artCtx}.platform: wasm 运行时插件仅允许 platform = "any" 或 "wasm32-wasip2"`);
       }
-      if (v.runtime === "exec" && art.platform === "wasm32-wasip2") {
-        throw new Error(`${artCtx}.platform: exec 运行时不允许使用 wasm32-wasip2`);
-      }
-      if (v.runtime === "exec" && art.platform === "any" && v.protocol !== "oneshot") {
-        throw new Error(`${artCtx}.platform: exec 运行时仅 protocol = "oneshot" 允许 platform = "any"`);
+      if (v.runtime === "exec" && art.platform !== "linux-x86_64" && art.platform !== "linux-aarch64") {
+        throw new Error(
+          `${artCtx}.platform: exec 运行时插件仅允许 platform = "linux-x86_64" 或 "linux-aarch64"（不允许 ${JSON.stringify(art.platform)}）`,
+        );
       }
       if (platformSet.has(art.platform)) {
         throw new Error(`${ctx}.artifacts 存在重复平台: ${art.platform}`);

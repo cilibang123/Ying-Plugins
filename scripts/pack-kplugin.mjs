@@ -91,7 +91,6 @@ const SEMVER_NO_BUILD_RE =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?$/;
 
 const PLUGIN_ID_RE = /^[a-z][a-z0-9_-]{2,56}$/;
-const MAX_SHEBANG_LINE_BYTES = 255;
 
 let crc32Table = null;
 function computeCrc32(buf) {
@@ -172,7 +171,7 @@ export function parseManifestSummary(manifestBytes) {
   const version = parseTomlSectionString(text, "plugin", "version");
   const description = parseTomlSectionString(text, "plugin", "description");
   const publisher = parseTomlSectionString(text, "plugin", "publisher");
-  const contract = parseTomlSectionString(text, "plugin", "contract");
+  const contract = parseTomlSectionString(text, "plugin", "contract") ?? "^2.0";
   const runtime = parseTomlSectionString(text, "plugin", "runtime") ?? "wasm";
   const protocol = parseTomlSectionString(text, "plugin", "protocol");
   const arch = parseTomlSectionString(text, "plugin", "arch");
@@ -197,28 +196,23 @@ export function parseManifestSummary(manifestBytes) {
   let effectiveProtocol = null;
   let effectivePlatform = "any";
   if (runtime === "wasm") {
-    if (arch) throw new Error('wasm 运行时插件不允许声明 [plugin].arch');
-    if (protocol) throw new Error('wasm 运行时插件不允许声明 [plugin].protocol');
+    if (arch !== null) {
+      throw new Error(`wasm 运行时插件不允许声明 [plugin].arch = ${JSON.stringify(arch)}`);
+    }
+    if (protocol !== null) {
+      throw new Error(`wasm 运行时插件不允许声明 [plugin].protocol = ${JSON.stringify(protocol)}`);
+    }
     effectivePlatform = "any";
   } else {
     effectiveProtocol = protocol ?? "kprc";
-    if (effectiveProtocol !== "kprc" && effectiveProtocol !== "oneshot") {
+    if (effectiveProtocol !== "kprc") {
       throw new Error(
-        `exec 运行时 [plugin].protocol 无效: ${JSON.stringify(protocol)}，只允许 "kprc" 或 "oneshot"`,
+        `exec 运行时 [plugin].protocol 无效: ${JSON.stringify(protocol)}，仅支持 "kprc"`,
       );
     }
-    if (!arch) {
+    if (!arch || !Object.hasOwn(EXEC_ARCH_TO_ELF_MACHINE, arch)) {
       throw new Error(
-        'exec 运行时插件必须声明 [plugin].arch（"linux-x86_64"、"linux-aarch64"，或 oneshot 脚本专用 "any"）',
-      );
-    }
-    if (arch === "any") {
-      if (effectiveProtocol !== "oneshot") {
-        throw new Error('[plugin].arch = "any" 仅允许配合 [plugin].protocol = "oneshot" 的脚本插件使用');
-      }
-    } else if (!(arch in EXEC_ARCH_TO_ELF_MACHINE)) {
-      throw new Error(
-        `不支持的 [plugin].arch = ${JSON.stringify(arch)}，仅允许 "linux-x86_64"、"linux-aarch64" 或 oneshot 脚本专用 "any"`,
+        `exec 运行时清单 [plugin].arch 无效（${arch === null ? "缺失" : JSON.stringify(arch)}），仅支持 "linux-x86_64" 或 "linux-aarch64"`,
       );
     }
     effectivePlatform = arch;
@@ -563,60 +557,12 @@ export function inspectKpluginArchive(archiveBytes) {
   return entries;
 }
 
-function validateShebangScript(binBytes, filePath) {
-  if (binBytes.length < 3 || binBytes[0] !== 0x23 || binBytes[1] !== 0x21) {
-    throw new Error(`shebang 脚本必须以 #! 开头且指定解释器: ${filePath}`);
-  }
-  if (binBytes.includes(0x00)) {
-    throw new Error(`脚本文件不得包含 NUL 字节: ${filePath}`);
-  }
-  const lfIdx = binBytes.indexOf(0x0a);
-  const firstLineRaw = lfIdx === -1 ? binBytes : binBytes.subarray(0, lfIdx);
-  if (firstLineRaw.includes(0x0d)) {
-    throw new Error(`脚本 shebang 首行禁止使用 CRLF（\\r\\n），请转换为 LF（\\n）: ${filePath}`);
-  }
-  if (firstLineRaw.some((b) => (b < 0x20 && b !== 0x09) || b === 0x7f)) {
-    throw new Error(`脚本 shebang 首行不允许包含控制字符: ${filePath}`);
-  }
-  if (firstLineRaw.length > MAX_SHEBANG_LINE_BYTES) {
+function validateExecElfBinary(binBytes, declaredArch, filePath) {
+  if (!declaredArch || !Object.hasOwn(EXEC_ARCH_TO_ELF_MACHINE, declaredArch)) {
     throw new Error(
-      `脚本 shebang 首行长度 ${firstLineRaw.length} 字节超过上限 ${MAX_SHEBANG_LINE_BYTES} 字节: ${filePath}`,
+      `exec 运行时清单 [plugin].arch 无效（${declaredArch == null ? "缺失" : JSON.stringify(declaredArch)}），仅支持 "linux-x86_64" 或 "linux-aarch64"`,
     );
   }
-  let firstLine;
-  try {
-    firstLine = new TextDecoder("utf-8", { fatal: true }).decode(firstLineRaw);
-  } catch {
-    throw new Error(`脚本 shebang 首行不是合法 UTF-8 文本: ${filePath}`);
-  }
-  const interpreter = firstLine.slice(2).trim().split(/\s+/)[0] ?? "";
-  if (!interpreter) {
-    throw new Error(`脚本 shebang 首行缺少解释器路径（例如 #!/bin/sh 或 #!/usr/bin/env python3）: ${filePath}`);
-  }
-  if (!interpreter.startsWith("/") || interpreter === "/") {
-    throw new Error(`脚本 shebang 解释器路径必须是绝对路径（以 / 开头）: ${interpreter} (${filePath})`);
-  }
-  if (interpreter.split("/").includes("..")) {
-    throw new Error(`脚本 shebang 解释器路径禁止包含 .. 路径段: ${interpreter} (${filePath})`);
-  }
-}
-
-function validateExecArtifact(binBytes, manifest, filePath) {
-  if (binBytes.length === 0) {
-    throw new Error(`exec 入口文件不能为空: ${filePath}`);
-  }
-  const hasShebang = binBytes.length >= 2 && binBytes[0] === 0x23 && binBytes[1] === 0x21; // "#!"
-  if (manifest.arch === "any") {
-    validateShebangScript(binBytes, filePath);
-    return;
-  }
-
-  if (hasShebang) {
-    throw new Error(
-      `检测到 shebang 脚本，请将 [plugin].arch 设为 "any"（声明具体架构 ${manifest.arch} 时 bin/plugin 必须是 64 位 ELF 可执行文件）: ${filePath}`,
-    );
-  }
-
   if (
     binBytes.length < 64 ||
     binBytes[0] !== 0x7f ||
@@ -624,20 +570,20 @@ function validateExecArtifact(binBytes, manifest, filePath) {
     binBytes[2] !== 0x4c ||
     binBytes[3] !== 0x46
   ) {
-    throw new Error(`exec 原生产物缺少 \\x7fELF 魔数或不足 64 字节: ${filePath}`);
+    throw new Error(`exec 产物缺少 \\x7fELF 魔数或不足 64 字节（仅支持 64 位小端 ELF，不支持脚本）: ${filePath}`);
   }
   if (binBytes[4] !== 2 || binBytes[5] !== 1) {
-    throw new Error(`exec 原生产物必须是 64 位小端 ELF（EI_CLASS=2, EI_DATA=1）: ${filePath}`);
+    throw new Error(`exec 产物必须是 64 位小端 ELF（EI_CLASS=2, EI_DATA=1）: ${filePath}`);
   }
   const eType = binBytes.readUInt16LE(16);
   if (eType !== 2 && eType !== 3) {
-    throw new Error(`exec 原生产物必须是可执行 ELF（ET_EXEC=2 或 PIE ET_DYN=3），实际 ${eType}: ${filePath}`);
+    throw new Error(`exec 产物必须是可执行 ELF（ET_EXEC=2 或 PIE ET_DYN=3），实际 ${eType}: ${filePath}`);
   }
   const eMachine = binBytes.readUInt16LE(18);
-  const expectedMachine = EXEC_ARCH_TO_ELF_MACHINE[manifest.arch];
+  const expectedMachine = EXEC_ARCH_TO_ELF_MACHINE[declaredArch];
   if (eMachine !== expectedMachine) {
     throw new Error(
-      `exec 产物 ELF e_machine=${eMachine} 与清单 [plugin].arch=${manifest.arch}（期望 ${expectedMachine}）不匹配: ${filePath}`,
+      `exec 产物 ELF e_machine=${eMachine} 与清单 [plugin].arch=${declaredArch}（期望 ${expectedMachine}）不匹配: ${filePath}`,
     );
   }
 }
@@ -732,10 +678,10 @@ export function packKplugin(options) {
       ? path.resolve(options.binPath)
       : path.join(pluginDir, "bin", "plugin");
     if (!existsSync(binFile) || !statSync(binFile).isFile()) {
-      throw new Error(`找不到原生可执行文件或脚本: ${binFile}（可用 --bin-path 指定）`);
+      throw new Error(`找不到原生可执行文件: ${binFile}（可用 --bin-path 指定）`);
     }
     const binBytes = readFileSync(binFile);
-    validateExecArtifact(binBytes, manifest, binFile);
+    validateExecElfBinary(binBytes, manifest.arch, binFile);
     artifactEntry = { path: "bin/plugin", data: binBytes };
   }
 

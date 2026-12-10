@@ -288,7 +288,7 @@
         },
         "protocol": {
           "type": "string",
-          "enum": ["kprc", "oneshot"]
+          "enum": ["kprc"]
         },
         "min_contract": {
           "type": "string",
@@ -340,34 +340,15 @@
           },
           "then": {
             "properties": {
+              "protocol": { "const": "kprc" },
               "artifacts": {
                 "items": {
                   "properties": {
-                    "platform": { "enum": ["any", "linux-x86_64", "linux-aarch64"] }
+                    "platform": { "enum": ["linux-x86_64", "linux-aarch64"] }
                   }
                 }
               }
             }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "runtime": { "const": "exec" },
-              "artifacts": {
-                "contains": {
-                  "properties": { "platform": { "const": "any" } },
-                  "required": ["platform"]
-                }
-              }
-            },
-            "required": ["runtime", "artifacts"]
-          },
-          "then": {
-            "properties": {
-              "protocol": { "const": "oneshot" }
-            },
-            "required": ["protocol"]
           }
         }
       ]

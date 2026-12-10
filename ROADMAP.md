@@ -30,14 +30,14 @@
 
 ## 后续规划中（欢迎社区共建）
 
-以下方向仍在规划推进中，优先以轻量 WASM 或一次性动作模式落地，并欢迎社区共同参与：
+以下方向仍在规划推进中，优先以轻量 WASM 沙箱（确需长连接时采用常驻原生 `exec/kprc`）落地，并欢迎社区共同参与：
 
 | 规划方向 | 预期运行形态 | 核心能力 | 场景说明 |
 | --- | --- | --- | --- |
-| **猫眼 / TMDB 热门榜单订阅** | WASM / `exec`（`oneshot`） | `scheduled_task` | 按评分、地区与类型过滤猫眼票房榜及 TMDB 趋势榜，定时生成追新建议或入库订阅 |
+| **猫眼 / TMDB 热门榜单订阅** | WASM 沙箱（`any`） | `scheduled_task` | 按评分、地区与类型过滤猫眼票房榜及 TMDB 趋势榜，定时生成追新建议或入库订阅 |
 | **PT 站内信提醒** | WASM 沙箱（`any`） | `scheduled_task` | 定时巡检已启用 PT 站点未读站内信（考核、警告、官方通知），异常直达 Kino 通知渠道 |
-| **什么值得买签到** | WASM / `exec`（`oneshot`） | `scheduled_task` | 每日自动完成值得买日常签到与任务保活，异常时主动发送提醒 |
-| **Seerr（Overseerr / Jellyseerr）接入** | WASM / `exec`（`oneshot`） | `scheduled_task` / `callbacks` | 双向同步 Seerr 用户的求片请求与媒体库入库状态，便于家庭/亲友协同点片 |
+| **什么值得买签到** | WASM 沙箱（`any`） | `scheduled_task` | 每日自动完成值得买日常签到与任务保活，异常时主动发送提醒 |
+| **Seerr（Overseerr / Jellyseerr）接入** | WASM 沙箱（`any`） | `scheduled_task` / `callbacks` | 双向同步 Seerr 用户的求片请求与媒体库入库状态，便于家庭/亲友协同点片 |
 
 ## 社区共建
 

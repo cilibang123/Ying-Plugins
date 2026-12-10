@@ -56,10 +56,11 @@ function makeValidCommunityEntry(overrides = {}) {
         yanked: "存在边界问题，请升级至 1.1.0",
         notes: "首发版本",
         runtime: "wasm",
+        min_contract: "^2.0",
         capabilities: ["scheduled_task"],
         permissions_summary: {
           network: true,
-          operations: ["notify.send"],
+          operations: ["notify:send"],
           paths: [],
           callbacks: [],
         },
@@ -77,9 +78,10 @@ function makeValidCommunityEntry(overrides = {}) {
         prerelease: true,
         released_at: "2026-12-08T10:00:00Z",
         yanked: null,
-        notes: "测试版新增配置项",
+        notes: "测试版提供原生常驻 KPRC 双架构包",
         runtime: "exec",
-        protocol: "oneshot",
+        protocol: "kprc",
+        min_contract: "^2.0",
         capabilities: ["scheduled_task"],
         permissions_summary: {
           network: true,
@@ -109,10 +111,11 @@ function makeValidCommunityEntry(overrides = {}) {
         yanked: null,
         notes: "修复问题并优化日志",
         runtime: "wasm",
+        min_contract: "^2.0",
         capabilities: ["scheduled_task"],
         permissions_summary: {
           network: true,
-          operations: ["notify.send"],
+          operations: ["notify:send"],
           paths: [],
           callbacks: [],
         },
@@ -130,16 +133,20 @@ function makeValidCommunityEntry(overrides = {}) {
   };
 }
 
-function makeMinimalElf64(eMachine) {
+function makeMinimalWasm() {
+  return Buffer.from([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
+}
+
+function makeMinimalElf64(eMachine, { eiClass = 2, eiData = 1, eType = 3 } = {}) {
   const buf = Buffer.alloc(64);
   buf[0] = 0x7f;
   buf[1] = 0x45; // E
   buf[2] = 0x4c; // L
   buf[3] = 0x46; // F
-  buf[4] = 2; // ELFCLASS64
-  buf[5] = 1; // ELFDATA2LSB
+  buf[4] = eiClass; // ELFCLASS64 = 2
+  buf[5] = eiData; // ELFDATA2LSB = 1
   buf[6] = 1; // EV_CURRENT
-  buf.writeUInt16LE(3, 16); // ET_DYN (PIE)
+  buf.writeUInt16LE(eType, 16); // ET_EXEC = 2, ET_DYN (PIE) = 3
   buf.writeUInt16LE(eMachine, 18);
   buf.writeUInt32LE(1, 20);
   buf.writeUInt16LE(64, 52);
@@ -189,6 +196,8 @@ describe("build-catalog.mjs", () => {
         doc.plugins[0].versions.map((v) => v.version),
         ["1.2.0-beta.1", "1.1.0", "1.0.0"],
       );
+      assert.equal(doc.plugins[0].versions[0].min_contract, "^2.0");
+      assert.equal(doc.plugins[0].versions[0].protocol, "kprc");
       // Artifacts sorted ascending by platform
       assert.deepEqual(
         doc.plugins[0].versions[0].artifacts.map((a) => a.platform),
@@ -332,12 +341,20 @@ describe("build-catalog.mjs", () => {
       /snake_case.*segment_provider/,
     );
 
-    // WASM accepts wasm32-wasip2 and rejects linux-x86_64; exec rejects wasm32-wasip2
+    // WASM accepts wasm32-wasip2 and rejects linux-x86_64 & protocol;
+    // exec accepts kprc (or omitted protocol) + linux-x86_64/linux-aarch64 and rejects oneshot / any / wasm32-wasip2
     const wasmTargetEntry = makeValidCommunityEntry();
     wasmTargetEntry.versions[2].artifacts[0].platform = "wasm32-wasip2";
     assert.equal(
       validatePluginEntry(wasmTargetEntry, `${wasmTargetEntry.id}.json`).versions[1].artifacts[0].platform,
       "wasm32-wasip2",
+    );
+
+    const execOmittedProtocol = makeValidCommunityEntry();
+    delete execOmittedProtocol.versions[1].protocol;
+    assert.equal(
+      validatePluginEntry(execOmittedProtocol, `${execOmittedProtocol.id}.json`).versions[0].runtime,
+      "exec",
     );
 
     const badWasmPlatform = makeValidCommunityEntry();
@@ -347,11 +364,39 @@ describe("build-catalog.mjs", () => {
       /wasm 运行时插件仅允许/,
     );
 
-    const badExecPlatform = makeValidCommunityEntry();
-    badExecPlatform.versions[1].artifacts[0].platform = "wasm32-wasip2";
+    const badWasmProtocol = makeValidCommunityEntry();
+    badWasmProtocol.versions[2].protocol = "kprc";
     assert.throws(
-      () => validatePluginEntry(badExecPlatform, `${badExecPlatform.id}.json`),
-      /exec 运行时不允许使用 wasm32-wasip2/,
+      () => validatePluginEntry(badWasmProtocol, `${badWasmProtocol.id}.json`),
+      /protocol 仅适用于 runtime = "exec"/,
+    );
+
+    const badExecOneshot = makeValidCommunityEntry();
+    badExecOneshot.versions[1].protocol = "oneshot";
+    assert.throws(
+      () => validatePluginEntry(badExecOneshot, `${badExecOneshot.id}.json`),
+      /protocol 仅支持 "kprc"/,
+    );
+
+    const badExecAnyPlatform = makeValidCommunityEntry();
+    badExecAnyPlatform.versions[1].artifacts = [
+      {
+        platform: "any",
+        url: "https://github.com/alice/kino-demo-task/releases/download/v1.2.0-beta.1/alice-demo-task-1.2.0-beta.1-any.kplugin",
+        sha256: "e".repeat(64),
+        size: 1204000,
+      },
+    ];
+    assert.throws(
+      () => validatePluginEntry(badExecAnyPlatform, `${badExecAnyPlatform.id}.json`),
+      /exec 运行时插件仅允许 platform = "linux-x86_64" 或 "linux-aarch64"/,
+    );
+
+    const badExecWasmPlatform = makeValidCommunityEntry();
+    badExecWasmPlatform.versions[1].artifacts[0].platform = "wasm32-wasip2";
+    assert.throws(
+      () => validatePluginEntry(badExecWasmPlatform, `${badExecWasmPlatform.id}.json`),
+      /exec 运行时插件仅允许 platform = "linux-x86_64" 或 "linux-aarch64"/,
     );
   });
 
@@ -477,67 +522,108 @@ describe("build-catalog.mjs", () => {
 });
 
 describe("pack-kplugin.mjs", () => {
-  it("packs examples/shell-hello-task and examples/python-webhook-notify into valid .kplugin archives", () => {
+  it("packs examples/rust-wasm-minimal with a valid WASM header and packs/signs exec/kprc dual-arch ELFs", () => {
     withTempDir((dir) => {
-      const shellOut = path.join(dir, "shell.kplugin");
-      const shellRes = packKplugin({
-        pluginDir: path.join(REPO_ROOT, "examples", "shell-hello-task"),
-        out: shellOut,
+      // 1. Pack examples/rust-wasm-minimal with a minimal valid WASM binary (\0asm v1)
+      const wasmBin = path.join(dir, "minimal.wasm");
+      writeFileSync(wasmBin, makeMinimalWasm());
+      const wasmOut = path.join(dir, "example-rust-wasm.kplugin");
+      const wasmRes = packKplugin({
+        pluginDir: path.join(REPO_ROOT, "examples", "rust-wasm-minimal"),
+        wasmPath: wasmBin,
+        out: wasmOut,
       });
-      assert.equal(shellRes.id, "example-shell-hello");
-      assert.equal(shellRes.runtime, "exec");
-      assert.equal(shellRes.protocol, "oneshot");
-      assert.equal(shellRes.platform, "any");
-      assert.match(shellRes.sha256, /^[a-f0-9]{64}$/);
-      assert.ok(shellRes.size > 0);
+      assert.equal(wasmRes.id, "example-rust-wasm");
+      assert.equal(wasmRes.runtime, "wasm");
+      assert.equal(wasmRes.protocol, null);
+      assert.equal(wasmRes.platform, "any");
+      assert.match(wasmRes.sha256, /^[a-f0-9]{64}$/);
+      assert.ok(wasmRes.size > 0);
 
-      const shellEntries = inspectKpluginArchive(readFileSync(shellOut));
-      assert.ok(shellEntries.has("kino-plugin.toml"));
-      assert.ok(shellEntries.has("bin/plugin"));
-      assert.ok(shellEntries.has("SHA256SUMS"));
+      const wasmEntries = inspectKpluginArchive(readFileSync(wasmOut));
+      assert.ok(wasmEntries.has("kino-plugin.toml"));
+      assert.ok(wasmEntries.has("plugin.wasm"));
+      assert.ok(wasmEntries.has("SHA256SUMS"));
+      assert.match(wasmEntries.get("kino-plugin.toml").toString("utf8"), /contract = "\^2\.0"/);
 
-      // Pack python example with ephemeral Ed25519 signature
+      // 2. Pack exec/kprc dual-arch ELFs (linux-x86_64 & linux-aarch64) with Ed25519 signature verification
       const { privateKey, publicKey } = crypto.generateKeyPairSync("ed25519");
       const privPath = path.join(dir, "pack-test.pem");
       writeFileSync(privPath, privateKey.export({ type: "pkcs8", format: "pem" }), { mode: 0o600 });
       chmodSync(privPath, 0o600);
 
-      const pyOut = path.join(dir, "python.kplugin");
-      const pyRes = packKplugin({
-        pluginDir: path.join(REPO_ROOT, "examples", "python-webhook-notify"),
-        out: pyOut,
-        signingKeyFile: privPath,
-      });
-      assert.equal(pyRes.id, "example-python-notify");
-      assert.equal(pyRes.signed, true);
+      for (const { arch, eMachine, protocolLine } of [
+        { arch: "linux-x86_64", eMachine: 62, protocolLine: 'protocol = "kprc"\n' },
+        { arch: "linux-aarch64", eMachine: 183, protocolLine: "" },
+      ]) {
+        const pluginDir = path.join(dir, `kprc-${arch}`);
+        mkdirSync(path.join(pluginDir, "bin"), { recursive: true });
+        writeFileSync(
+          path.join(pluginDir, "kino-plugin.toml"),
+          `[plugin]
+id = "example-rust-kprc"
+name = "Rust KPRC 原生示例"
+version = "0.2.0"
+description = "测试 exec/kprc 双架构 ELF 打包与 Ed25519 验签"
+publisher = "Test"
+contract = "^2.0"
+runtime = "exec"
+${protocolLine}arch = "${arch}"
 
-      const pyEntries = inspectKpluginArchive(readFileSync(pyOut));
-      assert.ok(pyEntries.has("SIGNATURE"));
-      const sigCheck = verifySignatureEd25519(
-        pyEntries.get("SHA256SUMS"),
-        pyEntries.get("SIGNATURE"),
-        publicKey,
-      );
-      assert.equal(sigCheck.valid, true);
-      assert.equal(sigCheck.keyId, pyRes.keyId);
+[permissions]
+network = true
+
+[provides.scheduled-task]
+key = "sync"
+display-name = "原生同步任务"
+`,
+        );
+        writeFileSync(path.join(pluginDir, "bin", "plugin"), makeMinimalElf64(eMachine));
+
+        const outPath = path.join(dir, `example-rust-kprc-0.2.0-${arch}.kplugin`);
+        const res = packKplugin({
+          pluginDir,
+          out: outPath,
+          signingKeyFile: privPath,
+        });
+        assert.equal(res.id, "example-rust-kprc");
+        assert.equal(res.runtime, "exec");
+        assert.equal(res.protocol, "kprc");
+        assert.equal(res.platform, arch);
+        assert.equal(res.signed, true);
+
+        const entries = inspectKpluginArchive(readFileSync(outPath));
+        assert.ok(entries.has("kino-plugin.toml"));
+        assert.ok(entries.has("bin/plugin"));
+        assert.ok(entries.has("SHA256SUMS"));
+        assert.ok(entries.has("SIGNATURE"));
+        const sigCheck = verifySignatureEd25519(
+          entries.get("SHA256SUMS"),
+          entries.get("SIGNATURE"),
+          publicKey,
+        );
+        assert.equal(sigCheck.valid, true);
+        assert.equal(sigCheck.keyId, res.keyId);
+      }
     });
   });
 
-  it("validates ELF64 arch matching for exec binaries and rejects bad shebang / raw key flags", () => {
+  it("enforces 2.0 fail-closed checks (rejects oneshot, arch=any, shebang/bad ELF, wasm protocol/arch, raw key flags)", () => {
     withTempDir((dir) => {
       const elfDir = path.join(dir, "elf-plugin");
       mkdirSync(path.join(elfDir, "bin"), { recursive: true });
-      writeFileSync(
-        path.join(elfDir, "kino-plugin.toml"),
-        `[plugin]
+      const writeManifest = (body) => writeFileSync(path.join(elfDir, "kino-plugin.toml"), body);
+
+      // Valid exec/kprc manifest for ELF checks
+      const validX64Manifest = `[plugin]
 id = "test-elf-plugin"
 name = "ELF 测试"
 version = "0.1.0"
 description = "测试 ELF 架构校验"
 publisher = "Test"
-contract = "^1.0"
+contract = "^2.0"
 runtime = "exec"
-protocol = "oneshot"
+protocol = "kprc"
 arch = "linux-x86_64"
 
 [permissions]
@@ -546,115 +632,69 @@ network = false
 [provides.scheduled-task]
 key = "run"
 display-name = "测试任务"
-`,
-      );
-
-      // Matching x86_64 ELF passes
-      const x64Bin = path.join(elfDir, "bin", "plugin");
-      writeFileSync(x64Bin, makeMinimalElf64(62));
-      const ok = packKplugin({ pluginDir: elfDir, out: path.join(dir, "ok-x64.kplugin") });
-      assert.equal(ok.platform, "linux-x86_64");
+`;
+      writeManifest(validX64Manifest);
 
       // Mismatched aarch64 ELF fails
-      writeFileSync(x64Bin, makeMinimalElf64(183));
+      const binFile = path.join(elfDir, "bin", "plugin");
+      writeFileSync(binFile, makeMinimalElf64(183));
       assert.throws(
-        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad.kplugin") }),
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-arch.kplugin") }),
         /e_machine=183.*不匹配/,
       );
 
-      // Shebang script with explicit arch = "linux-x86_64" fails with hint to use arch = "any"
-      writeFileSync(x64Bin, "#!/bin/sh\necho '{}'\n");
+      // Shebang script masquerading as ELF fails closed
+      writeFileSync(binFile, "#!/bin/sh\necho '{}'\n");
       assert.throws(
-        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-shebang-arch.kplugin") }),
-        /arch.*any/,
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-shebang.kplugin") }),
+        /ELF 魔数/,
       );
 
-      // arch = "any" without shebang fails
-      const badScriptDir = path.join(dir, "bad-script");
-      mkdirSync(path.join(badScriptDir, "bin"), { recursive: true });
-      writeFileSync(
-        path.join(badScriptDir, "kino-plugin.toml"),
-        `[plugin]
-id = "test-bad-script"
-name = "无 shebang 测试"
-version = "0.1.0"
-description = "测试 shebang 校验"
-publisher = "Test"
-contract = "^1.0"
-runtime = "exec"
-protocol = "oneshot"
-arch = "any"
-
-[permissions]
-network = false
-
-[provides.scheduled-task]
-key = "run"
-display-name = "测试任务"
-`,
-      );
-      writeFileSync(path.join(badScriptDir, "bin", "plugin"), "echo no-shebang\n");
+      // 32-bit ELF / non-executable ELF fails closed
+      writeFileSync(binFile, makeMinimalElf64(62, { eiClass: 1 }));
       assert.throws(
-        () => packKplugin({ pluginDir: badScriptDir, out: path.join(dir, "bad-script.kplugin") }),
-        /shebang/,
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-elf32.kplugin") }),
+        /64 位小端 ELF/,
       );
-
-      // P1-2: reject CRLF, ASCII control chars, >255B shebang line, relative paths, and `..` segments
-      for (const [content, expectedErr] of [
-        ["#!/bin/sh\r\necho hi\n", /CRLF/],
-        ["#!/bin/sh\x07\necho hi\n", /控制字符/],
-        [`#!/${"a".repeat(253)}\necho hi\n`, /255 字节/],
-        ["#!python3\nprint('{}')\n", /绝对路径/],
-        ["#!./run.sh\necho hi\n", /绝对路径/],
-        ["#!/\necho hi\n", /绝对路径/],
-        ["#!/usr/bin/../bin/sh\necho hi\n", /\.\./],
-      ]) {
-        writeFileSync(path.join(badScriptDir, "bin", "plugin"), content);
-        assert.throws(
-          () => packKplugin({ pluginDir: badScriptDir, out: path.join(dir, "bad-script.kplugin") }),
-          expectedErr,
-        );
-      }
-
-      // kprc + arch = "any" fails; wasm + protocol fails
-      writeFileSync(
-        path.join(badScriptDir, "kino-plugin.toml"),
-        `[plugin]
-id = "test-bad-kprc"
-name = "kprc 禁 any 测试"
-version = "0.1.0"
-description = "测试 kprc 禁 any"
-publisher = "Test"
-contract = "^1.0"
-runtime = "exec"
-protocol = "kprc"
-arch = "any"
-
-[permissions]
-network = false
-
-[provides.scheduled-task]
-key = "run"
-display-name = "测试任务"
-`,
-      );
-      writeFileSync(path.join(badScriptDir, "bin", "plugin"), "#!/bin/sh\necho '{}'\n");
+      writeFileSync(binFile, makeMinimalElf64(62, { eType: 1 }));
       assert.throws(
-        () => packKplugin({ pluginDir: badScriptDir, out: path.join(dir, "bad-kprc.kplugin") }),
-        /protocol = "oneshot"/,
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-rel.kplugin") }),
+        /可执行 ELF/,
       );
 
-      writeFileSync(
-        path.join(badScriptDir, "kino-plugin.toml"),
-        `[plugin]
+      // protocol = "oneshot" rejected fail-closed even with valid ELF
+      writeFileSync(binFile, makeMinimalElf64(62));
+      writeManifest(validX64Manifest.replace('protocol = "kprc"', 'protocol = "oneshot"'));
+      assert.throws(
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-oneshot.kplugin") }),
+        /protocol 无效.*仅支持 "kprc"/,
+      );
+
+      // arch = "any" rejected fail-closed
+      writeManifest(validX64Manifest.replace('arch = "linux-x86_64"', 'arch = "any"'));
+      assert.throws(
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-any.kplugin") }),
+        /arch 无效.*仅支持 "linux-x86_64" 或 "linux-aarch64"/,
+      );
+
+      // Missing arch on exec rejected fail-closed
+      writeManifest(validX64Manifest.replace('arch = "linux-x86_64"\n', ""));
+      assert.throws(
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "missing-arch.kplugin") }),
+        /arch 无效（缺失）/,
+      );
+
+      // wasm declaring protocol rejected
+      writeFileSync(path.join(elfDir, "plugin.wasm"), makeMinimalWasm());
+      writeManifest(`[plugin]
 id = "test-bad-wasm"
 name = "wasm 禁 protocol 测试"
 version = "0.1.0"
 description = "测试 wasm 禁 protocol"
 publisher = "Test"
-contract = "^1.0"
+contract = "^2.0"
 runtime = "wasm"
-protocol = "oneshot"
+protocol = "kprc"
 
 [permissions]
 network = false
@@ -662,12 +702,56 @@ network = false
 [provides.scheduled-task]
 key = "run"
 display-name = "测试任务"
-`,
-      );
-      writeFileSync(path.join(badScriptDir, "plugin.wasm"), Buffer.from([0x00, 0x61, 0x73, 0x6d, 1, 0, 0, 0]));
+`);
       assert.throws(
-        () => packKplugin({ pluginDir: badScriptDir, out: path.join(dir, "bad-wasm.kplugin") }),
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-wasm-proto.kplugin") }),
         /wasm 运行时插件不允许声明 \[plugin\]\.protocol/,
+      );
+
+      // wasm declaring arch rejected
+      writeManifest(`[plugin]
+id = "test-bad-wasm"
+name = "wasm 禁 arch 测试"
+version = "0.1.0"
+description = "测试 wasm 禁 arch"
+publisher = "Test"
+contract = "^2.0"
+runtime = "wasm"
+arch = "any"
+
+[permissions]
+network = false
+
+[provides.scheduled-task]
+key = "run"
+display-name = "测试任务"
+`);
+      assert.throws(
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-wasm-arch.kplugin") }),
+        /wasm 运行时插件不允许声明 \[plugin\]\.arch/,
+      );
+
+      // wasm with invalid magic rejected
+      writeManifest(`[plugin]
+id = "test-bad-wasm"
+name = "wasm 魔数测试"
+version = "0.1.0"
+description = "测试 wasm 魔数"
+publisher = "Test"
+contract = "^2.0"
+runtime = "wasm"
+
+[permissions]
+network = false
+
+[provides.scheduled-task]
+key = "run"
+display-name = "测试任务"
+`);
+      writeFileSync(path.join(elfDir, "plugin.wasm"), Buffer.from("not-wasm"));
+      assert.throws(
+        () => packKplugin({ pluginDir: elfDir, out: path.join(dir, "bad-wasm-magic.kplugin") }),
+        /缺少 \\0asm 魔数/,
       );
 
       assert.throws(() => parsePackCliArgs(["--private-key", "xxx"]), /禁止通过命令行参数传递私钥/);

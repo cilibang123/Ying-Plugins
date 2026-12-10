@@ -21,10 +21,10 @@
 
 | 平台键 | 适用插件类型 | 说明 |
 | --- | --- | --- |
-| `any` | `runtime = "wasm"` 或 `runtime = "exec"` + `protocol = "oneshot"` 脚本 | 单包跨架构通用（WASM 推荐填 `any`，也支持 `wasm32-wasip2`） |
+| `any` | `runtime = "wasm"` | 单包跨架构通用（WASM 推荐填 `any`，也支持 `wasm32-wasip2`；`exec` 禁止使用 `any`） |
 | `wasm32-wasip2` | `runtime = "wasm"` | 可选精确 WASM 目标标识（宿主优先匹配 `wasm32-wasip2`，回退 `any`） |
-| `linux-x86_64` | `runtime = "exec"` Linux 64 位 x86_64 二进制 | 主流 x86 NAS / Docker 环境，建议优先提供 |
-| `linux-aarch64` | `runtime = "exec"` Linux 64 位 ARM64 二进制 | 树莓派 / RK3588 / ARM NAS Docker 环境 |
+| `linux-x86_64` | `runtime = "exec"`（`protocol = "kprc"`）Linux 64 位 x86_64 ELF | 主流 x86 NAS / Docker 环境，建议优先提供 |
+| `linux-aarch64` | `runtime = "exec"`（`protocol = "kprc"`）Linux 64 位 ARM64 ELF | 树莓派 / RK3588 / ARM NAS Docker 环境 |
 
 同一版本内不得重复声明相同的 `platform`。
 
@@ -58,7 +58,7 @@
 3. 编辑 `plugins/<your-plugin-id>.json`：
    - 将 `id`、`name`、`summary`、`description`、`category`、`author`、`homepage`、`source`、`license` 替换为真实信息；
    - 保持 `"origin": "community"`；
-   - 在 `versions[]` 中填写真实版本号、发布时间（RFC 3339 UTC）、更新说明、`runtime`（及 `exec` 时的 `protocol`）、`capabilities`、`permissions_summary` 与 `artifacts[]`；
+   - 在 `versions[]` 中填写真实版本号、发布时间（RFC 3339 UTC）、更新说明、`runtime`（`exec` 时 `protocol` 仅支持 `"kprc"`）、`min_contract`（2.0 合同填 `"^2.0"`）、`capabilities`、`permissions_summary` 与 `artifacts[]`；
    - 将 `latest` 指向 `versions[]` 中最新的未撤回正式版本（`yanked: null`）；
    - 删掉模板中不需要的示例版本。
 4. 在本地重建索引并运行全部校验脚本：
@@ -93,10 +93,11 @@
       "yanked": null,
       "notes": "首发版本：支持每日定时同步与通知推送",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": ["scheduled_task"],
       "permissions_summary": {
         "network": true,
-        "operations": ["notify.send"],
+        "operations": ["notify:send"],
         "paths": [],
         "callbacks": []
       },
