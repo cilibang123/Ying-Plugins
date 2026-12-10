@@ -1,0 +1,46 @@
+{
+  "id": "kino-pansou",
+  "name": "盘搜网盘搜索",
+  "summary": "接入自建 PanSou 盘搜 API，支持全站资源搜索与交互式一键转存 115 及 115 离线下载",
+  "description": "对接自建 PanSou 盘搜 API，支持全站网盘资源搜索与交互式快捷检索面板：结果一键复制、触发 115 转存或提交 115 离线下载，完整适配 PanSou 健康与鉴权探测并在 25 秒交互预算内安全返回。",
+  "category": "resource",
+  "author": "Ying",
+  "homepage": "https://github.com/cilibang123/Ying-Plugins",
+  "source": null,
+  "license": "Proprietary",
+  "origin": "official",
+  "latest": "0.1.0",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "prerelease": false,
+      "released_at": "2026-12-10T06:34:00Z",
+      "yanked": null,
+      "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.2.0）：支持自建 PanSou 全站搜源与交互式快捷检索面板，对齐真实健康与鉴权探测、超长链接护栏与 UTC+8 视图展示，已通过深度静态审查与真实 PG18 + kinod WASM 端到端回归测试。",
+      "runtime": "wasm",
+      "capabilities": [
+        "resource_source",
+        "view"
+      ],
+      "permissions_summary": {
+        "network": true,
+        "operations": [],
+        "paths": [],
+        "callbacks": []
+      },
+      "artifacts": [
+        {
+          "platform": "any",
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.2.0/kino-pansou-0.1.0-any.kplugin",
+          "sha256": "23dac1346b58812cbb6f37a8d913e203b5a8154a1f5c9dcf11c49a477eaafda4",
+          "size": 301554
+        }
+      ]
+    }
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-pansou.png",
+    "sha256": "e99ba5f9d7f1392430e5964555d3dde52c3104c0687e8f9196cc203303367ee7",
+    "size": 167347
+  }
+}

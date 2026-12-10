@@ -18,20 +18,15 @@
 | `kino-r` | R 渠道源 | WASM 沙箱（`any`） | `resource_source` / `view` | 接入 R 四模式网盘资源检索、积分防重安全解锁与每日自动签到 |
 | `kino-tg-collector` | Telegram 资源采集器 | 原生常驻（`exec` / `kprc`） | `resource_source` / `view` | 基于 MTProto 长连接实时采集频道分享与磁力资源，内置 HTTP CONNECT 代理桥接 |
 
-## 第二批（核心拆出与媒体补全 · 已上架 2 款）
+## 第二批（核心拆出、媒体补全与追更搜源 · 已上架 5 款）
 
 | 插件 ID | 名称 | 运行形态 | 核心能力 | 说明 |
 | --- | --- | --- | --- | --- |
 | `kino-ai-translator` | AI 简介翻译 | WASM 沙箱（`any`） | `scheduled_task` / `view` | OpenAI 兼容接口批量将外文标题与简介译为简体中文，支持本地繁转简、质量把关与留底恢复，仅修改刮削字段、不动手改与锁定值 |
 | `kino-douban-cn` | 豆瓣中文信息 | WASM 沙箱（`any`） | `scheduled_task` / `view` | 依据条目已有豆瓣号 / IMDb 号补全电影与剧集的中文简介、演职员中文名与角色，可选用豆瓣评分并支持面板手动搜绑与解绑 |
-
-## 即将上架（正在补完深度审查与真库集成验收 · 3 款）
-
-| 插件 ID | 名称 | 运行形态 | 核心能力 | 说明 |
-| --- | --- | --- | --- | --- |
 | `kino-pansou` | 盘搜网盘搜索 | WASM 沙箱（`any`） | `resource_source` / `view` | 对接自建 PanSou 盘搜 API，支持全站资源检索与交互式视图一键转存 115 或提交 115 离线下载 |
 | `kino-douban-wish` | 豆瓣想看自动订阅 | WASM 沙箱（`any`） | `scheduled_task` / `view` | 定时或手动同步豆瓣公开「想看」收藏并自动创建 Kino 订阅，歧义或未收录条目支持在视图一键触发原生订阅 |
-| `kino-subscribe-digest` | 订阅追更与入库日报 | WASM 沙箱（`any`） | `scheduled_task` / `view` | 监听媒体入库、订阅满足与下载完成领域事件，定时或手动推送中文追更入库日报，并在视图支持预览、立即发送与一键跳转影片详情 |
+| `kino-subscribe-digest` | 订阅追更与入库日报 | WASM 沙箱（`any`） | `scheduled_task` / `view` | 监听媒体入库、订阅满足与下载完成领域事件，按滚动时间窗定时或手动推送中文追更入库日报，并在视图支持预览、立即发送与一键跳转影片详情 |
 
 ## 后续规划中（欢迎社区共建）
 

@@ -1,0 +1,50 @@
+{
+  "id": "kino-subscribe-digest",
+  "name": "订阅追更与入库日报",
+  "summary": "监听媒体入库、订阅满足与下载完成领域事件，按滚动时间窗定时或手动推送中文追更简报",
+  "description": "免出网纯站内事件聚合插件：监听媒体入库、订阅满足、下载完成与订阅变更四类领域事件，按 1～14 天真实滚动时间窗汇总中文追更入库简报与在追订阅全量概览，并在管理视图支持内联预览、立即推送、清空统计与一键跳转影片详情。",
+  "category": "automation",
+  "author": "Ying",
+  "homepage": "https://github.com/cilibang123/Ying-Plugins",
+  "source": null,
+  "license": "Proprietary",
+  "origin": "official",
+  "latest": "0.1.0",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "prerelease": false,
+      "released_at": "2026-12-10T06:34:00Z",
+      "yanked": null,
+      "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.2.0）：免出网监听 4 类领域事件、24h～14d 滚动窗口零黑洞汇总、分页统计全量在追订阅、通知 Bidi/长度硬清洗与运行视图一键跳影片详情，已通过深度静态审查与真实 PG18 + kinod WASM 端到端回归测试。",
+      "runtime": "wasm",
+      "capabilities": [
+        "scheduled_task",
+        "view"
+      ],
+      "permissions_summary": {
+        "network": false,
+        "operations": [
+          "library:read",
+          "subscriptions:read",
+          "notify:send"
+        ],
+        "paths": [],
+        "callbacks": []
+      },
+      "artifacts": [
+        {
+          "platform": "any",
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.2.0/kino-subscribe-digest-0.1.0-any.kplugin",
+          "sha256": "1c03d5685fee8b9818ee4f27d9af92a331a286405759f53d17f73c6c5485f41a",
+          "size": 266297
+        }
+      ]
+    }
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-subscribe-digest.png",
+    "sha256": "97b8ffaa760535a90f9c7bd84474e6ad41aedd8962dd944778e07d13b31e9629",
+    "size": 153096
+  }
+}
