@@ -74,15 +74,11 @@ const ALLOWED_HOST_OPERATIONS = new Set([
   "sources:read",
   "sources:pt",
   "notify:send",
-  // Legacy fine-grained operation names
+  // Narrow least-privilege operation names (strictly narrower than coarse scopes, Plan 111 P1-2)
   "sources.pt.list",
-  "sources.pt.proxy",
   "p115.accounts.list",
-  "p115.account.proxy",
   "p115.recyclebin.list",
-  "p115.recyclebin.clear",
   "p115.offline.submit",
-  "notify.send",
 ]);
 
 const ALLOWED_PLATFORMS = new Set(["any", "wasm32-wasip2", "linux-x86_64", "linux-aarch64"]);

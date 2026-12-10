@@ -14,9 +14,9 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-10T13:05:47Z",
+      "released_at": "2026-12-10T19:57:00Z",
       "yanked": null,
-      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与最新 115 代理风控容错，适配 Plan 108/109 宿主底座。",
+      "notes": "Plan 111 权限同步重发（plugins-v2.0.1）：权限清单改用规范 Scope（p115:proxy / notify:send）并同步错误提示文案，适配最新 Kino 宿主。",
       "runtime": "wasm",
       "min_contract": "^2.0",
       "capabilities": [
@@ -25,9 +25,9 @@
       "permissions_summary": {
         "network": false,
         "operations": [
-          "notify.send",
-          "p115.account.proxy",
-          "p115.accounts.list"
+          "notify:send",
+          "p115.accounts.list",
+          "p115:proxy"
         ],
         "paths": [],
         "callbacks": []
@@ -35,9 +35,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-          "sha256": "ed2cecca6883c9469db946b680a82f0cec52d99739c08b00042a444b3344348a",
-          "size": 132646
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-p115-checkin-1.0.0-any.kplugin",
+          "sha256": "a049127df7547412d0a597237b929c5c7500055c52df8973acf95ac1b4b363e6",
+          "size": 132638
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T13:05:47Z",
+  "generated_at": "2026-12-10T19:57:00Z",
   "signed": true,
   "key_id": "63d605b71d11da68",
   "repository": "https://github.com/cilibang123/Ying-Plugins",
@@ -72,9 +72,9 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-10T13:05:47Z",
+          "released_at": "2026-12-10T19:57:00Z",
           "yanked": null,
-          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持本地繁转简、质量把关与留底恢复。",
+          "notes": "稳定性与隐私加固重发（plugins-v2.0.1）：配置指纹不再携带 api_key、PATCH 畸形回包/丢包保留留底并支持恢复、KV 增量写与 400 失效游标自愈、文件名标题不阻断刮削简介、优化引导词词边界与恢复文案。",
           "runtime": "wasm",
           "min_contract": "^2.0",
           "capabilities": [
@@ -93,9 +93,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-ai-translator-0.1.0-any.kplugin",
-              "sha256": "88f14c38c247ad4435986b6c84c9d952da533c85f2c4a599068c22f8d707c07c",
-              "size": 330903
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-ai-translator-0.1.0-any.kplugin",
+              "sha256": "e6844fe31545a5caf304d21f85a1b5db737667bcdfe926df9a961c4cf5fb372a",
+              "size": 332576
             }
           ]
         }
@@ -224,9 +224,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-10T13:05:47Z",
+          "released_at": "2026-12-10T19:57:00Z",
           "yanked": null,
-          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与最新 115 代理风控容错，适配 Plan 108/109 宿主底座。",
+          "notes": "Plan 111 权限同步重发（plugins-v2.0.1）：权限清单改用规范 Scope（p115:proxy / notify:send）并同步错误提示文案，适配最新 Kino 宿主。",
           "runtime": "wasm",
           "min_contract": "^2.0",
           "capabilities": [
@@ -235,9 +235,9 @@
           "permissions_summary": {
             "network": false,
             "operations": [
-              "notify.send",
-              "p115.account.proxy",
-              "p115.accounts.list"
+              "notify:send",
+              "p115.accounts.list",
+              "p115:proxy"
             ],
             "paths": [],
             "callbacks": []
@@ -245,9 +245,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-              "sha256": "ed2cecca6883c9469db946b680a82f0cec52d99739c08b00042a444b3344348a",
-              "size": 132646
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-p115-checkin-1.0.0-any.kplugin",
+              "sha256": "a049127df7547412d0a597237b929c5c7500055c52df8973acf95ac1b4b363e6",
+              "size": 132638
             }
           ]
         }
@@ -274,9 +274,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-10T13:05:47Z",
+          "released_at": "2026-12-10T19:57:00Z",
           "yanked": null,
-          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与分页清理稳定化，适配 Plan 108/109 宿主底座。",
+          "notes": "Plan 111 权限同步重发（plugins-v2.0.1）：权限清单改用规范 Scope（p115:recyclebin / notify:send）并同步错误提示文案，适配最新 Kino 宿主。",
           "runtime": "wasm",
           "min_contract": "^2.0",
           "capabilities": [
@@ -285,10 +285,10 @@
           "permissions_summary": {
             "network": false,
             "operations": [
-              "notify.send",
+              "notify:send",
               "p115.accounts.list",
-              "p115.recyclebin.clear",
-              "p115.recyclebin.list"
+              "p115.recyclebin.list",
+              "p115:recyclebin"
             ],
             "paths": [],
             "callbacks": []
@@ -296,9 +296,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-              "sha256": "e3fe443c265fa160e8aa29883759b8a23e60115b6162dd8ad2c2d796a40dd931",
-              "size": 117383
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-p115-recyclebin-1.0.0-any.kplugin",
+              "sha256": "e8440d6f8290ce192ef6988bf3c1b5c59b6c53bf65d0d5bb5a7db3287a9a0c49",
+              "size": 117386
             }
           ]
         }
@@ -372,9 +372,9 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-10T13:05:47Z",
+          "released_at": "2026-12-10T19:57:00Z",
           "yanked": null,
-          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与单站失败隔离容错，适配 Plan 108/109 宿主底座。",
+          "notes": "Plan 111 权限同步重发（plugins-v2.0.1）：权限清单改用规范 Scope（sources:pt / notify:send）并同步错误提示文案，适配最新 Kino 宿主。",
           "runtime": "wasm",
           "min_contract": "^2.0",
           "capabilities": [
@@ -383,9 +383,9 @@
           "permissions_summary": {
             "network": false,
             "operations": [
-              "notify.send",
+              "notify:send",
               "sources.pt.list",
-              "sources.pt.proxy"
+              "sources:pt"
             ],
             "paths": [],
             "callbacks": []
@@ -393,9 +393,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-pt-checkin-1.0.0-any.kplugin",
-              "sha256": "a4df6687fd24c2b4908dceb7d4aaab6704105f699aa8a8336389959cd6ed276c",
-              "size": 151689
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-pt-checkin-1.0.0-any.kplugin",
+              "sha256": "f2df771874ea1aaedbb9d55141e587b8c0e291b0ee030bbd746623e9dbff567d",
+              "size": 151678
             }
           ]
         }
@@ -422,9 +422,9 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-10T13:05:47Z",
+          "released_at": "2026-12-10T19:57:00Z",
           "yanked": null,
-          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、补齐 OAuth 回调原子 CAS 领取与原样脱敏，适配 Plan 108/109 宿主底座。",
+          "notes": "Plan 111 权限同步重发（plugins-v2.0.1）：权限清单改用规范 Scope（notify:send），适配最新 Kino 宿主。",
           "runtime": "wasm",
           "min_contract": "^2.0",
           "capabilities": [
@@ -435,7 +435,7 @@
           "permissions_summary": {
             "network": true,
             "operations": [
-              "notify.send"
+              "notify:send"
             ],
             "paths": [],
             "callbacks": [
@@ -445,9 +445,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-r-0.1.0-any.kplugin",
-              "sha256": "f9c84174ca8b7ce9134dc1cb99b1a912d8e414198dc4fe328cecd5145ac7024e",
-              "size": 398844
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-r-0.1.0-any.kplugin",
+              "sha256": "bbea98e5a7cf83df8ee61cf9e7f78b1925f5eb519e9e87ab47bf11803e7da9ad",
+              "size": 398846
             }
           ]
         }
@@ -663,9 +663,9 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-10T13:05:47Z",
+          "released_at": "2026-12-10T19:57:00Z",
           "yanked": null,
-          "notes": "Kino 2.0 原生 exec/kprc v2 重编（Ubuntu 24.04 / GLIBC 2.39，plugins-v2.0.0）：升级 contract ^2.0 与首帧 stdin 密文握手（零明文环境变量），适配 Plan 108/109 宿主底座。",
+          "notes": "Plan 111 权限同步重发（plugins-v2.0.1）：权限清单改用规范 Scope（notify:send）并同步 KPRC 错误响应字段，适配最新 Kino 宿主（Ubuntu 24.04 / GLIBC 2.39）。",
           "runtime": "exec",
           "protocol": "kprc",
           "min_contract": "^2.0",
@@ -677,7 +677,7 @@
           "permissions_summary": {
             "network": true,
             "operations": [
-              "notify.send",
+              "notify:send",
               "p115.accounts.list",
               "p115.offline.submit"
             ],
@@ -687,9 +687,9 @@
           "artifacts": [
             {
               "platform": "linux-x86_64",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
-              "sha256": "5bedd177754536c2ed560e6de6f16c7e7ef71bba4fb0a53067924ff0ded315f6",
-              "size": 4343901
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
+              "sha256": "47f08430fb7c1817a535b161115020d68c0360b3e496ea73add906c92766d35f",
+              "size": 4345061
             }
           ]
         }

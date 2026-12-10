@@ -177,13 +177,9 @@
         "sources:pt",
         "notify:send",
         "sources.pt.list",
-        "sources.pt.proxy",
         "p115.accounts.list",
-        "p115.account.proxy",
         "p115.recyclebin.list",
-        "p115.recyclebin.clear",
-        "p115.offline.submit",
-        "notify.send"
+        "p115.offline.submit"
       ]
     },
     "permissionsSummary": {

@@ -14,9 +14,9 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-10T13:05:47Z",
+      "released_at": "2026-12-10T19:57:00Z",
       "yanked": null,
-      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、补齐 OAuth 回调原子 CAS 领取与原样脱敏，适配 Plan 108/109 宿主底座。",
+      "notes": "Plan 111 权限同步重发（plugins-v2.0.1）：权限清单改用规范 Scope（notify:send），适配最新 Kino 宿主。",
       "runtime": "wasm",
       "min_contract": "^2.0",
       "capabilities": [
@@ -27,7 +27,7 @@
       "permissions_summary": {
         "network": true,
         "operations": [
-          "notify.send"
+          "notify:send"
         ],
         "paths": [],
         "callbacks": [
@@ -37,9 +37,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-r-0.1.0-any.kplugin",
-          "sha256": "f9c84174ca8b7ce9134dc1cb99b1a912d8e414198dc4fe328cecd5145ac7024e",
-          "size": 398844
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-r-0.1.0-any.kplugin",
+          "sha256": "bbea98e5a7cf83df8ee61cf9e7f78b1925f5eb519e9e87ab47bf11803e7da9ad",
+          "size": 398846
         }
       ]
     }

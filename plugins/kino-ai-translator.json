@@ -14,9 +14,9 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-10T13:05:47Z",
+      "released_at": "2026-12-10T19:57:00Z",
       "yanked": null,
-      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持本地繁转简、质量把关与留底恢复。",
+      "notes": "稳定性与隐私加固重发（plugins-v2.0.1）：配置指纹不再携带 api_key、PATCH 畸形回包/丢包保留留底并支持恢复、KV 增量写与 400 失效游标自愈、文件名标题不阻断刮削简介、优化引导词词边界与恢复文案。",
       "runtime": "wasm",
       "min_contract": "^2.0",
       "capabilities": [
@@ -35,9 +35,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-ai-translator-0.1.0-any.kplugin",
-          "sha256": "88f14c38c247ad4435986b6c84c9d952da533c85f2c4a599068c22f8d707c07c",
-          "size": 330903
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-ai-translator-0.1.0-any.kplugin",
+          "sha256": "e6844fe31545a5caf304d21f85a1b5db737667bcdfe926df9a961c4cf5fb372a",
+          "size": 332576
         }
       ]
     }

@@ -105,14 +105,14 @@ description: 用户想为 Kino 编写、调试、打包、升级或排查插件�
 | `sources:pt` | 通过宿主代发已登记站点请求（宿主注入登录凭据） | 高敏代请求 |
 | `notify:send` | 通过 Kino 通知系统发送通知 | 常规写操作 |
 
-> 既有细粒度操作名（`sources.pt.list`、`sources.pt.proxy`、`p115.accounts.list`、`p115.account.proxy`、`p115.recyclebin.list`、`p115.recyclebin.clear`、`p115.offline.submit`、`notify.send`）继续受支持，严格遵循最小权限仅匹配其精确路由。
+> 4 项更窄的最小权限操作名（`sources.pt.list`、`p115.accounts.list`、`p115.recyclebin.list`、`p115.offline.submit`）继续受支持，严格遵循最小权限仅匹配其精确路由（原 4 项与粗粒度 Scope 完全等价的旧别名 `sources.pt.proxy`、`p115.account.proxy`、`p115.recyclebin.clear`、`notify.send` 已随 Plan 111 P1-2 移除，请统一改用对应 Scope）。
 
 ### 2.3 插件专用脱敏接口（`/api/v1/plugin-api/*`）
 通过 `kino_pdk::host_api_call`（WASM）或 `HostClient`（KPRC）调用，网关在并发满载时按调用 deadline 排队等待：
 - 插件持久化 KV / 加密密文 KV（免申请额外 Scope；`kino-pdk` 提供统一 `data::get/set(secret)` 封装）：`/api/v1/plugin-api/kv/*`、`/api/v1/plugin-api/secret-kv/*`
 - 插件结构化日志：`POST /api/v1/plugin-api/log`
 - 系统代理信息（仅 `exec` 且 `permissions.network = true` 可用）：`GET /api/v1/plugin-api/system-proxy`
-- 发送通知（需 `notify:send` 或 `notify.send`）：`POST /api/v1/plugin-api/notify/send`
+- 发送通知（需 `notify:send`）：`POST /api/v1/plugin-api/notify/send`
 - 115 / 站点脱敏代请求（需对应 Scope）：`/api/v1/plugin-api/p115/*`、`/api/v1/plugin-api/pt/*`
 - 标准 Kino API（需对应粗粒度 Scope）：`/api/v1/<路径>`（例如 `library:read` 调用 `GET /api/v1/libraries`）。
 

@@ -80,7 +80,7 @@ description = "接收第三方授权回调"
 | `sources:pt` | **高敏代请求** | 通过宿主代发已登记站点请求（宿主注入登录凭据） |
 | `notify:send` | 常规写操作 | 通过 Kino 通知系统发送通知 |
 
-> 既有 8 项细粒度操作名（`sources.pt.list`、`sources.pt.proxy`、`p115.accounts.list`、`p115.account.proxy`、`p115.recyclebin.list`、`p115.recyclebin.clear`、`p115.offline.submit`、`notify.send`）继续受支持，严格遵循最小权限仅匹配其精确路由。
+> 4 项更窄的最小权限操作名（`sources.pt.list`、`p115.accounts.list`、`p115.recyclebin.list`、`p115.offline.submit`）继续受支持，严格遵循最小权限仅匹配其精确路由（原 4 项与粗粒度 Scope 完全等价的旧别名 `sources.pt.proxy`、`p115.account.proxy`、`p115.recyclebin.clear`、`notify.send` 已随 Kino Plan 111 P1-2 移除，请统一改用对应 Scope）。
 
 - `callbacks`（最多 16 项）：声明由宿主托管的外部回调端点 `/api/v1/hooks/{plugin_id}/{endpoint}/{key}`（支持 `/*subpath`、外部 `Authorization` 透传、安全原始字节回包；请求体上限 1 MiB，每分钟限流 120 次）。`methods` 支持 `GET`/`POST`/`PUT`/`PATCH`/`DELETE`，`mode` 可选 `"webhook"` 或 `"oauth"`。
 

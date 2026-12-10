@@ -836,6 +836,40 @@ describe("plugin icon asset validation", () => {
       "subscriptions:read",
       "subscriptions:write",
     ]);
+
+    // 4 strictly narrower least-privilege operations remain allowed
+    const narrow = makeValidCommunityEntry();
+    narrow.versions[2].permissions_summary.operations = [
+      "sources.pt.list",
+      "p115.accounts.list",
+      "p115.recyclebin.list",
+      "p115.offline.submit",
+    ];
+    assert.deepEqual(
+      validatePluginEntry(narrow, `${narrow.id}.json`).versions.find((v) => v.version === "1.1.0")
+        .permissions_summary.operations,
+      [
+        "p115.accounts.list",
+        "p115.offline.submit",
+        "p115.recyclebin.list",
+        "sources.pt.list",
+      ],
+    );
+
+    // 4 removed legacy aliases (Plan 111 P1-2) must be rejected fail-closed
+    for (const removedOp of [
+      "notify.send",
+      "p115.account.proxy",
+      "p115.recyclebin.clear",
+      "sources.pt.proxy",
+    ]) {
+      const bad = makeValidCommunityEntry();
+      bad.versions[2].permissions_summary.operations = [removedOp];
+      assert.throws(
+        () => validatePluginEntry(bad, `${bad.id}.json`),
+        /包含未知宿主操作/,
+      );
+    }
   });
 });
 

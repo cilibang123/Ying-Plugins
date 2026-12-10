@@ -14,9 +14,9 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-10T13:05:47Z",
+      "released_at": "2026-12-10T19:57:00Z",
       "yanked": null,
-      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与分页清理稳定化，适配 Plan 108/109 宿主底座。",
+      "notes": "Plan 111 权限同步重发（plugins-v2.0.1）：权限清单改用规范 Scope（p115:recyclebin / notify:send）并同步错误提示文案，适配最新 Kino 宿主。",
       "runtime": "wasm",
       "min_contract": "^2.0",
       "capabilities": [
@@ -25,10 +25,10 @@
       "permissions_summary": {
         "network": false,
         "operations": [
-          "notify.send",
+          "notify:send",
           "p115.accounts.list",
-          "p115.recyclebin.clear",
-          "p115.recyclebin.list"
+          "p115.recyclebin.list",
+          "p115:recyclebin"
         ],
         "paths": [],
         "callbacks": []
@@ -36,9 +36,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-          "sha256": "e3fe443c265fa160e8aa29883759b8a23e60115b6162dd8ad2c2d796a40dd931",
-          "size": 117383
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.1/kino-p115-recyclebin-1.0.0-any.kplugin",
+          "sha256": "e8440d6f8290ce192ef6988bf3c1b5c59b6c53bf65d0d5bb5a7db3287a9a0c49",
+          "size": 117386
         }
       ]
     }
