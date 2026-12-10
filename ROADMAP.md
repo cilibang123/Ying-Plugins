@@ -18,17 +18,29 @@
 | `kino-r` | R 渠道源 | WASM 沙箱（`any`） | `resource_source` / `view` | 接入 R 四模式网盘资源检索、积分防重安全解锁与每日自动签到 |
 | `kino-tg-collector` | Telegram 资源采集器 | 原生常驻（`exec` / `kprc`） | `resource_source` / `view` | 基于 MTProto 长连接实时采集频道分享与磁力资源，内置 HTTP CONNECT 代理桥接 |
 
-## 第二批（贴合中文 NAS 玩家的实用刚需 · 规划推进中）
+## 第二批（核心拆出与媒体补全 · 已上架 2 款）
 
-第二批聚焦中文影音 NAS 高频场景，优先以轻量 WASM 或一次性动作模式落地，并欢迎社区共同参与：
+| 插件 ID | 名称 | 运行形态 | 核心能力 | 说明 |
+| --- | --- | --- | --- | --- |
+| `kino-ai-translator` | AI 简介翻译 | WASM 沙箱（`any`） | `scheduled_task` / `view` | OpenAI 兼容接口批量将外文标题与简介译为简体中文，支持本地繁转简、质量把关与留底恢复，仅修改刮削字段、不动手改与锁定值 |
+| `kino-douban-cn` | 豆瓣中文信息 | WASM 沙箱（`any`） | `scheduled_task` / `view` | 依据条目已有豆瓣号 / IMDb 号补全电影与剧集的中文简介、演职员中文名与角色，可选用豆瓣评分并支持面板手动搜绑与解绑 |
+
+## 即将上架（正在补完深度审查与真库集成验收 · 3 款）
+
+| 插件 ID | 名称 | 运行形态 | 核心能力 | 说明 |
+| --- | --- | --- | --- | --- |
+| `kino-pansou` | 盘搜网盘搜索 | WASM 沙箱（`any`） | `resource_source` / `view` | 对接自建 PanSou 盘搜 API，支持全站资源检索与交互式视图一键转存 115 或提交 115 离线下载 |
+| `kino-douban-wish` | 豆瓣想看自动订阅 | WASM 沙箱（`any`） | `scheduled_task` / `view` | 定时或手动同步豆瓣公开「想看」收藏并自动创建 Kino 订阅，歧义或未收录条目支持在视图一键触发原生订阅 |
+| `kino-subscribe-digest` | 订阅追更与入库日报 | WASM 沙箱（`any`） | `scheduled_task` / `view` | 监听媒体入库、订阅满足与下载完成领域事件，定时或手动推送中文追更入库日报，并在视图支持预览、立即发送与一键跳转影片详情 |
+
+## 后续规划中（欢迎社区共建）
+
+以下方向仍在规划推进中，优先以轻量 WASM 或一次性动作模式落地，并欢迎社区共同参与：
 
 | 规划方向 | 预期运行形态 | 核心能力 | 场景说明 |
 | --- | --- | --- | --- |
-| **盘搜（Pansou）网盘搜索** | WASM / `exec`（`oneshot`） | `resource_source` / `view` | 聚合多网盘公开搜索接口，直连 Kino 选片与转存流程 |
-| **豆瓣「想看」与即将上映同步** | WASM / `exec`（`oneshot`） | `scheduled_task` | 定时拉取豆瓣个人想看片单与院线即将上映列表，自动去重推送或衔接订阅 |
 | **猫眼 / TMDB 热门榜单订阅** | WASM / `exec`（`oneshot`） | `scheduled_task` | 按评分、地区与类型过滤猫眼票房榜及 TMDB 趋势榜，定时生成追新建议或入库订阅 |
 | **PT 站内信提醒** | WASM 沙箱（`any`） | `scheduled_task` | 定时巡检已启用 PT 站点未读站内信（考核、警告、官方通知），异常直达 Kino 通知渠道 |
-| **订阅追更简报** | WASM 沙箱（`any`） | `scheduled_task` | 每日 / 每周汇总近期剧集更新、新入库影片与待下载队列，生成清爽的观影追更日报 |
 | **什么值得买签到** | WASM / `exec`（`oneshot`） | `scheduled_task` | 每日自动完成值得买日常签到与任务保活，异常时主动发送提醒 |
 | **Seerr（Overseerr / Jellyseerr）接入** | WASM / `exec`（`oneshot`） | `scheduled_task` / `callbacks` | 双向同步 Seerr 用户的求片请求与媒体库入库状态，便于家庭/亲友协同点片 |
 

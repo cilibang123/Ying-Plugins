@@ -58,6 +58,23 @@ const ALLOWED_CAPABILITIES = new Set([
 
 // Aligned with `crates/kino-plugin-contract/src/operations.rs` (`ALLOWED_HOST_OPERATIONS`).
 const ALLOWED_HOST_OPERATIONS = new Set([
+  // Coarse-grained Host API Scopes (Plan 106 Card 106-1')
+  "library:read",
+  "library:write",
+  "subscriptions:read",
+  "subscriptions:write",
+  "organize:read",
+  "organize:write",
+  "diagnostics:read",
+  "diagnostics:write",
+  "p115:read",
+  "p115:proxy",
+  "p115:recyclebin",
+  "p115:offline",
+  "sources:read",
+  "sources:pt",
+  "notify:send",
+  // Legacy fine-grained operation names
   "sources.pt.list",
   "sources.pt.proxy",
   "p115.accounts.list",

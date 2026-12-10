@@ -1,0 +1,49 @@
+{
+  "id": "kino-douban-cn",
+  "name": "豆瓣中文信息",
+  "summary": "依据豆瓣号与 IMDb 号补全中文简介、演职员中文名与角色，可选用豆瓣评分",
+  "description": "按豆瓣补全电影和剧集的中文简介、演职员中文名与角色，可选用豆瓣评分；只认条目已有的豆瓣号和 IMDb 号，其余在面板里手动绑定。",
+  "category": "media",
+  "author": "Ying",
+  "homepage": "https://github.com/cilibang123/Ying-Plugins",
+  "source": null,
+  "license": "Proprietary",
+  "origin": "official",
+  "latest": "0.1.0",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "prerelease": false,
+      "released_at": "2026-12-10T03:43:54Z",
+      "yanked": null,
+      "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.1.0）：支持中文简介/演职员名与角色/豆瓣评分按护栏补全、面板手动搜索绑定与安全解绑还原。",
+      "runtime": "wasm",
+      "capabilities": [
+        "scheduled_task",
+        "view"
+      ],
+      "permissions_summary": {
+        "network": true,
+        "operations": [
+          "library:read",
+          "library:write"
+        ],
+        "paths": [],
+        "callbacks": []
+      },
+      "artifacts": [
+        {
+          "platform": "any",
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.1.0/kino-douban-cn-0.1.0-any.kplugin",
+          "sha256": "ed8efc007a1f5b6b17e9961176a3961c3741f7ecaeaa1a3db2e9effca17a6575",
+          "size": 358063
+        }
+      ]
+    }
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/cilibang123/Ying-Plugins/main/icons/kino-douban-cn.png",
+    "sha256": "63c5bc0852591621f5a261764f90cdffc706cf98c425e1b210c8a5ae4c884b4f",
+    "size": 111815
+  }
+}

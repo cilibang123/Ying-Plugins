@@ -733,6 +733,26 @@ describe("plugin icon asset validation", () => {
       /https:\/\//,
     );
   });
+
+  it("accepts Plan 106 coarse-grained host API scopes in permissions_summary.operations", () => {
+    const entry = makeValidCommunityEntry();
+    entry.versions[2].permissions_summary.operations = [
+      "library:read",
+      "library:write",
+      "subscriptions:read",
+      "subscriptions:write",
+      "notify:send",
+    ];
+    const validated = validatePluginEntry(entry, `${entry.id}.json`);
+    const v110 = validated.versions.find((v) => v.version === "1.1.0");
+    assert.deepEqual(v110.permissions_summary.operations, [
+      "library:read",
+      "library:write",
+      "notify:send",
+      "subscriptions:read",
+      "subscriptions:write",
+    ]);
+  });
 });
 
 describe("check-doc-links.mjs", () => {

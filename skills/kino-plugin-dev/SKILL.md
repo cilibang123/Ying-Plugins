@@ -183,6 +183,7 @@ description: 用户想为 Kino 编写、调试、打包、升级或排查插件�
 ### 必须遵守
 - **最小权限原则**：不联网就不开 `network = true`；不读写宿主目录就保持 `paths = []`；只申请实际会调用的 `operations`。
 - **凭据走密文配置或 `secret-kv`**：严禁把用户的 Token、API Key、Cookie、密码硬编码在代码、清单、明文配置或日志中；表单密文字段用 `kind = "secret"`。
+- **视图动作里的口令、验证码、密钥字段用 `secret` 类型**：面板只把这类字段列进 `secret_params`，宿主只对它们脱敏（插件日志、动作回复、宿主接口回包）；条目 ID、搜索词、开关等其他参数原样送达，宿主接口回包里也原样返回。
 - **确定性输出与幂等**：`oneshot` 插件的 `stdout` 只输出最终一个 JSON 对象，普通日志一律输出到 `stderr`；定时任务与回调逻辑应支持安全重入。
 - **保留可执行权限与辅助脚本调用约定**：`bin/plugin` 必须有可执行位（`chmod +x bin/plugin`）且首行有正确 shebang（`#!/bin/sh`、`#!/usr/bin/env python3`）或与 `plugin.arch` 匹配的 ELF64 二进制；安装正式 `.kplugin` 包后，宿主**仅对 `bin/plugin` 赋予可执行权限（`0o700`）**，包内其他文件统一落盘为 `0o600`，因此 `bin/**` 下的其他辅助脚本请统一通过 `sh` / `python3` / `source`（或 `.`）调用，以保证打包安装与 `dev_dir` 行为一致；禁止将软链接放进插件包或 `dev_dir`。
 - **修改前确认影响**：调用高敏写操作（如 `p115:recyclebin`、`library:write`、`subscriptions:write`）或向生产实例安装非沙箱 `exec` 插件前，向用户清楚列出申请的权限与影响并获明确同意。
