@@ -14,10 +14,11 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-10T06:34:00Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.2.0）：免出网监听 4 类领域事件、24h～14d 滚动窗口零黑洞汇总、分页统计全量在追订阅、通知 Bidi/长度硬清洗与运行视图一键跳影片详情，已通过深度静态审查与真实 PG18 + kinod WASM 端到端回归测试。",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持追更与近期入库定时汇总推送。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "scheduled_task",
         "view"
@@ -26,8 +27,8 @@
         "network": false,
         "operations": [
           "library:read",
-          "subscriptions:read",
-          "notify:send"
+          "notify:send",
+          "subscriptions:read"
         ],
         "paths": [],
         "callbacks": []
@@ -35,9 +36,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.2.0/kino-subscribe-digest-0.1.0-any.kplugin",
-          "sha256": "1c03d5685fee8b9818ee4f27d9af92a331a286405759f53d17f73c6c5485f41a",
-          "size": 266297
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-subscribe-digest-0.1.0-any.kplugin",
+          "sha256": "4fe532a8fa3f42bef476ddcaf5b0923995146c97f679bd80ddc6d80fa0e3a82d",
+          "size": 267343
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T06:34:58Z",
+  "generated_at": "2026-12-10T13:05:47Z",
   "signed": true,
   "key_id": "63d605b71d11da68",
   "repository": "https://github.com/cilibang123/Ying-Plugins",
@@ -26,10 +26,11 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、补齐错误语义分级与内嵌图标，适配 Plan 108/109 宿主底座。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "notify_channel"
           ],
@@ -42,9 +43,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/bark-1.0.0-any.kplugin",
-              "sha256": "f91e028f4d53488b10310532571344d0514feeb23bf46ebcd572d8918e98dc70",
-              "size": 62238
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/bark-1.0.0-any.kplugin",
+              "sha256": "ef1dd7a065c3c978c3eaff162f72320829a6275951e42a56ba72cf844bb6150a",
+              "size": 71703
             }
           ]
         }
@@ -71,10 +72,11 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-10T03:43:54Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.1.0）：支持本地繁转简、OpenAI 兼容接口批量翻译、防回显与留底恢复，以及运行视图手动翻译与还原。",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持本地繁转简、质量把关与留底恢复。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "scheduled_task",
             "view"
@@ -91,9 +93,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.1.0/kino-ai-translator-0.1.0-any.kplugin",
-              "sha256": "5062dfc3f43bef4ec04979dc234493621dfda2a9634690ebf3170b0da1fc6117",
-              "size": 329351
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-ai-translator-0.1.0-any.kplugin",
+              "sha256": "88f14c38c247ad4435986b6c84c9d952da533c85f2c4a599068c22f8d707c07c",
+              "size": 330903
             }
           ]
         }
@@ -120,10 +122,11 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-10T03:43:54Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.1.0）：支持中文简介/演职员名与角色/豆瓣评分按护栏补全、面板手动搜索绑定与安全解绑还原。",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持中文标题/简介/演职员补齐与留底还原。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "scheduled_task",
             "view"
@@ -140,9 +143,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.1.0/kino-douban-cn-0.1.0-any.kplugin",
-              "sha256": "ed8efc007a1f5b6b17e9961176a3961c3741f7ecaeaa1a3db2e9effca17a6575",
-              "size": 358063
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-douban-cn-0.1.0-any.kplugin",
+              "sha256": "6d03ca7370975445e852220ec86b2e40538ab34e4b373b3fa79ec02cf5d1013b",
+              "size": 359919
             }
           ]
         }
@@ -169,10 +172,11 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-10T06:34:00Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.2.0）：支持多豆瓣用户公开想看同步、基线与去重保护、多季 PATCH 合并与已完成订阅重激活、可选密文 Cookie 与运行视图一键订阅，已通过深度静态审查与真实 PG18 + kinod WASM 端到端回归测试。",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持豆瓣想看 RSS 同步自动订阅与单条目排查。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "scheduled_task",
             "view"
@@ -191,9 +195,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.2.0/kino-douban-wish-0.1.0-any.kplugin",
-              "sha256": "64569ac60af3525c2b0fff78e4d0181e6896a1ee031698409a121528a14113a5",
-              "size": 290693
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-douban-wish-0.1.0-any.kplugin",
+              "sha256": "ad98c3774fe388be6f17312df41f3688c53e648a38b4639c34a34972d9d403e6",
+              "size": 292452
             }
           ]
         }
@@ -220,10 +224,11 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-09T06:50:15Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与最新 115 代理风控容错，适配 Plan 108/109 宿主底座。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "scheduled_task"
           ],
@@ -240,9 +245,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-              "sha256": "73d32a1f0e04fc485845bcbb60390ea5f1b693e9743008ec7bc8b9837d4d2872",
-              "size": 129273
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-p115-checkin-1.0.0-any.kplugin",
+              "sha256": "ed2cecca6883c9469db946b680a82f0cec52d99739c08b00042a444b3344348a",
+              "size": 132646
             }
           ]
         }
@@ -269,10 +274,11 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-09T06:50:15Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与分页清理稳定化，适配 Plan 108/109 宿主底座。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "scheduled_task"
           ],
@@ -290,9 +296,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
-              "sha256": "8487fac3714d3b47234e25fd1453df70a6b4aa4fa51c49bca28ad5f90cdb15c9",
-              "size": 112720
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-p115-recyclebin-1.0.0-any.kplugin",
+              "sha256": "e3fe443c265fa160e8aa29883759b8a23e60115b6162dd8ad2c2d796a40dd931",
+              "size": 117383
             }
           ]
         }
@@ -319,10 +325,11 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-10T06:34:00Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.2.0）：支持自建 PanSou 全站搜源与交互式快捷检索面板，对齐真实健康与鉴权探测、超长链接护栏与 UTC+8 视图展示，已通过深度静态审查与真实 PG18 + kinod WASM 端到端回归测试。",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持 115 分享/磁力/ed2k 聚合搜索与网盘类型筛选。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "resource_source",
             "view"
@@ -336,9 +343,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.2.0/kino-pansou-0.1.0-any.kplugin",
-              "sha256": "23dac1346b58812cbb6f37a8d913e203b5a8154a1f5c9dcf11c49a477eaafda4",
-              "size": 301554
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-pansou-0.1.0-any.kplugin",
+              "sha256": "f43c67c9caf8d2bb4cf6b7e4d5c3371aab0ba2f311a54978a5a38fee974bab3c",
+              "size": 303101
             }
           ]
         }
@@ -365,10 +372,11 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-09T06:50:15Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与单站失败隔离容错，适配 Plan 108/109 宿主底座。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "scheduled_task"
           ],
@@ -385,9 +393,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-pt-checkin-1.0.0-any.kplugin",
-              "sha256": "ec0ce000d01b5a2001ec3bbf9e7e251cf20c84ad220dc740ce4acce53301aaae",
-              "size": 145627
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-pt-checkin-1.0.0-any.kplugin",
+              "sha256": "a4df6687fd24c2b4908dceb7d4aaab6704105f699aa8a8336389959cd6ed276c",
+              "size": 151689
             }
           ]
         }
@@ -414,10 +422,11 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-09T06:50:15Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、补齐 OAuth 回调原子 CAS 领取与原样脱敏，适配 Plan 108/109 宿主底座。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "resource_source",
             "scheduled_task",
@@ -436,9 +445,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-r-0.1.0-any.kplugin",
-              "sha256": "e20e2a6beb51701bbce842e80053abf942de60cb9efe9a80a4b681d8cff590d5",
-              "size": 386593
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-r-0.1.0-any.kplugin",
+              "sha256": "f9c84174ca8b7ce9134dc1cb99b1a912d8e414198dc4fe328cecd5145ac7024e",
+              "size": 398844
             }
           ]
         }
@@ -465,10 +474,11 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-10T06:34:00Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.2.0）：免出网监听 4 类领域事件、24h～14d 滚动窗口零黑洞汇总、分页统计全量在追订阅、通知 Bidi/长度硬清洗与运行视图一键跳影片详情，已通过深度静态审查与真实 PG18 + kinod WASM 端到端回归测试。",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持追更与近期入库定时汇总推送。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "scheduled_task",
             "view"
@@ -486,9 +496,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.2.0/kino-subscribe-digest-0.1.0-any.kplugin",
-              "sha256": "1c03d5685fee8b9818ee4f27d9af92a331a286405759f53d17f73c6c5485f41a",
-              "size": 266297
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-subscribe-digest-0.1.0-any.kplugin",
+              "sha256": "4fe532a8fa3f42bef476ddcaf5b0923995146c97f679bd80ddc6d80fa0e3a82d",
+              "size": 267343
             }
           ]
         }
@@ -515,10 +525,11 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-09T06:50:15Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0，接入统一字幕格式识别、魔数拦截与限流防护。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "subtitle_provider"
           ],
@@ -531,9 +542,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-assrt-1.0.0-any.kplugin",
-              "sha256": "e98b089dd145de9e98f331dabd8488ccc5a0768450e760370cbcd4a9cd7b654b",
-              "size": 262309
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-subtitle-assrt-1.0.0-any.kplugin",
+              "sha256": "04ff9093279411aea166dc477dd0e942c26cb499dce3a6882e2cd86805fb550d",
+              "size": 269149
             }
           ]
         }
@@ -560,10 +571,11 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-09T06:50:15Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0，接入统一字幕格式识别、魔数拦截与限流防护。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "subtitle_provider"
           ],
@@ -576,9 +588,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-n-1.0.0-any.kplugin",
-              "sha256": "c66e11d94edbec3639cd1d91bbca0a6fc691fbc626bc8b1df6ed787065e6402a",
-              "size": 128883
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-subtitle-n-1.0.0-any.kplugin",
+              "sha256": "ff0f8298f47a924861c1451e1b5a8cb153d2cd652ce3504502ec897ba16cb19f",
+              "size": 140928
             }
           ]
         }
@@ -605,10 +617,11 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-09T06:50:15Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0，接入统一字幕格式识别、魔数拦截与限流防护。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "subtitle_provider"
           ],
@@ -621,9 +634,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-xunlei-1.0.0-any.kplugin",
-              "sha256": "9f88418b8c41b4ce4ff7985598deab101096f00d24d2ed3942ee58fef669e284",
-              "size": 190355
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-subtitle-xunlei-1.0.0-any.kplugin",
+              "sha256": "16e7b5eb17685baf213a3dadfb2c5cb0fd745e04a93ab8fbb69c54828e3b0655",
+              "size": 200479
             }
           ]
         }
@@ -650,11 +663,12 @@
         {
           "version": "0.1.0",
           "prerelease": false,
-          "released_at": "2026-12-09T06:50:15Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源原生 exec/kprc 包（Ubuntu 24.04 / GLIBC 2.39，plugins-v1.0.0）",
+          "notes": "Kino 2.0 原生 exec/kprc v2 重编（Ubuntu 24.04 / GLIBC 2.39，plugins-v2.0.0）：升级 contract ^2.0 与首帧 stdin 密文握手（零明文环境变量），适配 Plan 108/109 宿主底座。",
           "runtime": "exec",
           "protocol": "kprc",
+          "min_contract": "^2.0",
           "capabilities": [
             "resource_source",
             "scheduled_task",
@@ -673,9 +687,9 @@
           "artifacts": [
             {
               "platform": "linux-x86_64",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
-              "sha256": "fd6292b40efe22c702491ac38bd7ca4f120173055323e839563efbc130793e18",
-              "size": 4305781
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
+              "sha256": "5bedd177754536c2ed560e6de6f16c7e7ef71bba4fb0a53067924ff0ded315f6",
+              "size": 4343901
             }
           ]
         }
@@ -702,10 +716,11 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-09T06:50:15Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与单 world 片头片尾适配。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "segment_provider"
           ],
@@ -718,9 +733,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-theintrodb-1.0.0-any.kplugin",
-              "sha256": "bc749df07ba210d629b68694046cadf5f8dd5187251347ccffff39775265dcd8",
-              "size": 138729
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-theintrodb-1.0.0-any.kplugin",
+              "sha256": "7f37e4af30a9d50b754381528f41b753eae02e8eae56b14b9f3878cb0d6c0af2",
+              "size": 141162
             }
           ]
         }
@@ -747,10 +762,11 @@
         {
           "version": "1.0.0",
           "prerelease": false,
-          "released_at": "2026-12-08T19:16:21Z",
+          "released_at": "2026-12-10T13:05:47Z",
           "yanked": null,
-          "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+          "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、补齐多密文与签名错误语义、内嵌图标，适配 Plan 108/109 宿主底座。",
           "runtime": "wasm",
+          "min_contract": "^2.0",
           "capabilities": [
             "notify_channel"
           ],
@@ -763,9 +779,9 @@
           "artifacts": [
             {
               "platform": "any",
-              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/webhook-1.0.0-any.kplugin",
-              "sha256": "16bee3df8d7e9bb007e13c940dcd6d6060367ed6e8d2628172b547a5ec742852",
-              "size": 95453
+              "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/webhook-1.0.0-any.kplugin",
+              "sha256": "5341becd1c30ce5bc209a6d9a2ba8e8e06db4321c8fe754f010da9e02f3ac558",
+              "size": 108606
             }
           ]
         }

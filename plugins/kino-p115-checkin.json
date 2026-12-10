@@ -14,10 +14,11 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-09T06:50:15Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与最新 115 代理风控容错，适配 Plan 108/109 宿主底座。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "scheduled_task"
       ],
@@ -34,9 +35,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-p115-checkin-1.0.0-any.kplugin",
-          "sha256": "73d32a1f0e04fc485845bcbb60390ea5f1b693e9743008ec7bc8b9837d4d2872",
-          "size": 129273
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-p115-checkin-1.0.0-any.kplugin",
+          "sha256": "ed2cecca6883c9469db946b680a82f0cec52d99739c08b00042a444b3344348a",
+          "size": 132646
         }
       ]
     }

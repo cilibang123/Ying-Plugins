@@ -14,10 +14,11 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-10T06:34:00Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.2.0）：支持多豆瓣用户公开想看同步、基线与去重保护、多季 PATCH 合并与已完成订阅重激活、可选密文 Cookie 与运行视图一键订阅，已通过深度静态审查与真实 PG18 + kinod WASM 端到端回归测试。",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持豆瓣想看 RSS 同步自动订阅与单条目排查。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "scheduled_task",
         "view"
@@ -26,9 +27,9 @@
         "network": true,
         "operations": [
           "library:read",
+          "notify:send",
           "subscriptions:read",
-          "subscriptions:write",
-          "notify:send"
+          "subscriptions:write"
         ],
         "paths": [],
         "callbacks": []
@@ -36,9 +37,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.2.0/kino-douban-wish-0.1.0-any.kplugin",
-          "sha256": "64569ac60af3525c2b0fff78e4d0181e6896a1ee031698409a121528a14113a5",
-          "size": 290693
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-douban-wish-0.1.0-any.kplugin",
+          "sha256": "ad98c3774fe388be6f17312df41f3688c53e648a38b4639c34a34972d9d403e6",
+          "size": 292452
         }
       ]
     }

@@ -14,10 +14,11 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-09T06:50:15Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0，接入统一字幕格式识别、魔数拦截与限流防护。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "subtitle_provider"
       ],
@@ -30,9 +31,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-subtitle-n-1.0.0-any.kplugin",
-          "sha256": "c66e11d94edbec3639cd1d91bbca0a6fc691fbc626bc8b1df6ed787065e6402a",
-          "size": 128883
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-subtitle-n-1.0.0-any.kplugin",
+          "sha256": "ff0f8298f47a924861c1451e1b5a8cb153d2cd652ce3504502ec897ba16cb19f",
+          "size": 140928
         }
       ]
     }

@@ -14,11 +14,12 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-09T06:50:15Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源原生 exec/kprc 包（Ubuntu 24.04 / GLIBC 2.39，plugins-v1.0.0）",
+      "notes": "Kino 2.0 原生 exec/kprc v2 重编（Ubuntu 24.04 / GLIBC 2.39，plugins-v2.0.0）：升级 contract ^2.0 与首帧 stdin 密文握手（零明文环境变量），适配 Plan 108/109 宿主底座。",
       "runtime": "exec",
       "protocol": "kprc",
+      "min_contract": "^2.0",
       "capabilities": [
         "resource_source",
         "scheduled_task",
@@ -37,9 +38,9 @@
       "artifacts": [
         {
           "platform": "linux-x86_64",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
-          "sha256": "fd6292b40efe22c702491ac38bd7ca4f120173055323e839563efbc130793e18",
-          "size": 4305781
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-tg-collector-0.1.0-linux-x86_64.kplugin",
+          "sha256": "5bedd177754536c2ed560e6de6f16c7e7ef71bba4fb0a53067924ff0ded315f6",
+          "size": 4343901
         }
       ]
     }

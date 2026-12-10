@@ -14,10 +14,11 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-10T03:43:54Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.1.0）：支持中文简介/演职员名与角色/豆瓣评分按护栏补全、面板手动搜索绑定与安全解绑还原。",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持中文标题/简介/演职员补齐与留底还原。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "scheduled_task",
         "view"
@@ -34,9 +35,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.1.0/kino-douban-cn-0.1.0-any.kplugin",
-          "sha256": "ed8efc007a1f5b6b17e9961176a3961c3741f7ecaeaa1a3db2e9effca17a6575",
-          "size": 358063
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-douban-cn-0.1.0-any.kplugin",
+          "sha256": "6d03ca7370975445e852220ec86b2e40538ab34e4b373b3fa79ec02cf5d1013b",
+          "size": 359919
         }
       ]
     }

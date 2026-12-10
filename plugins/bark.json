@@ -14,10 +14,11 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、补齐错误语义分级与内嵌图标，适配 Plan 108/109 宿主底座。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "notify_channel"
       ],
@@ -30,9 +31,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/bark-1.0.0-any.kplugin",
-          "sha256": "f91e028f4d53488b10310532571344d0514feeb23bf46ebcd572d8918e98dc70",
-          "size": 62238
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/bark-1.0.0-any.kplugin",
+          "sha256": "ef1dd7a065c3c978c3eaff162f72320829a6275951e42a56ba72cf844bb6150a",
+          "size": 71703
         }
       ]
     }

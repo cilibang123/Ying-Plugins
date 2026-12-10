@@ -14,10 +14,11 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-10T03:43:54Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.1.0）：支持本地繁转简、OpenAI 兼容接口批量翻译、防回显与留底恢复，以及运行视图手动翻译与还原。",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持本地繁转简、质量把关与留底恢复。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "scheduled_task",
         "view"
@@ -34,9 +35,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.1.0/kino-ai-translator-0.1.0-any.kplugin",
-          "sha256": "5062dfc3f43bef4ec04979dc234493621dfda2a9634690ebf3170b0da1fc6117",
-          "size": 329351
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-ai-translator-0.1.0-any.kplugin",
+          "sha256": "88f14c38c247ad4435986b6c84c9d952da533c85f2c4a599068c22f8d707c07c",
+          "size": 330903
         }
       ]
     }

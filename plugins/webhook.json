@@ -14,10 +14,11 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-08T19:16:21Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、补齐多密文与签名错误语义、内嵌图标，适配 Plan 108/109 宿主底座。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "notify_channel"
       ],
@@ -30,9 +31,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/webhook-1.0.0-any.kplugin",
-          "sha256": "16bee3df8d7e9bb007e13c940dcd6d6060367ed6e8d2628172b547a5ec742852",
-          "size": 95453
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/webhook-1.0.0-any.kplugin",
+          "sha256": "5341becd1c30ce5bc209a6d9a2ba8e8e06db4321c8fe754f010da9e02f3ac558",
+          "size": 108606
         }
       ]
     }

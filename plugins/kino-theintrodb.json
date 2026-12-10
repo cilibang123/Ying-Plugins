@@ -14,10 +14,11 @@
     {
       "version": "1.0.0",
       "prerelease": false,
-      "released_at": "2026-12-09T06:50:15Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包发布（plugins-v1.0.0）",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0 与单 world 片头片尾适配。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "segment_provider"
       ],
@@ -30,9 +31,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.0.0/kino-theintrodb-1.0.0-any.kplugin",
-          "sha256": "bc749df07ba210d629b68694046cadf5f8dd5187251347ccffff39775265dcd8",
-          "size": 138729
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-theintrodb-1.0.0-any.kplugin",
+          "sha256": "7f37e4af30a9d50b754381528f41b753eae02e8eae56b14b9f3878cb0d6c0af2",
+          "size": 141162
         }
       ]
     }

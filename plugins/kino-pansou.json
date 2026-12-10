@@ -14,10 +14,11 @@
     {
       "version": "0.1.0",
       "prerelease": false,
-      "released_at": "2026-12-10T06:34:00Z",
+      "released_at": "2026-12-10T13:05:47Z",
       "yanked": null,
-      "notes": "官方闭源 WASM 沙箱包首发（plugins-v1.2.0）：支持自建 PanSou 全站搜源与交互式快捷检索面板，对齐真实健康与鉴权探测、超长链接护栏与 UTC+8 视图展示，已通过深度静态审查与真实 PG18 + kinod WASM 端到端回归测试。",
+      "notes": "Kino 2.0 纯 Rust 单 world 重编（plugins-v2.0.0）：升级 contract ^2.0、内嵌 512x512 官方图标，支持 115 分享/磁力/ed2k 聚合搜索与网盘类型筛选。",
       "runtime": "wasm",
+      "min_contract": "^2.0",
       "capabilities": [
         "resource_source",
         "view"
@@ -31,9 +32,9 @@
       "artifacts": [
         {
           "platform": "any",
-          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v1.2.0/kino-pansou-0.1.0-any.kplugin",
-          "sha256": "23dac1346b58812cbb6f37a8d913e203b5a8154a1f5c9dcf11c49a477eaafda4",
-          "size": 301554
+          "url": "https://github.com/cilibang123/Ying-Plugins/releases/download/plugins-v2.0.0/kino-pansou-0.1.0-any.kplugin",
+          "sha256": "f43c67c9caf8d2bb4cf6b7e4d5c3371aab0ba2f311a54978a5a38fee974bab3c",
+          "size": 303101
         }
       ]
     }
